@@ -7,7 +7,7 @@ import axios from "axios";
 import { ArrowRight, Check, CreditCard, Download, Plus } from "lucide-react";
 import { toast } from "react-toastify";
 import { BASE_URL, toCadOutputCdnUrl } from "@/config";
-import { downloadConverterFile } from "@/lib/converterDownload";
+import { downloadConverterFile, saveBlob } from "@/lib/converterDownload";
 import { contextState } from "../CommonJsx/ContextProvider";
 import { checkConverterDownload, redeemConverterCredit } from "@/api/converterPaymentApi";
 import { ensureConverterDownloadAccess, ensureConverterPackPurchase, trackConverterDashboardDownloadClick } from "../History/converterPayment";
@@ -177,17 +177,10 @@ function DashboardWorkspace() {
       const response = await fetch(url);
       if (!response.ok) throw new Error("Report download failed.");
       const blob = await response.blob();
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
       const original = latest?.file_name || "conversion";
       const dot = original.lastIndexOf(".");
       const stem = dot > 0 ? original.slice(0, dot) : original;
-      a.href = downloadUrl;
-      a.download = `${stem}_quality_report.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(downloadUrl);
+      saveBlob(blob, `${stem}_quality_report.pdf`);
     } catch (error) {
       console.error(error);
       toast.error("Report download failed. Please try again.");
