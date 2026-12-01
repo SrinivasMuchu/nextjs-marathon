@@ -179,6 +179,8 @@ export default function PartDesignView() {
                 },
                 headers: {
                     "user-uuid": localStorage.getItem("uuid"), // Moved UUID to headers for security
+                    // Viewer jobs are owner-only; admins open them from the admin panel.
+                    ...(localStorage.getItem("admin-uuid") ? { "admin-uuid": localStorage.getItem("admin-uuid") } : {}),
                 }
             });
 
