@@ -25,6 +25,14 @@ function getOrCreateUuid() {
   return uuid;
 }
 
+/** Viewer jobs are owner-only; admins opening a job from the admin panel send admin-uuid. */
+function statusHeaders() {
+  const headers = { "user-uuid": getOrCreateUuid() };
+  const adminUuid = typeof window !== "undefined" ? localStorage.getItem("admin-uuid") : null;
+  if (adminUuid) headers["admin-uuid"] = adminUuid;
+  return headers;
+}
+
 function DesignViewContent() {
   const searchParams = useSearchParams();
   const format = searchParams.get("format");
@@ -148,7 +156,7 @@ function DesignViewContent() {
       try {
         const response = await axios.get(`${BASE_URL}/v1/cad/get-status`, {
           params: { id: targetId, cad_type: "CAD_VIEWER" },
-          headers: { "user-uuid": getOrCreateUuid() },
+          headers: statusHeaders(),
         });
         // Owner check for a drawing returns this message. Mesh status does not.
         if (response?.data?.meta?.message === "File not found.") {
