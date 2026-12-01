@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { BASE_URL, toCadOutputCdnUrl, CAD_CONVERTER_EVENT } from '@/config';
-import { downloadConverterFile } from '@/lib/converterDownload';
+import { downloadConverterFile, saveBlob } from '@/lib/converterDownload';
 import styles from './FileHistory.module.css';
 import Pagenation from '../CommonJsx/Pagenation';
 import { sendClarityEvent, sendGAtagEvent } from "@/common.helper";
@@ -283,20 +283,13 @@ function FileHistoryCards({ cad_type, currentPage, setCurrentPage, totalPages,
       }
 
       const blob = await response.blob();
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
       const dot = file?.file_name ? file.file_name.lastIndexOf('.') : -1;
       // lastIndexOf returns -1 for names without an extension; slice(0, -1) would cut a letter.
       const stem =
         (dot > 0 ? file.file_name.slice(0, dot) : file?.file_name) ||
         file?.base_name ||
         'conversion';
-      a.href = downloadUrl;
-      a.download = `${stem}_quality_report.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(downloadUrl);
+      saveBlob(blob, `${stem}_quality_report.pdf`);
 
       sendGAtagEvent({
         event_name: 'converter_quality_report_download',
