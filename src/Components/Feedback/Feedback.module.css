@@ -571,7 +571,7 @@
   color: #3b3548;
 }
 
-/* Dashboard cards: G2 invite (flow 7b), files about to be deleted (11d) */
+/* Dashboard card: files about to be deleted (11d) */
 .dashCard {
   box-sizing: border-box;
   display: flex;
