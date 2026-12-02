@@ -456,7 +456,7 @@
   }
 }
 
-/* Feedback cards (files about to be deleted, G2 invite) — collapses to nothing when empty. */
+/* Feedback card (files about to be deleted) — collapses to nothing when empty. */
 .feedbackCards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

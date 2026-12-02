@@ -2,11 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
-import {
-  getAbandonedFiles, getReviewInvite, recordReviewInviteEvent,
-} from "@/api/feedbackApi";
-import { trackFeedbackEvent } from "@/lib/feedbackAnalytics";
+import { getAbandonedFiles } from "@/api/feedbackApi";
 import AbandonFeedback from "./AbandonFeedback";
 import FeedbackDialog from "./FeedbackDialog";
 import styles from "./Feedback.module.css";
@@ -87,66 +83,11 @@ function AbandonedFilesCard() {
   );
 }
 
-/**
- * 7b: G2 invite at the user's 3rd job (whatever the outcome) or 30 days after sign-up.
- * Text button only, no logo, nothing offered in return. The server decides who sees it and never reads ratings.
- */
-function ReviewInviteCard() {
-  const [invite, setInvite] = useState(null);
-
-  useEffect(() => {
-    let alive = true;
-    getReviewInvite()
-      .then((data) => {
-        if (!alive || !data?.show || !data.url) return;
-        setInvite(data);
-        recordReviewInviteEvent("shown");
-      })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, []);
-
-  if (!invite) return null;
-  const dismiss = () => {
-    recordReviewInviteEvent("dismissed");
-    setInvite(null);
-  };
-
-  return (
-    <section className={styles.dashCard} aria-label="Review Marathon OS">
-      <button type="button" className={styles.close} aria-label="Dismiss" onClick={dismiss}>
-        <X size={16} />
-      </button>
-      <p className={styles.dashTitle}>Would you review Marathon OS on G2?</p>
-      <p className={styles.dashText}>
-        {invite.jobs >= 2 ? `You've used Marathon for ${invite.jobs} files. ` : ""}
-        An honest review, good or bad, helps other engineers decide. It takes about five minutes.
-      </p>
-      <div className={styles.dashActions}>
-        <a
-          className={styles.linkBtn}
-          href={invite.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => {
-            recordReviewInviteEvent("clicked");
-            trackFeedbackEvent("review_site_clicked", { event_label: "g2:dashboard", source: "dashboard" });
-            setInvite(null);
-          }}
-        >
-          Write a review on G2
-        </a>
-      </div>
-    </section>
-  );
-}
-
-/** Feedback cards under the dashboard's credits / latest-file row. Renders nothing when neither applies. */
+/** Feedback cards under the dashboard's credits / latest-file row. Renders nothing when it does not apply. */
 export default function DashboardFeedbackCards({ className = "" }) {
   return (
     <div className={className}>
       <AbandonedFilesCard />
-      <ReviewInviteCard />
     </div>
   );
 }

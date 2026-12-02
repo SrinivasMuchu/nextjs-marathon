@@ -113,27 +113,6 @@ export async function withdrawTestimonial(id) {
   return unwrap(data);
 }
 
-/** Flow 7: G2 invite card. */
-export async function getReviewInvite() {
-  const { data } = await axios.get(`${BASE_URL}${FEEDBACK_API_BASE}/review-invite`, {
-    headers: userUuidHeader(),
-    timeout: 20_000,
-  });
-  return unwrap(data);
-}
-
-export async function recordReviewInviteEvent(event) {
-  try {
-    await axios.post(`${BASE_URL}${FEEDBACK_API_BASE}/review-invite/event`, { event }, {
-      headers: userUuidHeader(),
-      timeout: 10_000,
-      validateStatus: (s) => s < 500,
-    });
-  } catch {
-    // best-effort
-  }
-}
-
 /** Flow 4c: the email rating page. Opening it never saves; only Save does. */
 export async function getEmailRatingContext(token, rating) {
   const { data } = await axios.get(`${BASE_URL}${FEEDBACK_API_BASE}/email/context`, {
