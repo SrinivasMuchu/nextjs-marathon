@@ -11,6 +11,17 @@ export const FEEDBACK_PROMPT_EVENT = "marathon:feedback-prompt";
  */
 export const FEEDBACK_PROMPT_DELAY_MS = 3000;
 
+// True while a feedback form opened from an email link is on screen: no dashboard catch-up card on top of it.
+let emailFeedbackOpen = false;
+
+export function setEmailFeedbackOpen(open) {
+  emailFeedbackOpen = Boolean(open);
+}
+
+export function isEmailFeedbackOpen() {
+  return emailFeedbackOpen;
+}
+
 // Jobs whose stars are already on screen (e.g. the paid success modal): no corner card for them.
 const inlineJobs = new Set();
 

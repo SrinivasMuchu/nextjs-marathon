@@ -5,9 +5,10 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { getFeedbackContext, getPendingFeedback, recordFeedbackPromptEvent } from "@/api/feedbackApi";
-import { FEEDBACK_PROMPT_DELAY_MS, FEEDBACK_PROMPT_EVENT } from "@/lib/feedbackPrompt";
+import { FEEDBACK_PROMPT_DELAY_MS, FEEDBACK_PROMPT_EVENT, isEmailFeedbackOpen } from "@/lib/feedbackPrompt";
 import { trackFeedbackEvent } from "@/lib/feedbackAnalytics";
 import ConversionFeedbackForm from "./ConversionFeedbackForm";
+import EmailFeedbackLauncher from "./EmailFeedbackLauncher";
 import FailedJobFeedback from "./FailedJobFeedback";
 import styles from "./Feedback.module.css";
 
@@ -201,7 +202,7 @@ export default function FeedbackHost() {
     if (typeof window === "undefined" || !localStorage.getItem("uuid")) return undefined;
     pendingChecked.current = true;
     const timer = window.setTimeout(async () => {
-      if (busy.current || showing.current) return;
+      if (busy.current || showing.current || isEmailFeedbackOpen()) return;
       busy.current = true;
       try {
         const context = await getPendingFeedback();
@@ -224,12 +225,15 @@ export default function FeedbackHost() {
 
   promptRef.current = prompt;
 
-  if (!prompt || !mounted) return null;
+  const launcher = <EmailFeedbackLauncher />;
+  if (!prompt || !mounted) return launcher;
   const { context, source, kind } = prompt;
 
   if (kind === "stopped") {
     return (
-      <CenteredFeedback label="Tell us what you needed" onClose={dismiss}>
+      <>
+        {launcher}
+        <CenteredFeedback label="Tell us what you needed" onClose={dismiss}>
         <FailedJobFeedback
           variant="corner"
           context={context}
@@ -238,12 +242,15 @@ export default function FeedbackHost() {
           cancelled
           onClose={dismiss}
         />
-      </CenteredFeedback>
+        </CenteredFeedback>
+      </>
     );
   }
 
   return (
-    <CenteredFeedback label="Rate your conversion" onClose={dismiss}>
+    <>
+      {launcher}
+      <CenteredFeedback label="Rate your conversion" onClose={dismiss}>
       <ConversionFeedbackForm
         compact
         context={context}
@@ -258,6 +265,7 @@ export default function FeedbackHost() {
           }));
         }}
       />
-    </CenteredFeedback>
+      </CenteredFeedback>
+    </>
   );
 }

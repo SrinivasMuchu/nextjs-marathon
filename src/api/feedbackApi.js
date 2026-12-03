@@ -112,22 +112,3 @@ export async function withdrawTestimonial(id) {
   });
   return unwrap(data);
 }
-
-/** Flow 4c: the email rating page. Opening it never saves; only Save does. */
-export async function getEmailRatingContext(token, rating) {
-  const { data } = await axios.get(`${BASE_URL}${FEEDBACK_API_BASE}/email/context`, {
-    params: { t: token, r: rating || undefined },
-    timeout: 20_000,
-  });
-  return unwrap(data);
-}
-
-export async function submitEmailRating(payload) {
-  // Logged in: the server refuses the write if this link belongs to another account (B2).
-  const { data } = await axios.post(`${BASE_URL}${FEEDBACK_API_BASE}/email`, payload, {
-    headers: userUuidHeader(),
-    timeout: 20_000,
-    validateStatus: (s) => s < 500,
-  });
-  return unwrap(data);
-}
