@@ -2,11 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { getEmailRatingContext, submitEmailRating } from "@/api/feedbackApi";
-import ConversionFeedbackForm from "./ConversionFeedbackForm";
-import AbandonFeedback from "./AbandonFeedback";
-import { CardHeader } from "./FeedbackHost";
+import { useRouter, useSearchParams } from "next/navigation";
+import { emailFeedbackHref } from "./EmailFeedbackLauncher";
 import styles from "./Feedback.module.css";
 
 const PAGE = {
@@ -19,101 +16,68 @@ const PAGE = {
 };
 
 /**
- * Flow 4c: the page an email star link opens. The star from the link is pre-selected, but NOTHING is saved
- * on page load — mail scanners open links and run JavaScript. The rating saves only on "Save rating".
- * No login: the signed token in the link (one job, 14 days) is the only key.
+ * Older feedback emails link here with ?t=TOKEN&r=N&s=SOURCE. The form now lives on the dashboard, so this
+ * page only reads which job the token names and forwards there. The token's expiry and signature don't
+ * matter any more: the dashboard needs the owner's login, and nothing is saved until they press Save.
+ * Token: base64url("kind.jobType.jobId.expMs.sig"), kind r = rate, a = why not downloaded.
  */
+function jobFromToken(token) {
+  try {
+    const b64 = String(token || "").replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const [kind, jobType, jobId] = window.atob(padded).split(".");
+    if (!["r", "a"].includes(kind) || !["converter", "drawing"].includes(jobType)) return null;
+    if (!/^[a-f0-9]{24}$/i.test(jobId || "")) return null;
+    return { kind: kind === "a" ? "abandon" : "rate", jobType, jobId };
+  } catch {
+    return null;
+  }
+}
+
 export default function EmailRatingPage() {
   const params = useSearchParams();
-  const [token, setToken] = useState("");
-  const [star, setStar] = useState(0);
-  const [source, setSource] = useState("email_link");
-  const [ready, setReady] = useState(false);
-  const [state, setState] = useState({ loading: true, error: "", context: null });
-  const fetched = useRef(false);
+  const router = useRouter();
+  const [failed, setFailed] = useState(false);
+  const done = useRef(false);
 
-  // The token is taken out of the URL before analytics run. Read it after mount so the
-  // server render and the first client render both show the loading state.
   useEffect(() => {
-    let stored = "";
-    let storedStar = "";
-    let storedSource = "";
+    if (done.current) return; // StrictMode runs effects twice; the storage is already read and cleared
+    done.current = true;
+    // app/layout.js moves t/r/s into sessionStorage and off the URL before analytics run.
+    const stored = {};
     try {
-      stored = sessionStorage.getItem("feedback_rate_t") || "";
-      storedStar = sessionStorage.getItem("feedback_rate_r") || "";
-      storedSource = sessionStorage.getItem("feedback_rate_s") || "";
+      ["t", "r", "s"].forEach((key) => {
+        stored[key] = sessionStorage.getItem(`feedback_rate_${key}`) || "";
+        sessionStorage.removeItem(`feedback_rate_${key}`);
+      });
     } catch {
-      stored = "";
+      // private mode: fall back to the URL
     }
-    const t = stored || params.get("t") || "";
-    const r = storedStar || params.get("r") || "";
-    const s = storedSource || params.get("s") || "";
-    setToken(t);
-    setStar(Number(r) || 0);
-    setSource(s === "deletion_email" ? "deletion_email" : "email_link");
-    setReady(true);
-  }, [params]);
-
-  useEffect(() => {
-    if (!ready || fetched.current) return;
-    fetched.current = true; // one hit per page view (StrictMode would otherwise count two)
-    if (!token) {
-      setState({ loading: false, error: "This link is incomplete.", context: null });
+    const read = (key) => stored[key] || params.get(key) || "";
+    const job = jobFromToken(read("t"));
+    if (!job) {
+      setFailed(true);
       return;
     }
-    getEmailRatingContext(token, star >= 1 && star <= 5 ? star : undefined)
-      .then((context) => setState({ loading: false, error: "", context }))
-      .catch((err) => setState({ loading: false, error: err?.message || "This link has expired.", context: null }));
-  }, [ready, token, star]);
-
-  const { loading, error, context } = state;
-  const submitFn = (payload) => submitEmailRating({ ...payload, t: token, source });
-
-  let body;
-  if (loading) {
-    body = <p className={styles.muted}>Loading…</p>;
-  } else if (error || !context) {
-    body = (
-      <div className={styles.form}>
-        <p className={styles.title}>We couldn&apos;t open this rating</p>
-        <p className={styles.muted}>{error || "This link has expired."}</p>
-        <Link className={styles.linkBtn} href="/dashboard">Rate it from your dashboard</Link>
-      </div>
-    );
-  } else if (context.kind === "abandon") {
-    body = (
-      <AbandonFeedback
-        context={context}
-        submitFn={submitFn}
-        source="email_link"
-        title={`Was something wrong with ${context.job?.file_name || "your file"}?`}
-      />
-    );
-  } else if (!context.rateable) {
-    body = (
-      <div className={styles.form}>
-        <p className={styles.title}>This file can&apos;t be rated</p>
-        <p className={styles.muted}>It may still be converting, or it was a sample file.</p>
-      </div>
-    );
-  } else {
-    body = (
-      <ConversionFeedbackForm
-        context={context}
-        source={source}
-        channel="email"
-        dashboardHint={false}
-        initialRating={star >= 1 && star <= 5 ? star : 0}
-        submitFn={submitFn}
-        header={<CardHeader context={context} />}
-      />
-    );
-  }
+    router.replace(emailFeedbackHref({
+      ...job,
+      rating: Number(read("r")) || 0,
+      source: read("s") === "deletion_email" ? "deletion_email" : "email_link",
+    }));
+  }, [params, router]);
 
   return (
     <main style={PAGE}>
       <div className={styles.modal} style={{ boxShadow: "0 18px 48px rgba(32, 16, 64, 0.10)", border: "1px solid #ebe7f2" }}>
-        {body}
+        {failed ? (
+          <div className={styles.form}>
+            <p className={styles.title}>We couldn&apos;t open this rating</p>
+            <p className={styles.muted}>This link is incomplete. You can rate your files from your dashboard.</p>
+            <Link className={styles.linkBtn} href="/dashboard">Go to your dashboard</Link>
+          </div>
+        ) : (
+          <p className={styles.muted}>Opening your dashboard…</p>
+        )}
       </div>
     </main>
   );

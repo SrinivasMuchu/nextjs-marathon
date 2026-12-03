@@ -12,7 +12,7 @@ import styles from "./Feedback.module.css";
  * "The result looks wrong" opens the route's flow 1 tags and "ask an engineer" (a flow 5 case).
  * Price, later, just checking and "got it from the preview" get nothing more: no discount, no re-run offer.
  *
- * `submitFn` / `context` let the email rating page reuse this with its signed token.
+ * `submitFn` / `context` let a caller supply its own submit and context.
  */
 export default function AbandonFeedback({
   jobId,
@@ -21,10 +21,12 @@ export default function AbandonFeedback({
   context: contextProp = null,
   submitFn = null,
   title = "Not what you expected?",
+  fromEmail = false,
   onDone,
   onClose,
 }) {
   const [context, setContext] = useState(contextProp);
+  const [loadError, setLoadError] = useState("");
   const [reason, setReason] = useState("");
   const [tags, setTags] = useState([]);
   const [comment, setComment] = useState("");
@@ -38,10 +40,20 @@ export default function AbandonFeedback({
     let alive = true;
     getFeedbackContext(jobId, jobType)
       .then((data) => { if (alive) setContext(data); })
-      .catch(() => {});
+      .catch((err) => { if (alive) setLoadError(err?.message || "Couldn't load this file."); });
     return () => { alive = false; };
   }, [contextProp, jobId, jobType]);
 
+  if (loadError) {
+    return (
+      <div className={styles.form}>
+        <p className={styles.muted}>{loadError}</p>
+        {fromEmail ? (
+          <p className={styles.muted}>If you have more than one Marathon account, log in with the email address the message was sent to.</p>
+        ) : null}
+      </div>
+    );
+  }
   if (!context?.content) return <p className={styles.muted}>Loading…</p>;
   const { job, content } = context;
   const reasons = content.abandon_reasons || [];
