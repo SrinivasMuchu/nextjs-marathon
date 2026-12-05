@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
 import { BASE_URL } from "@/config";
+import { buildHomeFaqItems } from "@/data/homeFaqs";
+import FaqPageJsonLd from "@/Components/JsonLdSchemas/FaqPageJsonLd";
 import HomeHero from "./HomeHero";
 
 async function loadConverterPricing(uuid) {
@@ -22,5 +24,16 @@ export default async function HomeLandingNew() {
   const drawingPrices = await fetchTechDrawPriceDisplay();
   const uuid = cookies().get("uuid")?.value || "";
   const converterInfo = await loadConverterPricing(uuid);
-  return <HomeHero initialDrawingPrices={drawingPrices} initialConverterInfo={converterInfo} />;
+  const drawingLabel = drawingPrices?.totalLabel || "";
+  const faqSchemaData = buildHomeFaqItems({
+    converterInfo,
+    drawingLabel,
+  });
+
+  return (
+    <>
+      <FaqPageJsonLd faqSchemaData={faqSchemaData} />
+      <HomeHero initialDrawingPrices={drawingPrices} initialConverterInfo={converterInfo} />
+    </>
+  );
 }
