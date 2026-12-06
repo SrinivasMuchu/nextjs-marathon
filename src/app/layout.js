@@ -11,7 +11,7 @@ import { ConverterPricingSeedProvider } from "@/Components/CadUploadingHome/CadF
 import { getConverterPricingForRender } from "@/lib/converterPricingServer";
 import AnnouncementBanner from "@/Components/HomePages/AnnouncementBanner/AnnouncementBanner";
 import { CadFormProvider } from "@/Components/CadServicePages/CadFormContext";
-import { GOOGLE_ADSENSE_CLIENT_ID } from "@/config";
+import { ASSET_PREFIX_URL, GOOGLE_ADSENSE_CLIENT_ID } from "@/config";
 import AdSenseScript from "@/Components/CommonJsx/Adsense/AdSenseScript";
 
 
@@ -36,7 +36,8 @@ const roboto = Roboto({
 const GA_TRACKING_ID = "G-6P47TN4FMC";
 const BASE_URL = "https://marathon-os.com";
 const ORG_ID = `${BASE_URL}/#organization`;
-const ORG_LOGO_URL = `${BASE_URL}/org-logo.png`;
+// Official square brand mark (same asset used before for Organization / OG).
+const ORG_LOGO_URL = `${ASSET_PREFIX_URL}logo-1.png`;
 
 // Official profiles only. Add X / YouTube / GitHub here when Marathon OS accounts exist.
 const ORGANIZATION_SAME_AS = [
@@ -73,8 +74,8 @@ const organizationJsonLd = {
   logo: {
     "@type": "ImageObject",
     url: ORG_LOGO_URL,
-    width: 512,
-    height: 512,
+    width: 210,
+    height: 211,
   },
   image: ORG_LOGO_URL,
   description:
