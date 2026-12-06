@@ -11,7 +11,7 @@ import { ConverterPricingSeedProvider } from "@/Components/CadUploadingHome/CadF
 import { getConverterPricingForRender } from "@/lib/converterPricingServer";
 import AnnouncementBanner from "@/Components/HomePages/AnnouncementBanner/AnnouncementBanner";
 import { CadFormProvider } from "@/Components/CadServicePages/CadFormContext";
-import { ASSET_PREFIX_URL, GOOGLE_ADSENSE_CLIENT_ID } from "@/config";
+import { GOOGLE_ADSENSE_CLIENT_ID } from "@/config";
 import AdSenseScript from "@/Components/CommonJsx/Adsense/AdSenseScript";
 
 
@@ -34,14 +34,29 @@ const roboto = Roboto({
 });
 
 const GA_TRACKING_ID = "G-6P47TN4FMC";
-const LINKEDIN_PARTNER_ID = "9449508";
 const BASE_URL = "https://marathon-os.com";
+const ORG_ID = `${BASE_URL}/#organization`;
+const ORG_LOGO_URL = `${BASE_URL}/org-logo.png`;
+
+// Official profiles only. Add X / YouTube / GitHub here when Marathon OS accounts exist.
+const ORGANIZATION_SAME_AS = [
+  "https://www.linkedin.com/company/marathon-os",
+];
 
 // A raw og:url in <head> is not part of the Metadata API merge, so it stayed
 // on every page (and disagreed with pages that set openGraph.url). "./" resolves
 // to the current path on the canonical host. A page openGraph object replaces this.
 export const metadata = {
   metadataBase: new URL(BASE_URL),
+  icons: {
+    icon: [
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/favicon-192.png", sizes: "192x192", type: "image/png" }],
+    shortcut: "/favicon-48.png",
+  },
   openGraph: {
     url: "./",
     type: "website",
@@ -52,13 +67,30 @@ export const metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": `${BASE_URL}/#organization`,
+  "@id": ORG_ID,
   name: "Marathon OS",
   url: `${BASE_URL}/`,
-  logo: `${ASSET_PREFIX_URL}logo-1.png`,
-  image: `${ASSET_PREFIX_URL}logo-1.png`,
-    description: "Marathon OS™ ☝ Explore downloadable CAD designs, open STEP, IGES, STL, DXF and DWG online and convert files fast with Marathon OS. Simple tools, quick previews, zero clutter.",
-    sameAs: ["https://www.linkedin.com/company/marathon-os"],
+  logo: {
+    "@type": "ImageObject",
+    url: ORG_LOGO_URL,
+    width: 512,
+    height: 512,
+  },
+  image: ORG_LOGO_URL,
+  description:
+    "Marathon OS is an online CAD platform to convert, view and draw engineering files in the browser — STEP, STL, 3MF, IGES, OBJ, 3DM, DXF, DWG and more.",
+  sameAs: ORGANIZATION_SAME_AS,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "invite@marathon-os.com",
+      telephone: "+91-9899032961",
+      areaServed: "Worldwide",
+      availableLanguage: ["English"],
+      url: `${BASE_URL}/contact-us`,
+    },
+  ],
 };
 
 const jsonLdData = {
@@ -89,17 +121,18 @@ const jsonLdData = {
       "priceCurrency": "USD",
     },
   ],
-  "publisher": { "@id": `${BASE_URL}/#organization` },
+  "publisher": { "@id": ORG_ID },
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": `${BASE_URL}/`,
+  "@id": `${BASE_URL}/#website`,
   name: "Marathon OS",
   url: `${BASE_URL}/`,
-  description: "Marathon OS™ ☝ Explore downloadable CAD designs, open STEP, IGES, STL, DXF and DWG online and convert files fast with Marathon OS. Simple tools, quick previews, zero clutter.",
-  publisher: { "@id": `${BASE_URL}` },
+  description:
+    "Convert, view and draw CAD files online with Marathon OS — 11 formats, free 3D viewers, BOM extraction and STEP to 2D drawings.",
+  publisher: { "@id": ORG_ID },
   inLanguage: "en-US",
 };
 
@@ -110,37 +143,13 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" > 
       <head>
-        {/* DNS prefetch and preconnect for faster resource loading */}
-        <link rel="dns-prefetch" href="https://marathon-os.com" />
-        <link rel="preconnect" href="https://marathon-os.com" crossOrigin="anonymous" />
+        {/* Third-party origins only — preconnect to your own domain is wasted. */}
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-        <link rel="icon" href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg" />
-
-        <link rel="apple-touch-icon" href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg" />
-        <link rel="shortcut icon" href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg" type="image/x-icon"></link>
         <meta property="og:locale" content="en_US" />
-        <meta property="og:image" content={`${ASSET_PREFIX_URL}logo-1.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:site_name" content="Marathon OS" />
         <meta name="google-adsense-account" content={GOOGLE_ADSENSE_CLIENT_ID} />
-        <link
-          rel="icon"
-          href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg"
-        />
-        <link
-          rel="apple-touch-icon"
-          href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg"
-        />
-        <link
-          rel="shortcut icon"
-          href="https://d2o2bcehk92sin.cloudfront.net/m-logo.svg"
-          type="image/x-icon"
-        />
 
         <Script
           id="strip-feedback-token"
@@ -247,37 +256,20 @@ export default async function RootLayout({ children }) {
     `,
           }}
         />
-        {/* <Script
-          id="adsense-loader"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              if (window.location.hostname !== "localhost") {
-                const script = document.createElement('script');
-                script.async = true;
-                script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={GOOGLE_ADSENSE_CLIENT_ID}';
-                script.crossOrigin = 'anonymous';
-                document.head.appendChild(script);
-              }
-            `,
-          }}
-        /> */}
-        <Script
+        {/* Organization / WebSite / WebApplication JSON-LD in initial HTML for crawlers */}
+        <script
           id="json-ld-organization"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <Script
+        <script
           id="json-ld"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
-        <Script
+        <script
           id="json-ld-website"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
 
