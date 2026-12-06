@@ -203,6 +203,10 @@ export default async function RootLayout({ children }) {
           }}
         />
 
+        {/*
+          Clarity stub is installed immediately so early custom events queue; the
+          network tag loads after idle or first interaction (HOME-04 deferral).
+        */}
         <Script
           id="microsoft-clarity"
           strategy="afterInteractive"
@@ -210,11 +214,35 @@ export default async function RootLayout({ children }) {
             __html: `
     (function (h) {
       if (h !== "marathon-os.com" && h !== "www.marathon-os.com") return;
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "rmu78moi7c");
+      var c = window, l = document, a = "clarity", r = "script", i = "rmu78moi7c";
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      var loaded = false;
+      var idleTimer = null;
+      var events = ["pointerdown", "keydown", "scroll", "touchstart"];
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        for (var n = 0; n < events.length; n++) {
+          window.removeEventListener(events[n], load, true);
+        }
+        if (idleTimer != null) {
+          if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleTimer);
+          else clearTimeout(idleTimer);
+        }
+        var t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        var y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      }
+      for (var e = 0; e < events.length; e++) {
+        window.addEventListener(events[e], load, { capture: true, once: true, passive: true });
+      }
+      if (typeof window.requestIdleCallback === "function") {
+        idleTimer = window.requestIdleCallback(load, { timeout: 4000 });
+      } else {
+        idleTimer = setTimeout(load, 3500);
+      }
     })(window.location.hostname);
     `,
           }}
