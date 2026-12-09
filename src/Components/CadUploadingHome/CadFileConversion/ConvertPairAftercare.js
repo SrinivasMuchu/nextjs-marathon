@@ -16,7 +16,11 @@ import {
 } from 'lucide-react'
 import { converterTypes, featuredConversions } from '@/common.helper'
 import { getConverterPairContent } from '@/data/converterPairContent'
-import { isCadViewerFormatSlug } from '@/data/cadFormatViewerPages'
+import {
+  getCadViewerPath,
+  getViewerAliasSlugsForPrimary,
+  isCadViewerFormatSlug,
+} from '@/data/cadFormatViewerPages'
 import styles from './ConvertPairAftercare.module.css'
 
 const PRIVACY_ITEMS = [
@@ -70,28 +74,78 @@ function buildRelatedTools(from, to) {
   sameSource.forEach(push)
   sameOutput.slice(2).forEach(push)
 
-  // Formats without a viewer page (e.g. 3MF) link to nothing, so skip those cards.
+  // Primary + extension-alias viewers (stp/igs/brp) so sitemap URLs are not orphans.
   const viewerCards = [
-    {
-      from: to.toUpperCase(),
-      viewer: true,
-      title: `Open a ${to.toUpperCase()} file online`,
-      description: `Inspect the converted ${to.toUpperCase()} file before moving it into the next workflow.`,
-      href: `/tools/${to}-file-viewer`,
-    },
-    {
-      from: from.toUpperCase(),
-      viewer: true,
-      title: `Preview your ${from.toUpperCase()} model`,
-      description: 'Check the source geometry before starting a new conversion.',
-      href: `/tools/${from}-file-viewer`,
-    },
-  ].filter((card) => isCadViewerFormatSlug(card.from.toLowerCase()))
+    ...buildViewerCardsForFormat(to, {
+      title: (slug) => `Open a ${slug.toUpperCase()} file online`,
+      description: (slug, isAlias) =>
+        isAlias
+          ? `Same viewer for the .${slug} extension.`
+          : `Inspect the converted ${slug.toUpperCase()} file before moving it into the next workflow.`,
+    }),
+    ...buildViewerCardsForFormat(from, {
+      title: (slug) => `Preview your ${slug.toUpperCase()} model`,
+      description: (slug, isAlias) =>
+        isAlias
+          ? `Same viewer for the .${slug} extension.`
+          : 'Check the source geometry before starting a new conversion.',
+    }),
+  ]
 
   return [
     ...conversions.map(toRelatedCard),
     ...viewerCards,
   ]
+}
+
+function buildViewerCardsForFormat(slug, { title, description }) {
+  const key = String(slug || '').toLowerCase()
+  if (!isCadViewerFormatSlug(key)) return []
+
+  const cards = [
+    {
+      from: key.toUpperCase(),
+      viewer: true,
+      title: title(key, false),
+      description: description(key, false),
+      href: getCadViewerPath(key),
+    },
+  ]
+
+  for (const alias of getViewerAliasSlugsForPrimary(key)) {
+    const href = getCadViewerPath(alias)
+    if (!href) continue
+    cards.push({
+      from: alias.toUpperCase(),
+      viewer: true,
+      title: title(alias, true),
+      description: description(alias, true),
+      href,
+    })
+  }
+
+  return cards
+}
+
+/** Ensure curated relatedTools still expose extension-alias viewer URLs. */
+function withAliasViewerLinks(tools, from, to) {
+  const hrefs = new Set(tools.map((tool) => tool.href))
+  const extras = []
+  for (const slug of [from, to]) {
+    for (const alias of getViewerAliasSlugsForPrimary(slug)) {
+      const href = getCadViewerPath(alias)
+      if (!href || hrefs.has(href)) continue
+      hrefs.add(href)
+      extras.push({
+        from: alias.toUpperCase(),
+        viewer: true,
+        title: `Open a ${alias.toUpperCase()} file online`,
+        description: `Same viewer for the .${alias} extension.`,
+        href,
+      })
+    }
+  }
+  return extras.length ? [...tools, ...extras] : tools
 }
 
 function withSameOutputSiblings(curated, generated, to) {
@@ -136,10 +190,14 @@ function ConvertPairAftercare({ conversionParams }) {
   const { from, to, fromUpper, toUpper, uniquePage } = getConverterPairContent(conversionParams)
   const checks = uniquePage?.checks || getChecks(to, toUpper)
   const generatedTools = buildRelatedTools(from, to)
-  const relatedTools = withPdfToCadGuide(
-    uniquePage?.relatedTools
-      ? withSameOutputSiblings(uniquePage.relatedTools, generatedTools, to)
-      : generatedTools,
+  const relatedTools = withAliasViewerLinks(
+    withPdfToCadGuide(
+      uniquePage?.relatedTools
+        ? withSameOutputSiblings(uniquePage.relatedTools, generatedTools, to)
+        : generatedTools,
+      from,
+      to,
+    ),
     from,
     to,
   )

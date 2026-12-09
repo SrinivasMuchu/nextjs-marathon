@@ -2,11 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
+import {
+  LIBRARY_MODELS_LABEL,
+  LIBRARY_MODELS_SHORT,
+  PUBLIC_STATS_AS_OF,
+} from "@/data/publicStats";
 import useTechDrawPriceDisplay from "./useTechDrawPriceDisplay";
 import styles from "./CadDrawingPipeline.module.css";
 
 const HERO_STATS = [
-  { value: "15k+", label: "CAD files processed", accent: false },
+  { value: LIBRARY_MODELS_SHORT, label: `CAD files processed as of ${PUBLIC_STATS_AS_OF}`, accent: false },
   { value: "9 sheets", label: "Per drawing set", accent: true },
   { value: "4 min", label: "Average processing time", accent: true },
   { value: null, label: "Per drawing set", accent: true, priceKey: true },
@@ -31,7 +36,7 @@ export default function CadDrawingPipelineHero({
         </p>
 
         <h1 id="cad-pipeline-hero-title" className={styles.heroTitle}>
-          <span className={styles.heroTitleLine}>15,000+ CAD Files.</span>
+          <span className={styles.heroTitleLine}>{LIBRARY_MODELS_LABEL} CAD Files.</span>
           <span className={styles.heroTitleAccent}>Instant 2D Technical Drawings.</span>
         </h1>
 

@@ -8,6 +8,7 @@ import {
   getFreeConversionsPerUser,
   getSinglePriceLabelFromInfo,
 } from "@/lib/converterPricing";
+import { libraryModelsClaim } from "@/data/publicStats";
 
 function lowestPerFileLabel(info) {
   const packs = getConverterPacksFromInfo(info);
@@ -53,7 +54,7 @@ export function buildHomeFaqItems({ converterInfo = null, drawingLabel = "" } = 
     {
       question: "What is Marathon OS?",
       answer:
-        "Marathon OS is an online platform for engineering CAD files. You can convert between 11 CAD, mesh and drawing formats across 74 conversion routes, open 3D files in a free browser viewer, extract a bill of materials from STEP assemblies and turn STEP models into dimensioned 2D drawings. It also has a library of 15,000+ CAD models and a network of CAD designers you can hire. Marathon OS is a CAD file conversion platform at marathon-os.com, not related to the open-source mobile operating system of the same name.",
+        `Marathon OS is an online platform for engineering CAD files. You can convert between 11 CAD, mesh and drawing formats across 74 conversion routes, open 3D files in a free browser viewer, extract a bill of materials from STEP assemblies and turn STEP models into dimensioned 2D drawings. It also has a library of ${libraryModelsClaim()} and a network of CAD designers you can hire. Marathon OS is a CAD file conversion platform at marathon-os.com, not related to the open-source mobile operating system of the same name.`,
     },
     {
       question: "Is Marathon OS free?",
