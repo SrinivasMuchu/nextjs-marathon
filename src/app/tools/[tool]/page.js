@@ -143,7 +143,7 @@ export default async function ToolPage({ params }) {
       <>
         <FaqPageJsonLd faqSchemaData={viewerFaqs} />
         <ToolPageJsonLd
-          name={meta.title}
+          name={`Marathon OS ${meta.formatName} Viewer`}
           url={meta.canonicalUrl}
           description={meta.description}
           breadcrumbLinks={[
