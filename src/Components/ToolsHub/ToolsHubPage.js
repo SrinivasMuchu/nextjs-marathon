@@ -68,7 +68,7 @@ const QUICK_TOOLS_CARDS = [
   },
 ];
 
-/** Primary viewers only. stp / igs / brp stay off this grid and are linked once from their main viewer. */
+/** All sitemap viewers: 11 primaries + stp / igs / brp extension aliases. */
 const CAD_VIEWER_CARDS = getToolsHubViewerCards();
 
 /** Same conversion boxes as the converter page, one group per input format. */

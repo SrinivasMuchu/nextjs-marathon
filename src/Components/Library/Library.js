@@ -266,11 +266,22 @@ async function Library({ searchParams, pageConfig = null, clusterName = '' }) {
     breadcrumbSchemaLinks.push({ label: tagLabel });
   }
 
+  // ItemList/CollectionPage URL must be absolute and match this page's listing
+  // (path + ?page=N), so it lines up with the designs rendered below.
+  const itemListPath = buildLibraryHref({
+    category,
+    tags,
+    page: page > 1 ? page : undefined,
+    cluster_slug: clusterSlug,
+    file_format: pageConfig?.apiValue || undefined,
+  });
+  const collectionUrl = `${SITE_LIST_ORIGIN}${itemListPath}`;
+
   return (
     <>
       <LibraryListingPageJsonLd
         collectionName={LIBRARY_DEFAULT_H1}
-        collectionUrl={`${SITE_LIST_ORIGIN}/library`}
+        collectionUrl={collectionUrl}
         collectionDescription={LIBRARY_DEFAULT_DESCRIPTION}
         designs={designs}
         pagination={pagination}

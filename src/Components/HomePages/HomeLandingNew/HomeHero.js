@@ -12,6 +12,11 @@ import { getSinglePriceLabelFromInfo } from "@/lib/converterPricing";
 import useTechDrawPriceDisplay from "@/Components/CadDrawingPipeline/useTechDrawPriceDisplay";
 import HomePricing from "./HomePricing";
 import HomeFaq from "./HomeFaq";
+import {
+  FILES_CONVERTED_LABEL,
+  LIBRARY_MODELS_LABEL,
+  PUBLIC_STATS_AS_OF,
+} from "@/data/publicStats";
 import styles from "./HomeHero.module.css";
 
 const FAM = {
@@ -667,7 +672,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
 
       <section className={styles.proof} aria-label="Marathon OS in numbers">
         <div className={styles.proofGrid}>
-          <div className={styles.stat}><b>22,000+</b><span>files converted</span></div>
+          <div className={styles.stat}><b>{FILES_CONVERTED_LABEL}</b><span>files converted as of {PUBLIC_STATS_AS_OF}</span></div>
           <div className={styles.stat}><b>11</b><span>CAD, mesh and 2D formats</span></div>
           <div className={styles.stat}><b>74</b><span>conversion routes</span></div>
           <div className={styles.stat}><b>300 MB</b><span>per file</span></div>
@@ -751,7 +756,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
             <Link href="/library">
               <div className={styles.art}><LibraryArt /></div>
               <h3>CAD library</h3>
-              <p>15,000+ models, ready to download.</p>
+              <p>{LIBRARY_MODELS_LABEL} models as of {PUBLIC_STATS_AS_OF}, ready to download.</p>
               <span className={styles.more}>Browse models <Arrow /></span>
             </Link>
           </div>
@@ -1068,7 +1073,8 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
         <div className={`${styles.wrap} ${styles.duo}`}>
           <div className={styles.panel}>
             <p className={styles.eyebrow}>CAD library</p>
-            <p className={styles.num}>15,000+</p>
+            <p className={styles.num}>{LIBRARY_MODELS_LABEL}</p>
+            <p className={styles.sub}>as of {PUBLIC_STATS_AS_OF}</p>
             <h2>Ready-made CAD models</h2>
             <LibraryMosaic />
             <div className={styles.cats}>

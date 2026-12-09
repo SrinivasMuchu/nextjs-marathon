@@ -239,12 +239,23 @@ export default async function TwoDLibrary({
     breadcrumbSchemaLinks.push({ label: tagLabel });
   }
 
+  // ItemList/CollectionPage URL must be absolute and match this page's listing
+  // (path + ?page=N), so it lines up with the designs rendered below.
+  // Callers pass basePath for category/tag landings; clusters need the derived path.
+  const itemListPath = clusterSlug
+    ? build2dLibraryHref({
+        page: page > 1 ? page : undefined,
+        cluster_slug: clusterSlug,
+      })
+    : `${basePath}${page > 1 ? `?page=${page}` : ''}`;
+  const collectionUrl = `${SITE_LIST_ORIGIN}${itemListPath}`;
+
   return (
     <>
       <TechDrawPageViewTracker pageType="library_list" />
       <LibraryListingPageJsonLd
         collectionName={TWO_D_LIBRARY_H1}
-        collectionUrl={`${SITE_LIST_ORIGIN}${basePath}`}
+        collectionUrl={collectionUrl}
         collectionDescription={TWO_D_LIBRARY_DESCRIPTION}
         designs={designs}
         pagination={pagination}

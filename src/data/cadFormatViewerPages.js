@@ -19,14 +19,30 @@ export const CAD_VIEWER_FORMAT_SLUGS = [
 
 /**
  * stp, igs and brp are extension aliases of step, iges and brep.
- * Public results already list /tools/stp-file-viewer and /tools/brp-file-viewer
- * under their own titles, so those URLs stay self-canonical. /tools does not
- * repeat them. Each primary viewer links its alias once (see getViewerAliasLink).
+ * Public results list /tools/stp-file-viewer, /tools/igs-file-viewer and
+ * /tools/brp-file-viewer under their own titles (self-canonical). They stay in
+ * the sitemap, so /tools and matching converter pages must link them too.
+ * Primary viewer pages also link the alias once (see getViewerAliasLink).
  */
 export const CAD_VIEWER_ALIAS_OF = {
   stp: 'step',
   igs: 'iges',
   brp: 'brep',
+};
+
+const HUB_ALIAS_VIEWER_COPY = {
+  stp: {
+    description: 'Open STP (STEP) CAD files — same viewer as STEP, for the .stp extension.',
+    tags: ['STEP alias', 'Solid Model', 'CAD'],
+  },
+  igs: {
+    description: 'Open IGS (IGES) surface files — same viewer as IGES, for the .igs extension.',
+    tags: ['IGES alias', 'Surface', 'Legacy'],
+  },
+  brp: {
+    description: 'Open BRP (BREP) solids — same viewer as BREP, for the .brp extension.',
+    tags: ['BREP alias', 'Open CASCADE', 'Solid'],
+  },
 };
 
 /** Primary viewers on /tools, in the same format order as the converter directory. */
@@ -343,8 +359,26 @@ export function getViewerAliasLink(slug) {
   };
 }
 
+/** Alias extension slugs whose primary is `slug` (e.g. step → ['stp']). */
+export function getViewerAliasSlugsForPrimary(slug) {
+  const key = String(slug || '').toLowerCase();
+  return Object.keys(CAD_VIEWER_ALIAS_OF).filter((alias) => CAD_VIEWER_ALIAS_OF[alias] === key);
+}
+
+export function getCadViewerPath(slug) {
+  const key = String(slug || '').toLowerCase();
+  if (!FORMAT_CONFIG[key]) return null;
+  return `/tools/${key}-file-viewer`;
+}
+
+/**
+ * Primary format viewers plus extension-alias viewers (stp / igs / brp),
+ * matching the 14 URLs in sitemap_tool_viewers.xml.
+ */
 export function getToolsHubViewerCards() {
-  return CAD_VIEWER_HUB_ORDER.filter((slug) => FORMAT_CONFIG[slug] && !CAD_VIEWER_ALIAS_OF[slug]).map((slug) => {
+  const primaryCards = CAD_VIEWER_HUB_ORDER.filter(
+    (slug) => FORMAT_CONFIG[slug] && !CAD_VIEWER_ALIAS_OF[slug]
+  ).map((slug) => {
     const copy = HUB_VIEWER_COPY[slug];
     return {
       href: `/tools/${slug}-file-viewer`,
@@ -353,6 +387,20 @@ export function getToolsHubViewerCards() {
       tags: copy.tags,
     };
   });
+
+  const aliasCards = Object.keys(CAD_VIEWER_ALIAS_OF)
+    .filter((slug) => FORMAT_CONFIG[slug])
+    .map((slug) => {
+      const copy = HUB_ALIAS_VIEWER_COPY[slug];
+      return {
+        href: `/tools/${slug}-file-viewer`,
+        title: `${FORMAT_CONFIG[slug].formatName} Viewer`,
+        description: copy.description,
+        tags: copy.tags,
+      };
+    });
+
+  return [...primaryCards, ...aliasCards];
 }
 
 export function getCadViewerFormatConfig(slug) {

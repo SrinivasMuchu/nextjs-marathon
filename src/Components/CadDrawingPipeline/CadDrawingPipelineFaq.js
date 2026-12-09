@@ -1,3 +1,4 @@
+import { LIBRARY_MODELS_LABEL, libraryModelsClaim } from "@/data/publicStats";
 import styles from "./CadDrawingPipeline.module.css";
 
 function buildFaqItems(priceLabel) {
@@ -88,13 +89,13 @@ function buildFaqItems(priceLabel) {
     ),
   },
   {
-    question: "What is the 15,000+ drawing library on this page?",
+    question: `What is the ${LIBRARY_MODELS_LABEL} drawing library on this page?`,
     answer: (
       <p>
-        We have processed over 15,000 CAD files from our existing design database through this
-        pipeline. The library shows the range and quality of output across different part types —
-        from vehicle chassis and mechanical assemblies to complex custom geometries. These are
-        available to browse as reference examples. To generate drawings from{" "}
+        We have processed {libraryModelsClaim({ noun: 'CAD files' })} from our existing design
+        database through this pipeline. The library shows the range and quality of output across
+        different part types — from vehicle chassis and mechanical assemblies to complex custom
+        geometries. These are available to browse as reference examples. To generate drawings from{' '}
         <em>your own</em> CAD files, use the paid pipeline above.
       </p>
     ),

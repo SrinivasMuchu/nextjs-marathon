@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, RefreshCw } from "lucide-react";
+import { filesConvertedClaim } from "@/data/publicStats";
 import styles from "./ConversionFinalCta.module.css";
 
 function ConversionFinalCta() {
@@ -38,7 +39,7 @@ function ConversionFinalCta() {
 
         <span className={styles.proof}>
           <BadgeCheck size={14} aria-hidden="true" />
-          15,000+ files converted across 60+ specialist tools
+          {filesConvertedClaim()} across 60+ specialist tools
         </span>
       </div>
     </section>

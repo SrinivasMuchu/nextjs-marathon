@@ -10,6 +10,12 @@ const VIEWER_TOOLS = [
     description: 'Open STEP/STP assemblies and 3D geometry online.',
   },
   {
+    label: 'STP File Viewer',
+    href: '/tools/stp-file-viewer',
+    pill: 'STP',
+    description: 'Same STEP viewer for the .stp extension.',
+  },
+  {
     label: 'STL File Viewer',
     href: '/tools/stl-file-viewer',
     pill: 'STL',
@@ -20,6 +26,12 @@ const VIEWER_TOOLS = [
     href: '/tools/iges-file-viewer',
     pill: 'IGES',
     description: 'Preview IGES/IGS surfaces before manufacturing handoff.',
+  },
+  {
+    label: 'IGS File Viewer',
+    href: '/tools/igs-file-viewer',
+    pill: 'IGS',
+    description: 'Same IGES viewer for the .igs extension.',
   },
   {
     label: 'OBJ File Viewer',
@@ -44,6 +56,12 @@ const VIEWER_TOOLS = [
     href: '/tools/brep-file-viewer',
     pill: 'BREP',
     description: 'Open BREP boundary representation models in the browser.',
+  },
+  {
+    label: 'BRP File Viewer',
+    href: '/tools/brp-file-viewer',
+    pill: 'BRP',
+    description: 'Same BREP viewer for the .brp extension.',
   },
   {
     label: '3DM File Viewer',

@@ -12,6 +12,7 @@ const FORMAT_ROWS = [
     iconFg: '#d8c4ff',
     actions: [
       { label: 'View STEP files', href: '/tools/step-file-viewer' },
+      { label: 'View STP files', href: '/tools/stp-file-viewer' },
       { label: 'convert STEP to STL', href: '/tools/convert-step-to-stl' },
     ],
   },
@@ -23,6 +24,7 @@ const FORMAT_ROWS = [
     iconFg: '#b8f5cc',
     actions: [
       { label: 'View IGES files', href: '/tools/iges-file-viewer' },
+      { label: 'View IGS files', href: '/tools/igs-file-viewer' },
       { label: 'convert IGES to STEP', href: '/tools/convert-iges-to-step' },
     ],
   },
@@ -67,7 +69,10 @@ const FORMAT_ROWS = [
     extensions: '.brp, .brep',
     iconBg: 'rgba(234, 179, 8, 0.24)',
     iconFg: '#ffe9a3',
-    actions: [{ label: 'View BREP files', href: '/tools/brep-file-viewer' }],
+    actions: [
+      { label: 'View BREP files', href: '/tools/brep-file-viewer' },
+      { label: 'View BRP files', href: '/tools/brp-file-viewer' },
+    ],
   },
   {
     format: '3DM',

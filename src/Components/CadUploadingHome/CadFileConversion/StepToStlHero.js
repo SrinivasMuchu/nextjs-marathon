@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import CadFileConversionContent from "./CadFileConversionContent";
 import useConverterPriceDisplay from "@/Components/HomePages/shared/useConverterPriceDisplay";
 import { getConverterFaqQuestions, withConverterFaqPrice } from "@/data/cadToolFaqs";
+import { filesConvertedClaim } from "@/data/publicStats";
 import home from "@/Components/HomePages/HomeLandingNew/HomeHero.module.css";
 import styles from "./StepTo3dmHero.module.css";
 
@@ -680,7 +681,7 @@ export default function StepToStlHero() {
           <p className={styles.priceNotes}>
             <span>Charged only when you click Download</span>
             <span>Credits never expire</span>
-            <span>Over 22,000 files converted on Marathon OS</span>
+            <span>{filesConvertedClaim()} on Marathon OS</span>
           </p>
           <p className={styles.priceLinks}>
             <Link className={styles.more} href="/#pricing">See credit packs <MoreArrow /></Link>
