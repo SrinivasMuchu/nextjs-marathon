@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import { Star } from "lucide-react";
 import { toast } from "react-toastify";
 import { submitFeedback } from "@/api/feedbackApi";
 import { trackFeedbackEvent } from "@/lib/feedbackAnalytics";
+import { contextState } from "@/Components/CommonJsx/ContextProvider";
 import QuoteConsent from "./QuoteConsent";
 import MarkProblem from "./MarkProblem";
 import { getDrawingSheets } from "@/lib/feedbackPrompt";
 import styles from "./Feedback.module.css";
+
+/** Must match api_server feedbackCreditReward.helper.js launch defaults. */
+const REVIEW_CREDIT_AMOUNT = 2;
+const REVIEW_MIN_CHARS = 10;
 
 /** 1d — shown only while the server says the consented-file store and its 30-day deletion exist (D8). */
 export const FILE_CONSENT_TEXT =
@@ -89,6 +94,7 @@ export default function ConversionFeedbackForm({
   /** Hide the "change it from your dashboard" hint (email page, logged out). */
   dashboardHint = true,
 }) {
+  const { setUser } = useContext(contextState) || {};
   const { job, content, moment, feedback } = context;
   const isDrawing = job.job_type === "drawing";
   const earlier = feedback?.first_impression || null;
@@ -112,11 +118,14 @@ export default function ConversionFeedbackForm({
   const [done, setDone] = useState(false);
   const [savedFeedback, setSavedFeedback] = useState(null);
   const [quoteAsk, setQuoteAsk] = useState(false);
+  const [creditsAwarded, setCreditsAwarded] = useState(0);
   const consentEnabled = Boolean(context.consent_enabled) && channel === "in_app";
 
   const low = rating > 0 && rating <= 3;
   const high = rating >= 4;
   const fileLabel = job.file_name || "your file";
+  const reviewLen = comment.trim().length;
+  const reviewEarnsCredits = high && reviewLen >= REVIEW_MIN_CHARS;
 
   const lowTagIds = useMemo(() => new Set((content?.low_tags || []).map((t) => t.id)), [content]);
   const improveIds = useMemo(() => new Set((content?.improve_tags || []).map((t) => t.id)), [content]);
@@ -189,6 +198,17 @@ export default function ConversionFeedbackForm({
       };
       trackFeedbackEvent("feedback_details_sent", given);
       trackFeedbackEvent("feedback_given", given);
+      const awarded = Math.max(0, Math.floor(Number(data?.credits_awarded) || 0));
+      setCreditsAwarded(awarded);
+      if (awarded > 0) {
+        trackFeedbackEvent("feedback_credits_awarded", {
+          ...given,
+          credits_awarded: awarded,
+        });
+      }
+      if (data?.converter_credits != null && typeof setUser === "function") {
+        setUser((prev) => ({ ...prev, converter_credits: Number(data.converter_credits) || 0 }));
+      }
       setSavedFeedback(data?.feedback || null);
       setQuoteAsk(Boolean(data?.quote_ask));
       setDone(true);
@@ -210,13 +230,19 @@ export default function ConversionFeedbackForm({
   if (done) {
     return (
       <div className={`${styles.thanks} ${centered ? styles.centeredThanks : ""}`} role="status">
-        <p className={styles.thanksTitle}>Thanks — that helps us fix the right things.</p>
+        <p className={styles.thanksTitle}>
+          {creditsAwarded > 0
+            ? `Thanks — you earned ${creditsAwarded} credit${creditsAwarded === 1 ? "" : "s"}.`
+            : "Thanks — that helps us fix the right things."}
+        </p>
         <p className={styles.muted}>
-          {low
-            ? contactOk || consentFile
-              ? "An engineer will read this and may email you about it."
-              : dashboardHint ? "We read every rating. You can change it from your dashboard." : "We read every rating."
-            : dashboardHint ? "You can change your rating any time from your dashboard." : null}
+          {creditsAwarded > 0
+            ? "They’re on your account now. Use them on your next conversion."
+            : low
+              ? contactOk || consentFile
+                ? "An engineer will read this and may email you about it."
+                : dashboardHint ? "We read every rating. You can change it from your dashboard." : "We read every rating."
+              : dashboardHint ? "You can change your rating any time from your dashboard." : null}
         </p>
         {high && quoteAsk ? <QuoteConsent feedback={savedFeedback} /> : null}
         {onCancel ? (
@@ -303,7 +329,11 @@ export default function ConversionFeedbackForm({
           </label>
           {isAfterUse && earlier?.comment ? (
             <p className={styles.muted}>Change anything that&apos;s different now you&apos;ve used the file.</p>
-          ) : null}
+          ) : (
+            <p className={styles.muted}>
+              {REVIEW_MIN_CHARS}+ characters earns {REVIEW_CREDIT_AMOUNT} free credits.
+            </p>
+          )}
           <textarea
             id={`fb-review-${job._id}`}
             className={styles.textarea}
@@ -313,7 +343,11 @@ export default function ConversionFeedbackForm({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
           />
-          <p className={styles.muted}>We&apos;ll ask before we show it anywhere.</p>
+          <p className={styles.muted}>
+            {reviewEarnsCredits
+              ? `Ready — ${REVIEW_CREDIT_AMOUNT} credits after you send. We\u2019ll ask before we show it anywhere.`
+              : `${Math.max(0, REVIEW_MIN_CHARS - reviewLen)} more character${REVIEW_MIN_CHARS - reviewLen === 1 ? "" : "s"} for credits. We\u2019ll ask before we show it anywhere.`}
+          </p>
         </div>
       ) : null}
 
