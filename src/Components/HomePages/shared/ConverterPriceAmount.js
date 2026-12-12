@@ -1,10 +1,10 @@
 "use client";
 
-import useConverterPriceDisplay from "./useConverterPriceDisplay";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 
-/** Live converter single-download price from `/v1/cad/converter/pricing-info`. */
+/** Live converter single-download price from site-wide PricingProvider. */
 export default function ConverterPriceAmount({ as: Component = "strong", className, ...rest }) {
-  const { priceLabel } = useConverterPriceDisplay();
+  const { priceLabel } = usePricing();
 
   if (!priceLabel) return null;
 

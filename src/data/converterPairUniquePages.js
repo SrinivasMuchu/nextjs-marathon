@@ -196,7 +196,7 @@ export const UNIQUE_PAIR_PAGES = {
     faqs: [
       {
         question: 'Is the STL to STEP converter free?',
-        answer: 'Yes, your first 2 CAD file conversions are free, any size up to 300 MB, with every setting available. After that, each file uses one credit, charged only when you click Download. A single download costs $2.99 and credit packs bring the price down to $1.80 per file. Credits never expire.',
+        answer: 'Yes, your first 2 CAD file conversions are free, any size up to 300 MB, with every setting available. After that, each file uses one credit, charged only when you click Download. A single download costs {{singlePrice}} and credit packs bring the price down to {{packPrice}} per file. Credits never expire.',
       },
       {
         question: 'What is the difference between STL and STEP?',
@@ -1600,7 +1600,7 @@ export const UNIQUE_PAIR_PAGES = {
     faqs: [
       {
         question: 'Is the STEP to STL converter free?',
-        answer: 'Yes, your first 2 CAD file conversions are free, any size up to 300 MB, with every setting available. After that, each file uses one credit, charged only when you click Download. A single download costs $2.99 and credit packs bring the price down to $1.80 per file. Credits never expire.',
+        answer: 'Yes, your first 2 CAD file conversions are free, any size up to 300 MB, with every setting available. After that, each file uses one credit, charged only when you click Download. A single download costs {{singlePrice}} and credit packs bring the price down to {{packPrice}} per file. Credits never expire.',
       },
       {
         question: 'Is there a difference between STEP and STP files?',

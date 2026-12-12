@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import useConverterPriceDisplay from "../shared/useConverterPriceDisplay";
-import useTechDrawPriceDisplay from "@/Components/CadDrawingPipeline/useTechDrawPriceDisplay";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 import styles from "./ConversionFaq.module.css";
 
 function ConversionFaq() {
-  const { priceLabel: converterLabel } = useConverterPriceDisplay("$2.99");
-  const { totalLabel: drawingLabel } = useTechDrawPriceDisplay();
-  const formatPrice = converterLabel || "$2.99";
-  const drawPrice = drawingLabel || "$5.99";
+  const { priceLabel: converterLabel, drawingLabel } = usePricing();
+  const formatPrice = converterLabel || "a one-time payment";
+  const drawPrice = drawingLabel || "one flat price";
 
   const faqItems = [
     {

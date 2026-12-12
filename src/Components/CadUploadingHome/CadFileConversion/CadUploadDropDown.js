@@ -20,7 +20,7 @@ import {
 } from "./ConverterPricingDisplay";
 import { CONVERTER_HUB_PAGE } from "@/data/converterHubPage";
 import { getUniquePairPage } from "@/data/converterPairUniquePages";
-import { useConverterPricingSeed } from "./ConverterPricingSeed";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 
 const FORMAT_ALIASES = {
   stp: "step",
@@ -95,9 +95,13 @@ function CadDropDown({
   sourceUnits = "mm",
   setSourceUnits,
 }) {
-  const pricingSeed = useConverterPricingSeed();
+  const { pricingInfo: pricingSeed } = usePricing();
   const [pricingInfo, setPricingInfo] = React.useState(pricingSeed);
   const pairDefaultAppliedRef = useRef(false);
+
+  useEffect(() => {
+    if (pricingSeed) setPricingInfo((prev) => prev || pricingSeed);
+  }, [pricingSeed]);
 
   const formatFileSize = useCallback((bytes) => {
     const size = Number(bytes);
@@ -412,7 +416,7 @@ function CadDropDown({
         }
         return best;
       }, null);
-      const packPrice = cheapestPack?.label || "$1.80";
+      const packPrice = cheapestPack?.label || "";
 
       return (
         <div className={heroStyles.converterControls}>
@@ -443,7 +447,8 @@ function CadDropDown({
               />
             ) : (
               <p className={heroStyles.stepPricingNote}>
-                <strong>{shortNote.lead}</strong> {shortNote.rest} Packs from {packPrice} per file.{" "}
+                <strong>{shortNote.lead}</strong> {shortNote.rest}{" "}
+                {packPrice ? <>Packs from {packPrice} per file. </> : <>Credit packs available. </>}
                 <Link href="#converter-pricing-heading">See pricing</Link>
               </p>
             )}

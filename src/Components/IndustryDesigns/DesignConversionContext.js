@@ -86,7 +86,7 @@ export function DesignPostDownloadBannerHost() {
   const ctx = useDesignConversion();
   const { user, setUser, setUpdatedDetails } = useContext(contextState);
   const [packs, setPacks] = useState([]);
-  const [singlePriceLabel, setSinglePriceLabel] = useState('$2.99');
+  const [singlePriceLabel, setSinglePriceLabel] = useState('');
   const [singlePricing, setSinglePricing] = useState(null);
   const [pendingPack, setPendingPack] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
@@ -98,13 +98,13 @@ export function DesignPostDownloadBannerHost() {
       .then((info) => {
         if (cancelled) return;
         setPacks(getConverterPacksFromInfo(info));
-        setSinglePriceLabel(getSinglePriceLabelFromInfo(info) || '$2.99');
+        setSinglePriceLabel(getSinglePriceLabelFromInfo(info) || '');
         setSinglePricing(info?.pricing || null);
       })
       .catch(() => {
         if (!cancelled) {
           setPacks([]);
-          setSinglePriceLabel('$2.99');
+          setSinglePriceLabel('');
         }
       });
     return () => {

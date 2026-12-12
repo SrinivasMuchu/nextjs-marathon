@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import useConverterPriceDisplay from '@/Components/HomePages/shared/useConverterPriceDisplay';
+import { usePricing } from '@/Components/Pricing/PricingProvider';
 import styles from './LibraryConversionNudge.module.css';
 
 /**
@@ -11,8 +11,8 @@ import styles from './LibraryConversionNudge.module.css';
  * of the 3D library results grid.
  */
 function LibraryConversionNudge() {
-  const { priceLabel } = useConverterPriceDisplay('$2.99');
-  const price = priceLabel || '$2.99';
+  const { priceLabel } = usePricing();
+  const price = priceLabel || '';
 
   return (
     <aside className={styles.nudge} aria-label="CAD file converter">
@@ -25,7 +25,8 @@ function LibraryConversionNudge() {
       <div className={styles.copy}>
         <p className={styles.title}>Downloaded a model your software can&apos;t open?</p>
         <p className={styles.subtitle}>
-          Any library file, any of 60+ routes, up to 300 MB — {price} per download.
+          Any library file, any of 60+ routes, up to 300 MB
+          {price ? ` — ${price} per download` : " — pay per download"}.
         </p>
       </div>
 

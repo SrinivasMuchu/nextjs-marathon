@@ -1,5 +1,4 @@
 import { slugify } from '@/common.helper';
-import { TECHDRAW_CHECKOUT_TOTAL_USD } from '@/api/cadDrawingPipelineApi';
 
 export const TWO_D_LIBRARY_BASE = '/library/2d-technical-drawings';
 
@@ -115,7 +114,7 @@ export function getTwoDPriceLabel(design, fallbackLabel) {
   if (Number.isFinite(price) && price > 0) return `$${price.toFixed(2)}`;
   if (raw === 0 || raw === '0') return 'Free';
   if (fallbackLabel != null && fallbackLabel !== '') return fallbackLabel;
-  return `$${TECHDRAW_CHECKOUT_TOTAL_USD.toFixed(2)}`;
+  return '';
 }
 
 /** Design routes contain a MongoDB ObjectId (24 hex chars); category slugs do not. */

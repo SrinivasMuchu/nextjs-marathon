@@ -172,6 +172,7 @@ export default async function ToolPage({ params }) {
     const converterFaqs = withConverterFaqPrice(
       getConverterFaqQuestions(conversion),
       pricing.singlePriceLabel,
+      pricing.packPriceLabel,
     );
 
     return (

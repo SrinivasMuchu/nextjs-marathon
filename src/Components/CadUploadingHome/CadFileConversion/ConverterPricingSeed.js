@@ -1,19 +1,17 @@
 "use client";
 
-import React, { createContext, useContext } from "react";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 
-// Server-loaded pricing-info (see getConverterPricingForRender) so converter UI renders real
-// prices in the server HTML instead of waiting for the client fetch.
-const ConverterPricingSeedContext = createContext(null);
-
-export function ConverterPricingSeedProvider({ pricingInfo, children }) {
-  return (
-    <ConverterPricingSeedContext.Provider value={pricingInfo || null}>
-      {children}
-    </ConverterPricingSeedContext.Provider>
-  );
+/**
+ * @deprecated Use usePricing().pricingInfo — kept so older converter widgets keep working.
+ */
+export function useConverterPricingSeed() {
+  return usePricing().pricingInfo;
 }
 
-export function useConverterPricingSeed() {
-  return useContext(ConverterPricingSeedContext);
+/**
+ * @deprecated Root layout now wraps with PricingProvider. This is a no-op pass-through.
+ */
+export function ConverterPricingSeedProvider({ children }) {
+  return children;
 }

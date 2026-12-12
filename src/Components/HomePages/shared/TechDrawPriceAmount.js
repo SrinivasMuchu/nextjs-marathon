@@ -1,16 +1,16 @@
 "use client";
 
-import useTechDrawPriceDisplay from "@/Components/CadDrawingPipeline/useTechDrawPriceDisplay";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 
-/** Live TechDraw / STEP→2D pipeline price from `/v1/cad-techdraw/pricing-info`. */
+/** Live TechDraw / STEP→2D pipeline price from site-wide PricingProvider. */
 export default function TechDrawPriceAmount({ as: Component = "strong", className, ...rest }) {
-  const { totalLabel } = useTechDrawPriceDisplay();
+  const { drawingLabel } = usePricing();
 
-  if (!totalLabel) return null;
+  if (!drawingLabel) return null;
 
   return (
     <Component className={className} {...rest}>
-      {totalLabel}
+      {drawingLabel}
     </Component>
   );
 }

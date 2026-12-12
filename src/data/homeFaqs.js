@@ -3,26 +3,11 @@
  * Used by the visible FAQ and FAQPage JSON-LD so they cannot diverge.
  */
 import {
-  formatConverterPrice,
-  getConverterPacksFromInfo,
   getFreeConversionsPerUser,
+  getLowestPackPerFileLabelFromInfo,
   getSinglePriceLabelFromInfo,
 } from "@/lib/converterPricing";
 import { libraryModelsClaim } from "@/data/publicStats";
-
-function lowestPerFileLabel(info) {
-  const packs = getConverterPacksFromInfo(info);
-  let best = null;
-  packs.forEach((pack) => {
-    const credits = Number(pack.credits);
-    const total = Number(pack.price_with_gst);
-    if (!credits || !Number.isFinite(total) || total <= 0) return;
-    const each = total / credits;
-    if (best == null || each < best) best = each;
-  });
-  if (best == null) return "";
-  return formatConverterPrice(best, info?.pricing?.currency || "USD");
-}
 
 export function freeAnswer({ freeCount, singleLabel, perFileLabel, drawingLabel }) {
   const count = freeCount || 2;
@@ -47,7 +32,7 @@ export function drawingAnswer(drawingLabel) {
  */
 export function buildHomeFaqItems({ converterInfo = null, drawingLabel = "" } = {}) {
   const singleLabel = converterInfo ? getSinglePriceLabelFromInfo(converterInfo) : "";
-  const perFileLabel = converterInfo ? lowestPerFileLabel(converterInfo) : "";
+  const perFileLabel = converterInfo ? getLowestPackPerFileLabelFromInfo(converterInfo) : "";
   const freeCount = converterInfo ? getFreeConversionsPerUser(converterInfo) : 2;
 
   return [

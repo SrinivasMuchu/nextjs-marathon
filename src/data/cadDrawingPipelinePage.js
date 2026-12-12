@@ -2,7 +2,13 @@ export const PIPELINE_PAGE_TITLE =
   'STEP to 2D Drawing Converter – 3D to 2D PDF & DXF Online | Marathon OS';
 
 export const PIPELINE_PAGE_DESCRIPTION =
-  'Convert STEP and STP 3D models to 2D technical drawings online. Get dimensioned views and sections as PDF, DXF, SVG and FCStd in minutes. $5.99 per set.';
+  'Convert STEP and STP 3D models to 2D technical drawings online. Get dimensioned views and sections as PDF, DXF, SVG and FCStd in minutes.';
+
+/** Meta/description with live admin drawing price when available. */
+export function buildPipelinePageDescription(priceLabel = '') {
+  const priceBit = priceLabel ? ` ${priceLabel} per set.` : '';
+  return `${PIPELINE_PAGE_DESCRIPTION}${priceBit}`;
+}
 
 export const PIPELINE_H1 = '3D CAD to 2D Technical Drawing Generator';
 

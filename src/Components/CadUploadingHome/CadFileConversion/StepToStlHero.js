@@ -4,8 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CadFileConversionContent from "./CadFileConversionContent";
-import useConverterPriceDisplay from "@/Components/HomePages/shared/useConverterPriceDisplay";
-import { getConverterFaqQuestions, withConverterFaqPrice } from "@/data/cadToolFaqs";
+import { useConverterFaqs, useConverterPriceSentence } from "@/Components/Pricing/PricingProvider";
 import { filesConvertedClaim } from "@/data/publicStats";
 import home from "@/Components/HomePages/HomeLandingNew/HomeHero.module.css";
 import styles from "./StepTo3dmHero.module.css";
@@ -129,10 +128,8 @@ function StepViz() {
 export default function StepToStlHero() {
   const router = useRouter();
   const [cadTab, setCadTab] = useState(0);
-  const { priceLabel } = useConverterPriceDisplay();
-  const paid = priceLabel ? `${priceLabel} or ` : "";
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${paid}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("step-to-stl"), priceLabel);
+  const { priceLabel, packPriceLabel, paid, priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("step-to-stl");
 
   return (
     <>
@@ -675,7 +672,7 @@ export default function StepToStlHero() {
           <div className={styles.strip}>
             <div className={styles.stripFree}><span className={styles.stripIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg></span><div><b>2 files free</b><span>any size up to 300 MB</span></div></div>
             <div><span className={styles.stripIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></span><div><b>{paid}1 credit</b><span>per file, incl. tax</span></div></div>
-            <div><span className={styles.stripIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg></span><div><b>$1.80 per file</b><span>with a credit pack</span></div></div>
+            <div><span className={styles.stripIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg></span><div><b>{packPriceLabel ? `${packPriceLabel} per file` : "Lower with packs"}</b><span>with a credit pack</span></div></div>
             <div><span className={styles.stripIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" /><path d="M9 8h6M9 12h6" /></svg></span><div><b>Free reports</b><span>and free re-downloads</span></div></div>
           </div>
           <p className={styles.priceNotes}>

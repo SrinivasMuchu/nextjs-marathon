@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CadFileConversionContent from "./CadFileConversionContent";
-import useConverterPriceDisplay from "@/Components/HomePages/shared/useConverterPriceDisplay";
-import { getConverterFaqQuestions, withConverterFaqPrice } from "@/data/cadToolFaqs";
+import { useConverterFaqs, useConverterPriceSentence } from "@/Components/Pricing/PricingProvider";
 import home from "@/Components/HomePages/HomeLandingNew/HomeHero.module.css";
 import styles from "./StepTo3dmHero.module.css";
 
@@ -114,9 +113,9 @@ function FaqBody({ item }) {
 
 export default function IgesToObjHero() {
   const router = useRouter();
-  const { priceLabel } = useConverterPriceDisplay();
+  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
   const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("iges-to-obj"), priceLabel);
+  const faqs = withConverterFaqPrice(getConverterFaqQuestions("iges-to-obj"), priceLabel, packPriceLabel);
 
   return (
     <>

@@ -10,7 +10,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to 3DM converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Which Rhino versions open the file?",
@@ -60,7 +60,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to BREP converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "What is a BREP file?",
@@ -122,7 +122,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to IGES converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "What is the difference between IGS and IGES?",
@@ -184,7 +184,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to OBJ converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Why is my OBJ 1000 times too big in Blender?",
@@ -246,7 +246,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to OFF converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Is the OFF file ASCII?",
@@ -296,7 +296,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to PLY converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Is the PLY binary or ASCII?",
@@ -350,7 +350,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to STEP converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Can I convert 3MF to STP?",
@@ -416,7 +416,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the Marathon OS 3MF to STL converter free?",
-      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to $1.80 per file. Prices include tax, you pay only when you click Download and credits never expire."
+      "answer": "First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire."
     },
     {
       "question": "Why do I get one STL instead of several?",

@@ -7,8 +7,9 @@ import ContextWrapper from "@/Components/CommonJsx/ContextWrapper";
 import FloatingButton from "@/Components/CommonJsx/FloatingButton";
 import FeedbackHost from "@/Components/Feedback/FeedbackHost";
 import HomeTopNav from "@/Components/HomePages/HomepageTopNav/HomeTopNav";
-import { ConverterPricingSeedProvider } from "@/Components/CadUploadingHome/CadFileConversion/ConverterPricingSeed";
+import { PricingProvider } from "@/Components/Pricing/PricingProvider";
 import { getConverterPricingForRender } from "@/lib/converterPricingServer";
+import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
 import AnnouncementBanner from "@/Components/HomePages/AnnouncementBanner/AnnouncementBanner";
 import { CadFormProvider } from "@/Components/CadServicePages/CadFormContext";
 import { ASSET_PREFIX_URL, GOOGLE_ADSENSE_CLIENT_ID } from "@/config";
@@ -94,37 +95,6 @@ const organizationJsonLd = {
   ],
 };
 
-const jsonLdData = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Marathon OS",
-  "url": `${BASE_URL}/`,
-  "applicationCategory": "DesignApplication",
-  "operatingSystem": "Any (web browser)",
-  "description": "Online CAD tools to convert STEP, STL, 3MF, IGES, OBJ, 3DM, BREP, PLY, OFF, DXF and DWG files, view CAD models in 3D, extract a BOM and turn STEP models into 2D drawings.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "First 2 file conversions",
-      "price": "0",
-      "priceCurrency": "USD",
-    },
-    {
-      "@type": "Offer",
-      "name": "Single conversion download",
-      "price": "2.99",
-      "priceCurrency": "USD",
-    },
-    {
-      "@type": "Offer",
-      "name": "STEP to 2D drawing set",
-      "price": "5.99",
-      "priceCurrency": "USD",
-    },
-  ],
-  "publisher": { "@id": ORG_ID },
-};
-
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -137,9 +107,54 @@ const websiteJsonLd = {
   inLanguage: "en-US",
 };
 
+function buildWebApplicationJsonLd({ currency, singlePrice, drawingPrice }) {
+  const offers = [
+    {
+      "@type": "Offer",
+      name: "First 2 file conversions",
+      price: "0",
+      priceCurrency: currency,
+    },
+  ];
+  if (Number(singlePrice) > 0) {
+    offers.push({
+      "@type": "Offer",
+      name: "Single conversion download",
+      price: String(singlePrice),
+      priceCurrency: currency,
+    });
+  }
+  if (Number(drawingPrice) > 0) {
+    offers.push({
+      "@type": "Offer",
+      name: "STEP to 2D drawing set",
+      price: String(drawingPrice),
+      priceCurrency: currency,
+    });
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Marathon OS",
+    url: `${BASE_URL}/`,
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Any (web browser)",
+    description:
+      "Online CAD tools to convert STEP, STL, 3MF, IGES, OBJ, 3DM, BREP, PLY, OFF, DXF and DWG files, view CAD models in 3D, extract a BOM and turn STEP models into 2D drawings.",
+    offers,
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 export default async function RootLayout({ children }) {
-  // Cached 5 min; lets converter widgets render real prices in the server HTML.
-  const { pricingInfo } = await getConverterPricingForRender();
+  // Seed site-wide PricingProvider + JSON-LD from admin APIs (converter cached 5 min).
+  const { pricingInfo, singlePrice, currency } = await getConverterPricingForRender();
+  const drawingPrices = await fetchTechDrawPriceDisplay();
+  const jsonLdData = buildWebApplicationJsonLd({
+    currency: currency || drawingPrices?.currency || "USD",
+    singlePrice,
+    drawingPrice: drawingPrices?.total,
+  });
 
   return (
     <html lang="en" > 
@@ -287,7 +302,9 @@ export default async function RootLayout({ children }) {
               <HomeTopNav />
             </div>
             <main role="main">
-              <ConverterPricingSeedProvider pricingInfo={pricingInfo}>{children}</ConverterPricingSeedProvider>
+              <PricingProvider pricingInfo={pricingInfo} drawingPrices={drawingPrices}>
+                {children}
+              </PricingProvider>
             </main>
             <FloatingButton />
             <FeedbackHost />

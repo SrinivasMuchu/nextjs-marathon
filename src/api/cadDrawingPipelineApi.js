@@ -8,10 +8,6 @@ import { techDrawUserJobCdnBase } from "@/lib/techDraw/fetchTechDrawBundleFromPr
 
 export const TECHDRAW_API_BASE = "/v1/cad-techdraw";
 
-/** GST-inclusive checkout total (keep in sync with TECHDRAW_JOB_PRICE on API). */
-export const TECHDRAW_CHECKOUT_TOTAL_USD = 5.99;
-/** @deprecated Use TECHDRAW_CHECKOUT_TOTAL_USD — kept for card/JSON-LD imports. */
-export const TECHDRAW_BASE_PRICE_USD = TECHDRAW_CHECKOUT_TOTAL_USD;
 const TECHDRAW_GST_RATE = 0.18;
 
 /** Display price for TechDraw (checkout total includes GST). */
@@ -31,8 +27,8 @@ export function formatTechDrawPrice(amount, currency = "USD") {
 
 /**
  * Normalized labels for banners, buttons, and Razorpay copy.
- * Called with no args it falls back to the $5.99 constant; pass the live admin
- * numbers so the UI quotes what Razorpay will actually charge.
+ * Pass live admin numbers so the UI quotes what checkout will charge.
+ * With no args (or missing numbers) returns empty labels — never invent a price.
  * @param {number} [basePrice] pre-GST price (`price` / `base_price` from the API)
  * @param {number} [totalWithGst] GST-inclusive checkout total (`price_with_gst`)
  */
@@ -43,11 +39,20 @@ export function getTechDrawPriceDisplay(basePrice, totalWithGst) {
   const hasBase = Number.isFinite(liveBase) && liveBase >= 0;
   const hasTotal = Number.isFinite(liveTotal) && liveTotal >= 0;
 
-  let total;
-  if (hasTotal) total = liveTotal;
-  else if (hasBase) total = Math.round(liveBase * (1 + TECHDRAW_GST_RATE) * 100) / 100;
-  else total = TECHDRAW_CHECKOUT_TOTAL_USD;
+  if (!hasTotal && !hasBase) {
+    return {
+      base: 0,
+      total: 0,
+      currency,
+      baseLabel: "",
+      totalLabel: "",
+      perSetLabel: "",
+    };
+  }
 
+  const total = hasTotal
+    ? liveTotal
+    : Math.round(liveBase * (1 + TECHDRAW_GST_RATE) * 100) / 100;
   const base = hasBase ? liveBase : Math.round((total / (1 + TECHDRAW_GST_RATE)) * 100) / 100;
   const totalLabel = formatTechDrawPrice(total, currency);
   return {
@@ -106,7 +111,7 @@ export async function fetchTechDrawPriceDisplay() {
     return display;
   } catch (err) {
     if (typeof console !== "undefined") {
-      console.warn("[techdraw] pricing-info failed, using fallback:", err?.message || err);
+      console.warn("[techdraw] pricing-info failed:", err?.message || err);
     }
     return getTechDrawPriceDisplay();
   }

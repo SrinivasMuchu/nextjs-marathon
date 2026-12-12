@@ -4,13 +4,14 @@ import React, { useCallback, useContext, useMemo, useRef, useState } from "react
 import { toast } from "react-toastify";
 import TwoDTechnicalDrawingContentClient from "./TwoDTechnicalDrawingContentClient";
 import ConverterDownloadFlow from "@/Components/History/ConverterDownloadFlow";
-import { checkTwoDLibraryDownload, getTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
+import { checkTwoDLibraryDownload } from "@/api/cadDrawingPipelineApi";
 import { buildConverterPricingDisplay } from "@/lib/converterPricing";
 import { ensureTwoDLibraryDownloadAccess } from "./twoDLibraryDownloadPayment";
 import { contextState } from "@/Components/CommonJsx/ContextProvider";
+import useTechDrawPriceDisplay from "@/Components/CadDrawingPipeline/useTechDrawPriceDisplay";
 
 /**
- * Client wrapper for public 2D library design pages — gates ZIP/PDF/SVG/DXF downloads behind $5.99 payment.
+ * Client wrapper for public 2D library design pages — gates ZIP/PDF/SVG/DXF downloads behind paid checkout.
  */
 export default function TwoDLibraryDrawingDownloads({
   designId,
@@ -21,7 +22,7 @@ export default function TwoDLibraryDrawingDownloads({
   const [openDownloadFlow, setOpenDownloadFlow] = useState(false);
   const [downloadPricing, setDownloadPricing] = useState(null);
   const pendingHrefRef = useRef("");
-  const prices = useMemo(() => getTechDrawPriceDisplay(), []);
+  const prices = useTechDrawPriceDisplay();
 
   const triggerBrowserDownload = useCallback((href) => {
     if (!href) return;

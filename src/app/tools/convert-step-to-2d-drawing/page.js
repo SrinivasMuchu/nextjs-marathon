@@ -33,7 +33,7 @@ import React, { Suspense } from "react";
 import TechDrawPageViewTracker from "@/Components/CadDrawingPipeline/TechDrawPageViewTracker";
 import { buildPageMetadata } from "@/lib/seo/pageMetadata";
 import {
-  PIPELINE_PAGE_DESCRIPTION,
+  buildPipelinePageDescription,
   PIPELINE_PAGE_TITLE,
 } from "@/data/cadDrawingPipelinePage";
 import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
@@ -51,11 +51,14 @@ const CANONICAL = "/tools/convert-step-to-2d-drawing";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata = buildPageMetadata({
-  title: PIPELINE_PAGE_TITLE,
-  description: PIPELINE_PAGE_DESCRIPTION,
-  canonicalPath: CANONICAL,
-});
+export async function generateMetadata() {
+  const prices = await fetchTechDrawPriceDisplay();
+  return buildPageMetadata({
+    title: PIPELINE_PAGE_TITLE,
+    description: buildPipelinePageDescription(prices?.totalLabel || ""),
+    canonicalPath: CANONICAL,
+  });
+}
 
 function PipelineSectionFallback() {
   return <div className={styles.pipelineSectionFallback} aria-hidden />;
@@ -64,6 +67,7 @@ function PipelineSectionFallback() {
 export default async function CadDrawingPipelinePage() {
   const prices = await fetchTechDrawPriceDisplay();
   const priceAmount = Number(prices.total).toFixed(2);
+  const pageDescription = buildPipelinePageDescription(prices?.totalLabel || "");
   let converterOffer = null;
   try {
     const info = await fetchConverterPricingInfo();
@@ -82,9 +86,9 @@ export default async function CadDrawingPipelinePage() {
       <ToolPageJsonLd
         name={PIPELINE_PAGE_TITLE}
         url={`${SITE}${CANONICAL}`}
-        description={PIPELINE_PAGE_DESCRIPTION}
+        description={pageDescription}
         price={priceAmount}
-        priceCurrency="USD"
+        priceCurrency={prices?.currency || "USD"}
         breadcrumbLinks={[
           { label: "Tools", href: "/tools" },
           { label: "3D CAD to 2D Drawing Generator" },

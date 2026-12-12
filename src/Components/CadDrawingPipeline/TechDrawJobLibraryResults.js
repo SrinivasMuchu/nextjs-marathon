@@ -19,7 +19,8 @@ import {
   techDrawDesignPath,
   techDrawPipelineStatusPath,
 } from "@/lib/techDraw/techDrawJobRoutes";
-import { checkTechDrawDownload, getTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
+import { checkTechDrawDownload } from "@/api/cadDrawingPipelineApi";
+import useTechDrawPriceDisplay from "./useTechDrawPriceDisplay";
 import { registerDrawingSheets, requestFeedbackPrompt } from "@/lib/feedbackPrompt";
 import { recordFeedbackJobEvent } from "@/api/feedbackApi";
 import { buildConverterPricingDisplay } from "@/lib/converterPricing";
@@ -99,7 +100,7 @@ export default function TechDrawJobLibraryResults({
   const [creditPacks, setCreditPacks] = useState([]);
   const [pendingPack, setPendingPack] = useState(null);
   const pendingHrefRef = useRef("");
-  const prices = useMemo(() => getTechDrawPriceDisplay(), []);
+  const prices = useTechDrawPriceDisplay();
 
   useEffect(() => {
     let cancelled = false;

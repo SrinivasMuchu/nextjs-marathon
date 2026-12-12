@@ -138,7 +138,7 @@ function ConverterCreditPlansPopup({
   }, [requestClose]);
 
   const options = useMemo(() => {
-    const singleLabel = singlePriceLabel || '$2.99';
+    const singleLabel = singlePriceLabel || '';
     const list = [];
     if (singlePriceLabel || onSelectSingle) {
       list.push({
@@ -147,8 +147,8 @@ function ConverterCreditPlansPopup({
         name: 'One-time download',
         meta: '1 credit · just this file',
         badge: { label: 'DOWNLOAD NOW', tone: 'purple' },
-        perCreditLabel: `${singleLabel} each`,
-        totalLabel: singleLabel,
+        perCreditLabel: singleLabel ? `${singleLabel} each` : '1 credit',
+        totalLabel: singleLabel || '1 credit',
         saveLabel: '',
         saveTone: 'purple',
       });

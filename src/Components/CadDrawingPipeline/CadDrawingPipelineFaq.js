@@ -2,6 +2,7 @@ import { LIBRARY_MODELS_LABEL, libraryModelsClaim } from "@/data/publicStats";
 import styles from "./CadDrawingPipeline.module.css";
 
 function buildFaqItems(priceLabel) {
+  const label = priceLabel || "this price";
   return [
   {
     question: "What CAD file formats are supported?",
@@ -56,12 +57,12 @@ function buildFaqItems(priceLabel) {
     ),
   },
   {
-    question: `Why is it ${priceLabel}? How does that compare to hiring a draftsperson?`,
+    question: `Why is it ${label}? How does that compare to hiring a draftsperson?`,
     answer: (
       <p>
         A professional draftsperson typically charges <strong>$50–$150/hour</strong> and a
         multi-sheet drawing set can take 4–8 hours, costing $200–$1,200. Our pipeline delivers an
-        equivalent first draft in 4 minutes for {priceLabel} — a <strong>50–300× cost reduction</strong>. Use
+        equivalent first draft in 4 minutes for {label} — a <strong>50–300× cost reduction</strong>. Use
         the time saved to focus on design iteration and engineering decisions rather than manual
         drafting.
       </p>
@@ -71,7 +72,7 @@ function buildFaqItems(priceLabel) {
     question: 'What is included in a "drawing set"?',
     answer: (
       <p>
-        Each {priceLabel} drawing set includes: <strong>up to 9 sheets</strong> covering orthographic views
+        Each {label} drawing set includes: <strong>up to 9 sheets</strong> covering orthographic views
         (front, top, side), isometric view, section views (typically 2 cuts), detail views of
         critical features, and a bill of materials sheet. All sheets are delivered in PDF, SVG, DXF,
         and high-resolution PNG formats — that&apos;s up to 36 files in total.
@@ -118,7 +119,7 @@ function buildFaqItems(priceLabel) {
  * FAQ — all Q&A always visible (no accordion, no close).
  * `priceLabel` from admin `techdraw_upload_price`.
  */
-export default function CadDrawingPipelineFaq({ priceLabel = "$4.99" }) {
+export default function CadDrawingPipelineFaq({ priceLabel = "" }) {
   const FAQ_ITEMS = buildFaqItems(priceLabel);
   return (
     <section
