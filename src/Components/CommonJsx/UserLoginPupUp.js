@@ -169,12 +169,17 @@ function UserLoginPupUp({ onClose, type, onSuccess }) {
             setIsSSO(true);
             setLoginMethod('google');
 
+            // Get the push subscription before login so the server saves it on the
+            // logged-in user's record in the same request.
+            const pushSubscription = browserNotify ? await getPushSubscription() : null;
+
             const result = await axios.post(`${BASE_URL}/v1/cad/verify-otp`, {
                 email: googleEmail,
                 fullname: userName,
                 sso: true,
                 // Server verifies this Google ID token and takes the email from it.
                 credential: response.credential,
+                ...(pushSubscription && { accessKey: pushSubscription }),
             }, {
                 headers: {
                     "user-uuid": localStorage.getItem("uuid"),
@@ -189,7 +194,8 @@ function UserLoginPupUp({ onClose, type, onSuccess }) {
                 persistVerifiedSession(result.data.data.uuid);
                 setUser({ ...user, email: googleEmail, name: userName })
 
-                handleRegisterNotifications(googleEmail);
+                // Must finish before the reload/redirect below, or the request is cancelled.
+                await handleRegisterNotifications(googleEmail);
 
                 // Caller resumes its own action (e.g. a download) instead of the reload/redirect below.
                 if (onSuccess) {
