@@ -3,6 +3,7 @@ import { BASE_URL } from '@/config'
 import {
   getConverterPacksFromInfo,
   getSinglePriceLabelFromInfo,
+  getLowestPackPerFileLabelFromInfo,
   buildConverterPricingDisplay,
   getConverterFreePlanSummary,
   getConverterFreePlanHeading,
@@ -27,6 +28,7 @@ function emptyPricing() {
     packs: [],
     singlePriceLabel: '',
     singlePrice: 0,
+    packPriceLabel: '',
     currency: 'USD',
     pricingNote: PRICING_NOTE,
     pricingHeading: PRICING_HEADING,
@@ -61,6 +63,7 @@ async function loadConverterPricingForRender() {
     const packs = getConverterPacksFromInfo(info)
     const display = buildConverterPricingDisplay(info?.pricing)
     const singlePriceLabel = getSinglePriceLabelFromInfo(info)
+    const packPriceLabel = getLowestPackPerFileLabelFromInfo(info)
     const singlePrice = Number(display.total) || 0
     const currency = display.currency || 'USD'
     const pricingNote = getConverterFreePlanSummary(info)
@@ -70,6 +73,7 @@ async function loadConverterPricingForRender() {
       packs,
       singlePriceLabel,
       singlePrice,
+      packPriceLabel,
       currency,
       pricingNote,
       pricingHeading: getConverterFreePlanHeading(info),

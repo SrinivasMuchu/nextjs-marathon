@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { Check } from 'lucide-react';
 import UserLoginPupUp from '@/Components/CommonJsx/UserLoginPupUp';
-import useConverterPriceDisplay from '@/Components/HomePages/shared/useConverterPriceDisplay';
+import { usePricing } from '@/Components/Pricing/PricingProvider';
 import { getPreferredDesignConvertTarget } from '@/data/libraryPage';
 import { startLibraryFormatConversion } from '@/api/librarySourceApi';
 import styles from './DesignPostDownloadBanner.module.css';
@@ -46,8 +46,8 @@ export default function DesignPostDownloadBanner({
 }) {
   const router = useRouter();
   const preferred = getPreferredDesignConvertTarget(fileType, designId);
-  const { priceLabel } = useConverterPriceDisplay('$2.99');
-  const price = priceLabel || '$2.99';
+  const { priceLabel } = usePricing();
+  const price = priceLabel || '';
   const targetLabel = preferred?.label || 'STL';
   const outputFormat = String(targetLabel).toLowerCase().replace(/^\./, '');
   const filename = buildFilename(designTitle, fileType);
@@ -92,7 +92,11 @@ export default function DesignPostDownloadBanner({
           onClick={handleConvert}
           disabled={starting}
         >
-          {starting ? 'Starting…' : `Convert to ${targetLabel} — ${price}`}
+          {starting
+            ? 'Starting…'
+            : price
+              ? `Convert to ${targetLabel} — ${price}`
+              : `Convert to ${targetLabel}`}
         </button>
         <button type="button" className={styles.later} onClick={onDismiss}>
           Not now

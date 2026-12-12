@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import UserLoginPupUp from '@/Components/CommonJsx/UserLoginPupUp';
-import useConverterPriceDisplay from '@/Components/HomePages/shared/useConverterPriceDisplay';
-import useTechDrawPriceDisplay from '@/Components/CadDrawingPipeline/useTechDrawPriceDisplay';
+import { usePricing } from '@/Components/Pricing/PricingProvider';
 import { fetchLibraryConversionStats } from '@/api/libraryConversionStatsApi';
 import { startLibraryFormatConversion } from '@/api/librarySourceApi';
 import {
@@ -216,10 +215,7 @@ export default function DesignConversionSocialProof({ designData }) {
     fallback,
   ]);
 
-  const { priceLabel: converterPrice } = useConverterPriceDisplay('$2.99');
-  const { totalLabel: drawingPrice } = useTechDrawPriceDisplay();
-  const converterLabel = converterPrice || '$2.99';
-  const drawingLabel = drawingPrice || '$4.99';
+  const { priceLabel: converterLabel, drawingLabel } = usePricing();
 
   const handleConvertRow = async (row) => {
     if (row.kind === 'drawing') {

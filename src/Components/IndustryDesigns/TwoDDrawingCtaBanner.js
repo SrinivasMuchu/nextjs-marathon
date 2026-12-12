@@ -43,7 +43,9 @@ export default function TwoDDrawingCtaBanner({
     };
   }, []);
 
-  const eyebrow = `Paid Pipeline · ${prices.perSetLabel}`;
+  const eyebrow = prices.perSetLabel
+    ? `Paid Pipeline · ${prices.perSetLabel}`
+    : "Paid Pipeline · pay per drawing set";
 
   return (
     <section className={styles.banner} aria-labelledby="two-d-cta-heading">

@@ -5,11 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { X } from 'lucide-react';
 import UserLoginPupUp from '@/Components/CommonJsx/UserLoginPupUp';
-import useConverterPriceDisplay from '@/Components/HomePages/shared/useConverterPriceDisplay';
-import {
-  fetchConverterPricingInfo,
-  getConverterPacksFromInfo,
-} from '@/lib/converterPricing';
+import { usePricing } from '@/Components/Pricing/PricingProvider';
 import {
   getPreferredDesignConvertTarget,
 } from '@/data/libraryPage';
@@ -20,15 +16,6 @@ import styles from './DesignConversionStickyBar.module.css';
 const DISMISS_KEY = 'marathon_design_convert_sticky_dismissed_until';
 const DISMISS_HOURS = 24;
 
-function readPackPerCreditLabel(packs) {
-  const ten = packs.find((pack) => Number(pack.credits) === 10);
-  const featured = packs.find((pack) => pack.featured);
-  const pick = ten || featured || packs[0];
-  if (!pick) return '';
-  const match = String(pick.per_credit_label || '').match(/\$[\d.]+/);
-  return match ? match[0] : pick.per_credit_label || '';
-}
-
 /**
  * Slim sticky convert bar for library 3D design pages (mock section 7).
  */
@@ -37,12 +24,12 @@ export default function DesignConversionStickyBar({
   preferredFormat = null,
 }) {
   const [visible, setVisible] = useState(false);
-  const [packPerCredit, setPackPerCredit] = useState('$1.80');
   const [starting, setStarting] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const router = useRouter();
-  const { priceLabel } = useConverterPriceDisplay('$2.99');
-  const singlePrice = priceLabel || '$2.99';
+  const { priceLabel, packPriceLabel } = usePricing();
+  const singlePrice = priceLabel || '';
+  const packPerCredit = packPriceLabel || '';
 
   const fallback = getPreferredDesignConvertTarget(
     designData?.file_type,
@@ -60,21 +47,6 @@ export default function DesignConversionStickyBar({
   const title = cleanLibraryProductName(
     designData?.page_title || designData?.part_name || 'This model',
   );
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchConverterPricingInfo()
-      .then((info) => {
-        if (cancelled) return;
-        const packs = getConverterPacksFromInfo(info);
-        const label = readPackPerCreditLabel(packs);
-        if (label) setPackPerCredit(label);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -144,8 +116,12 @@ export default function DesignConversionStickyBar({
             {shortTitle} — need it as {targetLabel}?
           </p>
           <p className={styles.subtitle}>
-            Convert and download in one step — {singlePrice}, or {packPerCredit}{' '}
-            with a 10-credit pack.
+            Convert and download in one step
+            {singlePrice ? ` — ${singlePrice}` : ''}
+            {packPerCredit
+              ? `, or ${packPerCredit} with a credit pack`
+              : ', or less with a credit pack'}
+            .
           </p>
         </div>
         <button

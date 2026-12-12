@@ -135,7 +135,7 @@ export function getFreeConversionUseText(pricingInfo) {
 
 /**
  * One short line for small pricing boxes: a bold `lead` with the user's status and a short `rest`.
- * e.g. { lead: "2 of 2 free conversions left", rest: "— any size up to 300 MB. Then $2.99 or 1 credit per file." }
+ * e.g. { lead: "2 of 2 free conversions left", rest: "— any size up to 300 MB. Then $X.XX or 1 credit per file." }
  */
 export function getConverterFreePlanShortNote(pricingInfo, priceLabel = "") {
   const paid = priceLabel ? `${priceLabel} or 1 credit` : "1 credit";
@@ -267,6 +267,27 @@ export function getSinglePriceLabelFromInfo(info) {
   const display = buildConverterPricingDisplay(info?.pricing);
   if (info?.pricing && display.total > 0) return display.totalLabel;
   return info?.single_price_label || "";
+}
+
+/** Lowest GST-inclusive per-credit amount across credit packs (numeric). */
+export function getLowestPackPerFileAmountFromInfo(info) {
+  const packs = getConverterPacksFromInfo(info);
+  let best = null;
+  packs.forEach((pack) => {
+    const credits = Number(pack.credits);
+    const total = Number(pack.price_with_gst);
+    if (!credits || !Number.isFinite(total) || total <= 0) return;
+    const each = total / credits;
+    if (best == null || each < best) best = each;
+  });
+  return best;
+}
+
+/** Lowest pack per-file label from admin packs — empty when packs are unavailable. */
+export function getLowestPackPerFileLabelFromInfo(info) {
+  const best = getLowestPackPerFileAmountFromInfo(info);
+  if (best == null) return "";
+  return formatConverterPrice(best, info?.pricing?.currency || "USD");
 }
 
 function applyDynamicPackOffers(packs) {

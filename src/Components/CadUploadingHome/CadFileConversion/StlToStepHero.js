@@ -4,8 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CadFileConversionContent from "./CadFileConversionContent";
-import useConverterPriceDisplay from "@/Components/HomePages/shared/useConverterPriceDisplay";
-import { getConverterFaqQuestions, withConverterFaqPrice } from "@/data/cadToolFaqs";
+import { useConverterFaqs, useConverterPriceSentence } from "@/Components/Pricing/PricingProvider";
 import home from "@/Components/HomePages/HomeLandingNew/HomeHero.module.css";
 import styles from "./StepTo3dmHero.module.css";
 
@@ -108,10 +107,8 @@ function StepViz() {
 export default function StlToStepHero() {
   const router = useRouter();
   const [cadTab, setCadTab] = useState(0);
-  const { priceLabel } = useConverterPriceDisplay();
-  const paid = priceLabel ? `${priceLabel} or ` : "";
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${paid}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("stl-to-step"), priceLabel);
+  const { priceLabel, packPriceLabel, paid, priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("stl-to-step");
 
   return (
     <>

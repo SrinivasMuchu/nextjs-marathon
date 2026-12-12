@@ -65,8 +65,10 @@ import ThreeMfToPlyHero from './ThreeMfToPlyHero'
 import ThreeMfToStepHero from './ThreeMfToStepHero'
 import ThreeMfToStlHero from './ThreeMfToStlHero'
 import ToolsPageBanner from '@/Components/CadServicesBanners/ToolsPageBanner'
-import { getConverterFaqQuestions } from '@/data/cadToolFaqs'
+import { getConverterFaqQuestions, withConverterFaqPrice } from '@/data/cadToolFaqs'
 import { getConverterPairContent } from '@/data/converterPairContent'
+import { getConverterPricingForRender } from '@/lib/converterPricingServer'
+import { fetchTechDrawPriceDisplay } from '@/api/cadDrawingPipelineApi'
 import { IMAGEURLS } from '@/config'
 import heroStyles from '../CadHomeDesign/CadViewerHero.module.css'
 import styles from './ConvertPairPage.module.css'
@@ -213,16 +215,6 @@ function MeshPreview({ sides, radius = 68 }) {
   )
 }
 
-const FORMAT_GLANCE = [
-  ['Input', '.step and .stp files (STEP AP203, AP214, AP242)'],
-  ['Output', '.stl (binary), one file'],
-  ['Maximum upload', '300 MB'],
-  ['Price', 'First 2 conversions free, any size up to 300 MB. Then $2.99 each, or from $1.80 with credit packs'],
-  ['Mesh settings', 'Fixed 0.15 mm chord / 29° angle (max deviation 0.087 mm on NIST test parts), millimetres, binary'],
-  ['Works on', 'Any modern browser on Windows, macOS, Linux, iPad and Android'],
-  ['File retention', 'Deleted automatically within 7 days, never published'],
-]
-
 const FORMAT_KEPT = [
   'The outer shape of every solid, within 0.15 mm of the CAD surface',
   'Dimensions, written in millimetres',
@@ -274,7 +266,7 @@ function FormatBadge({ format, tone = 'purple' }) {
   return <span className={`${styles.formatBadge} ${styles[`formatBadge${tone}`]}`}>{format}</span>
 }
 
-function ConvertPairPage({ conversionParams }) {
+async function ConvertPairPage({ conversionParams }) {
   const content = getConverterPairContent(conversionParams)
   const {
     from,
@@ -287,7 +279,30 @@ function ConvertPairPage({ conversionParams }) {
     behavior,
     uniquePage,
   } = content
-  const faqs = getConverterFaqQuestions(conversionParams)
+  const [pricing, drawingPrices] = await Promise.all([
+    getConverterPricingForRender(),
+    fetchTechDrawPriceDisplay(),
+  ])
+  const faqs = withConverterFaqPrice(
+    getConverterFaqQuestions(conversionParams),
+    pricing.singlePriceLabel,
+    pricing.packPriceLabel,
+  )
+  const singleLabel = pricing.singlePriceLabel || ''
+  const packLabel = pricing.packPriceLabel || ''
+  const drawingLabel = drawingPrices?.totalLabel || ''
+  const priceGlance = singleLabel
+    ? `First 2 conversions free, any size up to 300 MB. Then ${singleLabel} each${packLabel ? `, or from ${packLabel} with credit packs` : ', or less with credit packs'}`
+    : 'First 2 conversions free, any size up to 300 MB. Then pay per download or use credit packs'
+  const formatGlance = [
+    ['Input', '.step and .stp files (STEP AP203, AP214, AP242)'],
+    ['Output', '.stl (binary), one file'],
+    ['Maximum upload', '300 MB'],
+    ['Price', priceGlance],
+    ['Mesh settings', 'Fixed 0.15 mm chord / 29° angle (max deviation 0.087 mm on NIST test parts), millimetres, binary'],
+    ['Works on', 'Any modern browser on Windows, macOS, Linux, iPad and Android'],
+    ['File retention', 'Deleted automatically within 7 days, never published'],
+  ]
   const isStepToStl = conversionParams === 'step-to-stl'
   const showLegacyStepToStl = false
   const isStepTo3dm = conversionParams === 'step-to-3dm'
@@ -620,7 +635,7 @@ function ConvertPairPage({ conversionParams }) {
             <div className={styles.glanceCard}>
               <h3>This converter at a glance</h3>
               <dl>
-                {FORMAT_GLANCE.map(([label, value]) => (
+                {formatGlance.map(([label, value]) => (
                   <div key={label}>
                     <dt>{label}</dt>
                     <dd>{value}</dd>
@@ -950,7 +965,7 @@ function ConvertPairPage({ conversionParams }) {
                 { badges: ['STL', 'STEP'], title: 'STL to STEP', body: 'Turn a mesh into a solid for CAD', href: '/tools/convert-stl-to-step' },
                 { badges: ['STEP', 'OBJ'], title: 'STEP to OBJ', body: 'Mesh for rendering and visualisation', href: '/tools/convert-step-to-obj' },
                 { badges: ['OBJ', 'STL'], title: 'OBJ to STL', body: 'Prepare a visual mesh for slicing', href: '/tools/convert-obj-to-stl' },
-                { badges: ['STEP', '2D'], title: 'STEP or STP to 2D drawing', body: 'Dimensioned views from a 3D model, $5.99', href: '/tools/convert-step-to-2d-drawing' },
+                { badges: ['STEP', '2D'], title: 'STEP or STP to 2D drawing', body: drawingLabel ? `Dimensioned views from a 3D model, ${drawingLabel}` : 'Dimensioned views from a 3D model', href: '/tools/convert-step-to-2d-drawing' },
               ].map((tool) => (
                 <Link key={tool.href} href={tool.href} className={styles.relatedCard}>
                   <span className={styles.relatedBadges}>

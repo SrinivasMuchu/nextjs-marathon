@@ -1,26 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  fetchTechDrawPriceDisplay,
-  getTechDrawPriceDisplay,
-} from "@/api/cadDrawingPipelineApi";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 
-/** Live admin `techdraw_upload_price` for converter marketing / CTAs. */
+/**
+ * Live admin TechDraw price. Reads from site-wide PricingProvider.
+ * Optional `initialPrices` only used when the global store is still empty.
+ */
 export default function useTechDrawPriceDisplay(initialPrices) {
-  const [prices, setPrices] = useState(
-    () => initialPrices || getTechDrawPriceDisplay(),
-  );
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchTechDrawPriceDisplay().then((next) => {
-      if (!cancelled) setPrices(next);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return prices;
+  const { drawing } = usePricing();
+  if (drawing?.totalLabel) return drawing;
+  return initialPrices || drawing;
 }

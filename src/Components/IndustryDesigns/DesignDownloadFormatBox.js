@@ -5,8 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import DownloadClientButton from '@/Components/CommonJsx/DownloadClientButton';
 import UserLoginPupUp from '@/Components/CommonJsx/UserLoginPupUp';
-import useConverterPriceDisplay from '@/Components/HomePages/shared/useConverterPriceDisplay';
-import useTechDrawPriceDisplay from '@/Components/CadDrawingPipeline/useTechDrawPriceDisplay';
+import { usePricing } from '@/Components/Pricing/PricingProvider';
 import { startLibraryFormatConversion } from '@/api/librarySourceApi';
 import {
   getDesignPageDownloadOptions,
@@ -72,10 +71,7 @@ export default function DesignDownloadFormatBox({
   const [selectedId, setSelectedId] = useState(options[0]?.id || 'native');
   const [startingConvert, setStartingConvert] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
-  const { priceLabel: converterPrice } = useConverterPriceDisplay('$2.99');
-  const { totalLabel: drawingPrice } = useTechDrawPriceDisplay();
-  const converterLabel = converterPrice || '$2.99';
-  const drawingLabel = drawingPrice || '$5.99';
+  const { priceLabel: converterLabel, drawingLabel } = usePricing();
 
   useEffect(() => {
     if (!options.some((option) => option.id === selectedId)) {
@@ -107,9 +103,13 @@ export default function DesignDownloadFormatBox({
       if (option.hasExistingTwoD) {
         return <span className={`${styles.badge} ${styles.badgeFree}`}>Available</span>;
       }
-      return <span className={styles.badge}>{drawingLabel}</span>;
+      return drawingLabel ? <span className={styles.badge}>{drawingLabel}</span> : null;
     }
-    return <span className={styles.badge}>1 credit · {converterLabel}</span>;
+    return (
+      <span className={styles.badge}>
+        {converterLabel ? `1 credit · ${converterLabel}` : '1 credit'}
+      </span>
+    );
   };
 
   const detailText = (option) => {
@@ -127,11 +127,12 @@ export default function DesignDownloadFormatBox({
         : `Download ${selected.label} — ${nativePriceLabel}`;
     }
     if (selected.kind === 'drawing') {
-      return selected.hasExistingTwoD
-        ? 'View 2D drawings'
-        : `Get 2D PDF — ${drawingLabel}`;
+      if (selected.hasExistingTwoD) return 'View 2D drawings';
+      return drawingLabel ? `Get 2D PDF — ${drawingLabel}` : 'Get 2D PDF';
     }
-    return `Convert to ${selected.label} — ${converterLabel}`;
+    return converterLabel
+      ? `Convert to ${selected.label} — ${converterLabel}`
+      : `Convert to ${selected.label}`;
   })();
 
   const handlePaidCta = async () => {

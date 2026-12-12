@@ -53,7 +53,7 @@ const CANNOT_DO = [
 const ROUTE_ROWS = [
   ['How it is made', 'Triangles stitched into a solid automatically', 'Modelled again as features, using the mesh as a reference'],
   ['Time', 'Seconds to minutes', 'Hours to days, depending on complexity'],
-  ['Cost', 'First 2 conversions free, then $1.80–$2.99', 'Quoted per part by a designer'],
+  ['Cost', 'First 2 conversions free, then pay per file or with credit packs', 'Quoted per part by a designer'],
   ['Flat faces', { text: 'Clean single faces when merged', tone: 'yes' }, { text: 'Exact', tone: 'yes' }],
   ['Holes, fillets, curves', { text: 'Faceted', tone: 'no' }, { text: 'True cylinders and arcs', tone: 'yes' }],
   ['Edit by changing a dimension', { text: 'No', tone: 'no' }, { text: 'Yes, with full feature history', tone: 'yes' }],
@@ -73,7 +73,7 @@ const GLANCE = [
   ['Input', 'Binary and ASCII .stl files'],
   ['Output', '.step (AP214), in millimetres'],
   ['Maximum upload', '300 MB'],
-  ['Price', 'First 2 conversions free, any size up to 300 MB. Then $2.99 each, or from $1.80 with credit packs'],
+  ['Price', 'First 2 conversions free, any size up to 300 MB. Then pay per download, or less with credit packs'],
   ['Default settings', 'Millimetres, mesh repair on, flat faces merged, all triangles kept'],
   ['Works on', 'Any modern browser on Windows, macOS, Linux, iPad and Android'],
   ['File retention', 'Deleted automatically within 7 days, never published'],

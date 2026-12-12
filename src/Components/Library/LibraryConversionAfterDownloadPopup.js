@@ -63,7 +63,7 @@ export default function LibraryConversionAfterDownloadPopup({
   onCreditsUpdated,
 }) {
   const [loading, setLoading] = useState(true);
-  const [singleLabel, setSingleLabel] = useState('$2.99');
+  const [singleLabel, setSingleLabel] = useState('');
   const [singlePricing, setSinglePricing] = useState(null);
   const [packs, setPacks] = useState([]);
   const [selectedId, setSelectedId] = useState('single');
@@ -77,7 +77,7 @@ export default function LibraryConversionAfterDownloadPopup({
         if (cancelled) return;
         const nextPacks = getConverterPacksFromInfo(info);
         setPacks(nextPacks);
-        setSingleLabel(getSinglePriceLabelFromInfo(info) || '$2.99');
+        setSingleLabel(getSinglePriceLabelFromInfo(info) || '');
         setSinglePricing(info?.pricing || null);
         const featured = getFeaturedConverterPack(nextPacks);
         setSelectedId(featured?.id || 'single');
@@ -85,7 +85,7 @@ export default function LibraryConversionAfterDownloadPopup({
       .catch(() => {
         if (!cancelled) {
           setPacks([]);
-          setSingleLabel('$2.99');
+          setSingleLabel('');
           setSelectedId('single');
         }
       })

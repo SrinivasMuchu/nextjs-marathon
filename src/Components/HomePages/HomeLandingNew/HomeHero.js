@@ -7,9 +7,8 @@ import { useRouter } from "next/navigation";
 import { useContext } from "react";
 import { contextState } from "@/Components/CommonJsx/ContextProvider";
 import { markHomeUploadTarget } from "./useConsumeHomeFile";
-import useConverterPriceDisplay from "../shared/useConverterPriceDisplay";
+import { usePricing } from "@/Components/Pricing/PricingProvider";
 import { getSinglePriceLabelFromInfo } from "@/lib/converterPricing";
-import useTechDrawPriceDisplay from "@/Components/CadDrawingPipeline/useTechDrawPriceDisplay";
 import HomePricing from "./HomePricing";
 import HomeFaq from "./HomeFaq";
 import {
@@ -338,9 +337,10 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
   const [fileNote, setFileNote] = useState(null);
   const [over, setOver] = useState(false);
   const [jobId, setJobId] = useState("print");
-  const { priceLabel } = useConverterPriceDisplay();
-  const singlePrice = priceLabel || getSinglePriceLabelFromInfo(initialConverterInfo);
-  const { totalLabel } = useTechDrawPriceDisplay(initialDrawingPrices);
+  const { priceLabel, drawingLabel, pricingInfo } = usePricing();
+  const singlePrice =
+    priceLabel || getSinglePriceLabelFromInfo(pricingInfo || initialConverterInfo);
+  const totalLabel = drawingLabel || initialDrawingPrices?.totalLabel || "";
 
   const insight = useMemo(() => {
     const key = kindOf(from, to);
