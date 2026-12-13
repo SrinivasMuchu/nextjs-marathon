@@ -107,54 +107,12 @@ const websiteJsonLd = {
   inLanguage: "en-US",
 };
 
-function buildWebApplicationJsonLd({ currency, singlePrice, drawingPrice }) {
-  const offers = [
-    {
-      "@type": "Offer",
-      name: "First 2 file conversions",
-      price: "0",
-      priceCurrency: currency,
-    },
-  ];
-  if (Number(singlePrice) > 0) {
-    offers.push({
-      "@type": "Offer",
-      name: "Single conversion download",
-      price: String(singlePrice),
-      priceCurrency: currency,
-    });
-  }
-  if (Number(drawingPrice) > 0) {
-    offers.push({
-      "@type": "Offer",
-      name: "STEP to 2D drawing set",
-      price: String(drawingPrice),
-      priceCurrency: currency,
-    });
-  }
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "Marathon OS",
-    url: `${BASE_URL}/`,
-    applicationCategory: "DesignApplication",
-    operatingSystem: "Any (web browser)",
-    description:
-      "Online CAD tools to convert STEP, STL, 3MF, IGES, OBJ, 3DM, BREP, PLY, OFF, DXF and DWG files, view CAD models in 3D, extract a BOM and turn STEP models into 2D drawings.",
-    offers,
-    publisher: { "@id": ORG_ID },
-  };
-}
-
 export default async function RootLayout({ children }) {
-  // Seed site-wide PricingProvider + JSON-LD from admin APIs (converter cached 5 min).
-  const { pricingInfo, singlePrice, currency } = await getConverterPricingForRender();
+  // Seed site-wide PricingProvider from admin APIs (converter cached 5 min).
+  // WebApplication + aggregateRating live on the homepage only; converter/techdraw
+  // pages use SoftwareApplicationJsonLd with family-scoped feedback ratings.
+  const { pricingInfo } = await getConverterPricingForRender();
   const drawingPrices = await fetchTechDrawPriceDisplay();
-  const jsonLdData = buildWebApplicationJsonLd({
-    currency: currency || drawingPrices?.currency || "USD",
-    singlePrice,
-    drawingPrice: drawingPrices?.total,
-  });
 
   return (
     <html lang="en" > 
@@ -272,16 +230,12 @@ export default async function RootLayout({ children }) {
     `,
           }}
         />
-        {/* Organization / WebSite / WebApplication JSON-LD in initial HTML for crawlers */}
+        {/* Organization / WebSite JSON-LD in initial HTML for crawlers.
+            WebApplication (with site-wide aggregateRating) is rendered on the homepage only. */}
         <script
           id="json-ld-organization"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        <script
-          id="json-ld"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
         <script
           id="json-ld-website"

@@ -6,6 +6,7 @@ import SoftwareApplicationJsonLd from '@/Components/JsonLdSchemas/SoftwareApplic
 import { getConverterFaqQuestions, getViewerFaqQuestions, withConverterFaqPrice } from '@/data/cadToolFaqs';
 import { getConverterPairMetadata, getUniquePairPage } from '@/data/converterPairUniquePages';
 import { getConverterPricingForRender } from '@/lib/converterPricingServer';
+import { getPublicRatingSummary } from '@/api/feedbackQuotesApi';
 import { IMAGEURLS } from '@/config';
 import { buildPageMetadata } from '@/lib/seo/pageMetadata';
 import { converterTypes } from '@/common.helper';
@@ -168,7 +169,11 @@ export default async function ToolPage({ params }) {
     const softwareUrl = `${BASE_URL}/tools/convert-${conversion}`;
     const softwareDescription = pairMeta?.description || uniquePage?.heroIntro;
 
-    const pricing = await getConverterPricingForRender();
+    const [pricing, ratingSummary] = await Promise.all([
+      getConverterPricingForRender(),
+      // Family average (e.g. stl-to-step → mesh_to_solid) shared across sibling converters.
+      getPublicRatingSummary({ route: conversion }),
+    ]);
     const converterFaqs = withConverterFaqPrice(
       getConverterFaqQuestions(conversion),
       pricing.singlePriceLabel,
@@ -184,6 +189,7 @@ export default async function ToolPage({ params }) {
           description={softwareDescription}
           offers={pricing.offers}
           applicationCategory="DesignApplication"
+          ratingSummary={ratingSummary}
         />
         <ConvertPairPage conversionParams={conversion} />
       </>

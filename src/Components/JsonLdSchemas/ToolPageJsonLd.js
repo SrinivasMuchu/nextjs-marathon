@@ -13,6 +13,8 @@ export default function ToolPageJsonLd({
   priceCurrency = 'USD',
   offers,
   breadcrumbLinks = [],
+  ratingSummary = null,
+  aggregateRating = null,
 }) {
   return (
     <>
@@ -23,6 +25,8 @@ export default function ToolPageJsonLd({
         price={price}
         priceCurrency={priceCurrency}
         offers={offers}
+        ratingSummary={ratingSummary}
+        aggregateRating={aggregateRating}
       />
       <BreadcrumbListJsonLd links={breadcrumbLinks} />
     </>

@@ -10,8 +10,8 @@ function stars(n) {
 /**
  * Flow 8b: moderated quotes on a converter page, under the hero. Plain HTML only — no review/star markup (D7).
  * Quotes come from this route, topped up from its family, labelled "Selected reviews". The average counts every
- * rating for the page, low ones included, and appears only from 5 ratings (8c). Renders nothing with no quotes.
- * Never used on the homepage.
+ * rating in the route's family (e.g. all mesh→solid), low ones included, and appears only from 5 ratings (8c).
+ * Renders nothing with no quotes. Never used on the homepage.
  */
 export default async function ConverterReviews({ conversionParams }) {
   // Off until phase 2 is signed off. Same switch as the API (FEEDBACK_QUOTES_PUBLIC=true).

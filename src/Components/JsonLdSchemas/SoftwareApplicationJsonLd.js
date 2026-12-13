@@ -1,7 +1,10 @@
 import React from 'react';
+import { buildAggregateRatingSchema } from '@/api/feedbackQuotesApi';
 
 /**
  * SoftwareApplication JSON-LD in initial HTML (server-rendered).
+ * Pass ratingSummary from getPublicRatingSummary({ route }) / ({ family: 'drawing' })
+ * so converter + techdraw pages share family averages (e.g. all mesh→solid).
  */
 function SoftwareApplicationJsonLd({
   name,
@@ -11,8 +14,15 @@ function SoftwareApplicationJsonLd({
   priceCurrency = 'USD',
   offers,
   applicationCategory = 'EngineeringApplication',
+  ratingSummary = null,
+  aggregateRating = null,
 }) {
   if (!name || !url) return null;
+
+  const rating =
+    aggregateRating ||
+    buildAggregateRatingSchema(ratingSummary) ||
+    undefined;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -27,6 +37,7 @@ function SoftwareApplicationJsonLd({
       price,
       priceCurrency,
     },
+    ...(rating ? { aggregateRating: rating } : {}),
   };
 
   return (
