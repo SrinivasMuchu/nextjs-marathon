@@ -27,7 +27,6 @@ import CadDrawingPipelineTroubleshooting from "@/Components/CadDrawingPipeline/C
 import CadDrawingPipelineOwnership from "@/Components/CadDrawingPipeline/CadDrawingPipelineOwnership";
 import CadDrawingPipelineQuestions from "@/Components/CadDrawingPipeline/CadDrawingPipelineQuestions";
 import CadDrawingPipelineMoreTools from "@/Components/CadDrawingPipeline/CadDrawingPipelineMoreTools";
-import SoftwareApplicationJsonLd from "@/Components/JsonLdSchemas/SoftwareApplicationJsonLd";
 import styles from "@/Components/CadDrawingPipeline/CadDrawingPipeline.module.css";
 import React, { Suspense } from "react";
 import TechDrawPageViewTracker from "@/Components/CadDrawingPipeline/TechDrawPageViewTracker";
@@ -37,6 +36,7 @@ import {
   PIPELINE_PAGE_TITLE,
 } from "@/data/cadDrawingPipelinePage";
 import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
+import { getPublicRatingSummary } from "@/api/feedbackQuotesApi";
 import {
   fetchConverterPricingInfo,
   getFreeConversionsPerUser,
@@ -65,7 +65,11 @@ function PipelineSectionFallback() {
 }
 
 export default async function CadDrawingPipelinePage() {
-  const prices = await fetchTechDrawPriceDisplay();
+  const [prices, ratingSummary] = await Promise.all([
+    fetchTechDrawPriceDisplay(),
+    // 3D→2D drawing family — shared across the techdraw product page.
+    getPublicRatingSummary({ family: "drawing" }),
+  ]);
   const priceAmount = Number(prices.total).toFixed(2);
   const pageDescription = buildPipelinePageDescription(prices?.totalLabel || "");
   let converterOffer = null;
@@ -89,6 +93,7 @@ export default async function CadDrawingPipelinePage() {
         description={pageDescription}
         price={priceAmount}
         priceCurrency={prices?.currency || "USD"}
+        ratingSummary={ratingSummary}
         breadcrumbLinks={[
           { label: "Tools", href: "/tools" },
           { label: "3D CAD to 2D Drawing Generator" },

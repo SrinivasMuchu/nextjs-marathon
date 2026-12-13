@@ -1,8 +1,14 @@
 import { cookies } from "next/headers";
 import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
+import { getPublicRatingSummary } from "@/api/feedbackQuotesApi";
 import { BASE_URL } from "@/config";
 import { buildHomeFaqItems } from "@/data/homeFaqs";
 import FaqPageJsonLd from "@/Components/JsonLdSchemas/FaqPageJsonLd";
+import WebApplicationJsonLd from "@/Components/JsonLdSchemas/WebApplicationJsonLd";
+import {
+  buildConverterPricingDisplay,
+  getSinglePriceLabelFromInfo,
+} from "@/lib/converterPricing";
 import HomeHero from "./HomeHero";
 
 async function loadConverterPricing(uuid) {
@@ -21,17 +27,34 @@ async function loadConverterPricing(uuid) {
 }
 
 export default async function HomeLandingNew() {
-  const drawingPrices = await fetchTechDrawPriceDisplay();
   const uuid = cookies().get("uuid")?.value || "";
-  const converterInfo = await loadConverterPricing(uuid);
+  const [drawingPrices, converterInfo, ratingSummary] = await Promise.all([
+    fetchTechDrawPriceDisplay(),
+    loadConverterPricing(uuid),
+    // Site-wide honest average of every public feedback rating (lows included).
+    getPublicRatingSummary(),
+  ]);
   const drawingLabel = drawingPrices?.totalLabel || "";
   const faqSchemaData = buildHomeFaqItems({
     converterInfo,
     drawingLabel,
   });
 
+  const display = buildConverterPricingDisplay(converterInfo?.pricing);
+  const singleFromLabel = getSinglePriceLabelFromInfo(converterInfo);
+  const singlePrice =
+    Number(display?.total) > 0
+      ? Number(display.total)
+      : Number(String(singleFromLabel || "").replace(/[^0-9.]/g, "")) || 0;
+
   return (
     <>
+      <WebApplicationJsonLd
+        currency={display?.currency || drawingPrices?.currency || "USD"}
+        singlePrice={singlePrice}
+        drawingPrice={drawingPrices?.total}
+        ratingSummary={ratingSummary}
+      />
       <FaqPageJsonLd faqSchemaData={faqSchemaData} />
       <HomeHero initialDrawingPrices={drawingPrices} initialConverterInfo={converterInfo} />
     </>
