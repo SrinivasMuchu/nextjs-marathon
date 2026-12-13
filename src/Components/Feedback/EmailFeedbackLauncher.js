@@ -13,7 +13,7 @@ import FeedbackModal from "./FeedbackModal";
 /** Query params a feedback email (or the old /feedback/rate link) puts on /dashboard. */
 export const EMAIL_FEEDBACK_PARAMS = ["feedback_job", "feedback_type", "feedback_kind", "feedback_rating", "feedback_source"];
 
-const SOURCES = ["email_link", "deletion_email"];
+const SOURCES = ["email_link", "deletion_email", "push_link"];
 
 /** Build the dashboard URL that opens the feedback form for one job. */
 export function emailFeedbackHref({ jobId, jobType = "converter", kind = "rate", rating, source = "email_link" }) {
