@@ -6,6 +6,7 @@ import CreateLocalStorage from "@/Components/CommonJsx/CreateLocalStorage";
 import ContextWrapper from "@/Components/CommonJsx/ContextWrapper";
 import FloatingButton from "@/Components/CommonJsx/FloatingButton";
 import FeedbackHost from "@/Components/Feedback/FeedbackHost";
+import PushNotificationClickTracker from "@/Components/CommonJsx/PushNotificationClickTracker";
 import HomeTopNav from "@/Components/HomePages/HomepageTopNav/HomeTopNav";
 import { PricingProvider } from "@/Components/Pricing/PricingProvider";
 import { getConverterPricingForRender } from "@/lib/converterPricingServer";
@@ -307,6 +308,7 @@ export default async function RootLayout({ children }) {
               </PricingProvider>
             </main>
             <FloatingButton />
+            <PushNotificationClickTracker />
             <FeedbackHost />
           </CadFormProvider>
         </ContextWrapper>

@@ -10,10 +10,10 @@ import AbandonFeedback from "./AbandonFeedback";
 import FeedbackDialog from "./FeedbackDialog";
 import FeedbackModal from "./FeedbackModal";
 
-/** Query params a feedback email (or the old /feedback/rate link) puts on /dashboard. */
+/** Query params a feedback email / push (or the old /feedback/rate link) puts on /dashboard. */
 export const EMAIL_FEEDBACK_PARAMS = ["feedback_job", "feedback_type", "feedback_kind", "feedback_rating", "feedback_source"];
 
-const SOURCES = ["email_link", "deletion_email"];
+const SOURCES = ["email_link", "deletion_email", "push_link"];
 
 /** Build the dashboard URL that opens the feedback form for one job. */
 export function emailFeedbackHref({ jobId, jobType = "converter", kind = "rate", rating, source = "email_link" }) {
@@ -65,7 +65,9 @@ export default function EmailFeedbackLauncher() {
     setEmailFeedbackOpen(true);
     setRequest(next);
     setNeedsLogin(!isLoggedInClient());
-    trackFeedbackEvent("feedback_email_opened", {
+    const openedEvent =
+      next.source === "push_link" ? "feedback_push_opened" : "feedback_email_opened";
+    trackFeedbackEvent(openedEvent, {
       event_label: `${next.source}:${next.kind}:${next.jobType}`,
       source: next.source,
       job_type: next.jobType,

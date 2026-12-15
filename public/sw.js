@@ -1,18 +1,23 @@
-
   // sw.js
 self.addEventListener('push', function (event) {
     const data = event.data.json();
+    const defaultActions = [
+        { action: 'open', title: 'Open File' },
+        { action: 'close', title: 'Close' },
+    ];
     const options = {
         body: data.message || 'Your CAD file is ready.',
-        icon: 'd3kqb7oxkf9gw0.cloudfront.netlogo-1.png',
+        icon: data.icon || 'd3kqb7oxkf9gw0.cloudfront.netlogo-1.png',
         // badge: 'd3kqb7oxkf9gw0.cloudfront.netbadge.png',
+        tag: data.tag,
         data: {
             url: data.url || '/',
+            tag: data.tag || '',
         },
-        actions: [
-            { action: 'view', title: 'Open File' },
-            { action: 'close', title: 'Close' },
-        ],
+        // Prefer actions from the push payload (e.g. feedback "Rate now" / "Dismiss").
+        actions: Array.isArray(data.actions) && data.actions.length
+            ? data.actions
+            : defaultActions,
     };
 
     event.waitUntil(
@@ -20,22 +25,101 @@ self.addEventListener('push', function (event) {
     );
 });
 
+function withClickParam(url, action) {
+    try {
+        const resolved = new URL(url, self.location.origin);
+        resolved.searchParams.set('push_click', action || 'body');
+        return resolved.toString();
+    } catch (e) {
+        return url;
+    }
+}
+
+function notifyClientsOfClick(payload) {
+    return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+        clientList.forEach(function (client) {
+            try {
+                client.postMessage(payload);
+            } catch (e) {
+                /* ignore closed clients */
+            }
+        });
+        return clientList;
+    });
+}
+
+/** Focus/navigate an existing same-origin tab, or open a new window with ?push_click= for tracking. */
+function openOrFocusUrl(url, action) {
+    return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+        let targetOrigin = '';
+        try {
+            targetOrigin = new URL(url, self.location.origin).origin;
+        } catch (e) {
+            targetOrigin = self.location.origin;
+        }
+
+        for (const client of clientList) {
+            let sameOrigin = false;
+            try {
+                sameOrigin = new URL(client.url).origin === targetOrigin;
+            } catch (e) {
+                sameOrigin = false;
+            }
+            if (!sameOrigin) continue;
+
+            if ('navigate' in client && typeof client.navigate === 'function') {
+                return client.navigate(url).then(function (navigated) {
+                    if (navigated && 'focus' in navigated) return navigated.focus();
+                    if ('focus' in client) return client.focus();
+                    return navigated;
+                }).catch(function () {
+                    if ('focus' in client) return client.focus();
+                    return undefined;
+                });
+            }
+            if ('focus' in client) {
+                return client.focus();
+            }
+        }
+        if (self.clients.openWindow) {
+            // New tab: stamp push_click so the page can fire analytics on load.
+            return self.clients.openWindow(withClickParam(url, action));
+        }
+        return undefined;
+    });
+}
+
 self.addEventListener('notificationclick', function (event) {
     event.notification.close();
 
-    const url = event.notification.data.url || '/';
+    const action = event.action || 'body';
+    const data = (event.notification && event.notification.data) || {};
+    const url = data.url || '/';
+    const tag = data.tag || event.notification.tag || '';
+
+    // "Close" / "Dismiss" only closes; body click or open/view/rate actions navigate.
+    if (action === 'close') {
+        event.waitUntil(
+            notifyClientsOfClick({
+                type: 'PUSH_NOTIFICATION_CLICK',
+                action: 'close',
+                url: url,
+                tag: tag,
+            })
+        );
+        return;
+    }
+
     event.waitUntil(
-        clients.matchAll({ type: 'window' }).then(clientList => {
-            for (const client of clientList) {
-                if (client.url === url && 'focus' in client) {
-                    return client.focus();
-                }
-            }
-            if (clients.openWindow) {
-                return clients.openWindow(url);
-            }
+        notifyClientsOfClick({
+            type: 'PUSH_NOTIFICATION_CLICK',
+            action: action,
+            url: url,
+            tag: tag,
+        }).then(function (clientList) {
+            // Existing tab already got postMessage analytics; open/focus without a second stamp.
+            // If there was no same-origin client, openOrFocusUrl adds ?push_click= on openWindow.
+            return openOrFocusUrl(url, action);
         })
     );
 });
-
-  
