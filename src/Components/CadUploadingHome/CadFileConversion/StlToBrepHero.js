@@ -125,9 +125,8 @@ function FaqBody({ item }) {
 
 export default function StlToBrepHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("stl-to-brep"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("stl-to-brep");
 
   return (
     <>
@@ -146,7 +145,7 @@ export default function StlToBrepHero() {
               Convert STL to BREP <span>online</span>
             </h1>
             <p className={`${home.lede} ${styles.lede}`}>
-              Upload an .stl and download an Open CASCADE BREP file for FreeCAD, CadQuery or gmsh. Flat areas come back as single faces instead of dozens of triangles.{" "}
+              Upload an .stl and download an Open CASCADE BREP file for FreeCAD, CadQuery or gmsh. On clean meshes, flat areas come back as single faces instead of dozens of triangles.{" "}
               <span className={styles.price}>{priceSentence}</span>
             </p>
           </div>
@@ -228,7 +227,7 @@ export default function StlToBrepHero() {
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-              <dd>One BREP file in millimetres, rebuilt from the mesh: flat areas as single faces, curved areas fitted where the mesh allows. Meshes over 1 million triangles come back as a faceted surface model.</dd>
+              <dd>One BREP file in millimetres, rebuilt from the mesh: flat areas as single faces, curved areas fitted where the mesh allows. Meshes over 1 million triangles skip the rebuild and come back faceted, one flat face per triangle.</dd>
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -249,7 +248,7 @@ export default function StlToBrepHero() {
             <h2 className={home.platformTitle} id="how-title">STL to BREP in <span className={home.grad}>four steps</span></h2>
           </div>
           <div className={styles.answer}>
-            <p><b>To convert STL to BREP,</b> sign in, upload the .stl above, choose the units the model was made in (usually millimetres) and download the BREP file. The rebuild merges flat areas into single faces and fits cylinders and free-form surfaces where the mesh allows, so FreeCAD, CadQuery and gmsh get faces instead of a triangle soup. Curved areas may stay faceted, and there&apos;s no feature tree.</p>
+            <p><b>To convert STL to BREP,</b> sign in, upload the .stl above, choose the units the model was made in (usually millimetres) and download the BREP file. We clean the mesh first, then the rebuild merges flat areas into single faces and fits cylinders, cones and free-form surfaces where the mesh allows, so FreeCAD, CadQuery and gmsh get faces instead of a triangle soup. Curved areas may stay faceted, and there&apos;s no feature tree.</p>
           </div>
           <ol className={styles.steps}>
             <li>
@@ -292,7 +291,7 @@ export default function StlToBrepHero() {
               <ul>
                 <li>The shape of the mesh, in millimetres</li>
                 <li>Flat areas, as single faces</li>
-                <li>Curved areas, fitted as cylinders or free-form faces where the mesh allows</li>
+                <li>Curved areas, fitted as cylinders, cones or free-form faces where the mesh allows</li>
                 <li>Every body in its position</li>
               </ul>
             </article>
@@ -329,11 +328,11 @@ export default function StlToBrepHero() {
             </div>
             <div>
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>Curved areas</b></span>
-              <p>Cylinders and free-form surfaces are fitted where the mesh is clean enough. Elsewhere, curved areas stay faceted.</p>
+              <p>Cylinders, cones and free-form surfaces are fitted where the mesh is clean enough. Spheres and tori are not fitted as such. Elsewhere, curved areas stay faceted.</p>
             </div>
             <div>
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>STL</span><b>Large meshes</b></span>
-              <p>Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces.</p>
+              <p>Meshes over 1 million triangles, or with one body over 400,000, skip the rebuild. You get one flat face per triangle, usually a solid when the mesh is closed, and a very dense mesh may be reduced first.</p>
             </div>
           </div>
           <p className={styles.unitNote}>
@@ -495,7 +494,7 @@ export default function StlToBrepHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to BREP questions</h2>
             <p>The rebuild, units, solids or surfaces, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

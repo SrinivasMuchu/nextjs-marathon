@@ -104,9 +104,8 @@ function FaqBody({ item }) {
 
 export default function StlToOffHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("stl-to-off"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("stl-to-off");
 
   return (
     <>
@@ -239,7 +238,7 @@ export default function StlToOffHero() {
             <li>
               <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span>
               <h3>Convert</h3>
-              <p>The STL&apos;s triangles are written to OFF, with matching corners shared as vertices.</p>
+              <p>The STL&apos;s triangles are written to OFF as a vertex list and a face list.</p>
             </li>
             <li>
               <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span>
@@ -321,7 +320,7 @@ export default function StlToOffHero() {
             </div>
             <div>
               <b>Big meshes</b>
-              <span>OFF is plain text. For a compact binary mesh, <Link href="/tools/convert-stl-to-ply">STL to PLY</Link> is the better fit.</span>
+              <span>OFF is plain text, so a dense mesh makes a large file. This route has no triangle limit and doesn&apos;t reduce the mesh, so decimate in your pipeline if you need fewer faces.</span>
             </div>
             <div>
               <b>Watertight checks</b>
@@ -366,7 +365,7 @@ export default function StlToOffHero() {
             </div>
             <Link href="/tools/convert-stl-to-ply" aria-label="STL to PLY for scan tools">
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Choose PLY when</b></span>
-              <p>You want a compact binary mesh for scan and point-cloud tools.</p>
+              <p>The mesh is going to scan and point-cloud tools such as MeshLab or CloudCompare.</p>
               <span className={styles.more}>STL to PLY for scan tools <MoreArrow /></span>
             </Link>
             <Link href="/tools/convert-stl-to-obj" aria-label="STL to OBJ for rendering">
@@ -416,7 +415,7 @@ export default function StlToOffHero() {
           </div>
           <p className={styles.reverseNote}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-            <span>Going the other way? You can also <Link href="/tools/convert-off-to-stl">convert OFF back to STL</Link>. Faces are split into triangles; nothing else changes.</span>
+            <span>Going the other way? You can also <Link href="/tools/convert-off-to-stl">convert OFF back to STL</Link>. Faces are split into triangles, and any colours in the OFF are dropped.</span>
           </p>
           <div className={styles.hub}>
             <div className={styles.hubCard}>
@@ -484,7 +483,7 @@ export default function StlToOffHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to OFF questions</h2>
             <p>The format, datasets, units, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

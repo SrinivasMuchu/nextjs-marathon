@@ -2,11 +2,11 @@ export const THREE_MF_PAIR_FAQS = {
   "3mf-to-3dm": [
     {
       "question": "How do I convert a 3MF file to 3DM?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download a Rhino 7 .3dm with the model as one mesh object, in millimetres. Marathon OS is a paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download a Rhino 7 .3dm with the printable objects as one mesh object, in millimetres. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Will the 3DM have NURBS surfaces?",
-      "answer": "No. A 3MF is triangles, and our 3DM keeps them as a mesh. For faces you can edit, convert 3MF to STEP and open the STEP in Rhino."
+      "answer": "No. A 3MF is triangles, and our 3DM keeps them as a mesh. For faces you can edit, convert 3MF to STEP and open the STEP in Rhino. That rebuild fits planes, cylinders, cones and free-form surfaces where the mesh allows."
     },
     {
       "question": "Is the Marathon OS 3MF to 3DM converter free?",
@@ -14,19 +14,19 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Which Rhino versions open the file?",
-      "answer": "It's a Rhino 7 file, so Rhino 7 and Rhino 8 open it. Rhino 6 and earlier can't open Rhino 7 files."
+      "answer": "It's a Rhino 7 file, so Rhino 7 and Rhino 8 open it. Rhino 6 and earlier can't open Rhino 7 files. rhino3dm in Python or JavaScript can read it too."
     },
     {
       "question": "What units does the 3DM use?",
-      "answer": "Millimetres, stored as the file's model units. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres."
+      "answer": "The coordinates are in millimetres. A 3MF stores its unit and we scale to millimetres, so a 3MF saved in inches comes out at the right size. Open or import it into a millimetre document so Rhino doesn't rescale it."
     },
     {
-      "question": "What happens to the separate objects in my 3MF?",
-      "answer": "Every object in the build comes across in its place, merged into one mesh object. Object names, colours and print settings aren't carried over."
+      "question": "What happens to the separate objects and colours in my 3MF?",
+      "answer": "The printable objects are merged into one mesh object, each in its place. Colours, painted regions, object names and print settings aren't carried over, and there are no Rhino layers. Use ExplodeMesh in Rhino to split pieces that don't touch."
     },
     {
       "question": "Does the converter change the mesh?",
-      "answer": "Only to merge the objects into one mesh. We write the same triangles to 3DM: nothing is repaired, smoothed, reduced or remeshed."
+      "answer": "No repair, smoothing, reduction or remeshing. The objects are merged into one mesh and scaled to millimetres; the triangles are otherwise as they were."
     },
     {
       "question": "Can I edit the mesh in Rhino?",
@@ -34,29 +34,29 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Do I get a quality report?",
-      "answer": "Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the 3MF."
+      "answer": "Usually, yes: a free PDF report is made alongside the file when it can be. For a mesh-to-mesh job like this it compares the mesh taken from the 3MF with the result: watertight, manifold edges, degenerate triangles and bounding box. The 3DM itself is checked through a mesh copy."
     },
     {
       "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "answer": ".3mf files up to 300 MB, one at a time: slicer projects from Bambu Studio, OrcaSlicer or PrusaSlicer, exports from CAD programs, or models from MakerWorld and Printables."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to 3DM conversion take?",
-      "answer": "It depends on the file. Large meshes take longer, and we email you when the file is ready."
+      "answer": "It depends on the file. There is no surface fitting on this route, so it is usually quicker than 3MF to STEP. We email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-brep": [
     {
       "question": "How do I convert a 3MF file to BREP?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download the BREP file. FreeCAD, which is free, can import a mesh, turn it into a shape and export BREP, but every triangle becomes a face there. Marathon OS is the paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download the BREP file. FreeCAD, which is free, can import a mesh, turn it into a shape and export BREP, but every triangle becomes a face there. Ours merges flat areas and fits curves first. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to BREP converter free?",
@@ -64,31 +64,27 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "What is a BREP file?",
-      "answer": "A .brep (or .brp) file is Open CASCADE's native format for a boundary representation: the surfaces, edges and vertices of a shape. FreeCAD, CadQuery, gmsh and other tools built on Open CASCADE read it."
+      "answer": "A .brep (or .brp) file is Open CASCADE's native format for a boundary representation: the surfaces, edges and vertices of a shape. FreeCAD, CadQuery, build123d, gmsh and other tools built on Open CASCADE read it."
     },
     {
-      "question": "Do I need to choose units?",
-      "answer": "No. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres."
+      "question": "What units is the BREP in?",
+      "answer": "BREP has no unit field, so the file holds bare numbers. They are millimetres: a 3MF stores its unit, and we scale to millimetres before the rebuild. In gmsh, set mesh sizes in millimetres."
     },
     {
       "question": "Why does the BREP open as surfaces instead of a solid?",
-      "answer": "Two reasons: the mesh isn't watertight, or it went through the faceted fallback (every mesh over 1 million triangles, and any mesh the rebuild can't fit), which currently writes surfaces. Repair the mesh, or reduce it below 1 million triangles, and convert again."
+      "answer": "Usually because the mesh isn't watertight: an open mesh has no closed shell to make a solid from. Closed meshes normally come back as solids, through the rebuild or the faceted fallback. Close the gaps in the 3MF, for example with your slicer's repair, and convert again."
     },
     {
-      "question": "Why are the holes still faceted?",
-      "answer": "The rebuild couldn't fit a cylinder to that mesh. Holes with more segments in the 3MF fit better, and a CAD designer can rebuild them exactly."
+      "question": "Which surfaces does the rebuild fit?",
+      "answer": "Planes, cylinders, cones and free-form B-spline surfaces, where the mesh is clean enough. Spheres and tori aren't fitted; they come back as free-form or faceted faces. Over 1 million triangles, or 400,000 in one body, fitting is skipped and you get one flat face per triangle."
     },
     {
       "question": "Do you repair the mesh first?",
       "answer": "Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are."
     },
     {
-      "question": "Is this an AI 3MF to BREP converter?",
-      "answer": "It doesn't use generative AI. The rebuild fits planes, cylinders and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the mesh doesn't have."
-    },
-    {
-      "question": "Can I convert a sculpted model or a scan?",
-      "answer": "Yes, but organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces. For engineering use, having a designer rebuild the part usually gives a better result."
+      "question": "How do I load several objects from the BREP?",
+      "answer": "Every printable object is written into one BREP file. It can load as one shape holding several solids or shells. In CadQuery or build123d, loop over its solids; in FreeCAD, use Part > Compound > Explode compound."
     },
     {
       "question": "Can SolidWorks or Fusion open a BREP file?",
@@ -99,26 +95,26 @@ export const THREE_MF_PAIR_FAQS = {
       "answer": "Yes. Both extensions are used for the same Open CASCADE format."
     },
     {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
+      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to BREP conversion take?",
-      "answer": "It depends on the mesh. Large or dense meshes can take 10 minutes or more, and we email you when the file is ready."
+      "answer": "It depends on the mesh. Fitting surfaces takes longer than a plain mesh conversion, especially on large or dense meshes. We email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-iges": [
     {
       "question": "How do I convert a 3MF file to IGES?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download the IGES file. FreeCAD, which is free, can import a mesh, turn it into a shape and export IGES, but every triangle becomes a face there. Marathon OS is the paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download the IGES file. FreeCAD, which is free, can import a mesh and export IGES, but every triangle becomes a face there. Ours merges flat areas and fits curves first. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to IGES converter free?",
@@ -129,28 +125,20 @@ export const THREE_MF_PAIR_FAQS = {
       "answer": "None. .igs and .iges are two extensions for the same format, and IGES readers accept both."
     },
     {
-      "question": "Do I need to choose units?",
-      "answer": "No. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres."
+      "question": "What units is the IGES in?",
+      "answer": "Millimetres. The 3MF's unit is converted, and the IGES unit flag is set to millimetres, so CAM and CAD programs import it at the right size."
     },
     {
       "question": "Will the IGES open as a solid?",
-      "answer": "It can. When the rebuild gives a closed solid that passes our read-back check, it's written in IGES B-rep mode (type 186), which CAD programs open as a solid. If the mesh isn't watertight, or it went through the faceted fallback (every mesh over 1 million triangles, and any mesh the rebuild can't fit), you get trimmed surfaces to knit in your CAD program."
+      "answer": "It can. When the rebuild gives a closed solid and the B-rep version keeps every face, the file is written in IGES B-rep mode (type 186), which CAD programs open as a solid. Otherwise you get trimmed surfaces (type 144) to knit in your CAD program. An open mesh always gives surfaces."
     },
     {
-      "question": "Why are the holes still faceted?",
-      "answer": "The rebuild couldn't fit a cylinder to that mesh. Holes with more segments in the 3MF fit better, and a CAD designer can rebuild them exactly."
+      "question": "Will my CAM program see the holes?",
+      "answer": "Where the rebuild fits a cylinder, a hole is one cylindrical face your CAM can select. Holes exported with few segments may not fit and stay faceted. Spheres and tori aren't fitted at all."
     },
     {
       "question": "Do you repair the mesh first?",
       "answer": "Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are."
-    },
-    {
-      "question": "Is this an AI 3MF to IGES converter?",
-      "answer": "It doesn't use generative AI. The rebuild fits planes, cylinders and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the mesh doesn't have."
-    },
-    {
-      "question": "Can I convert a sculpted model or a scan?",
-      "answer": "Yes, but organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces. For engineering use, having a designer rebuild the part usually gives a better result."
     },
     {
       "question": "Should I send a supplier STEP or IGES?",
@@ -158,29 +146,29 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Slicer projects are 3MF files. We read every mesh in the build, so modifier meshes, negative volumes and support blockers come through as ordinary geometry. Remove them in the slicer first if you don't want them in the result."
+      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
     },
     {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "question": "Do I get a quality report?",
+      "answer": "Usually, yes: a free PDF report is made when it can be. It says whether the mesh was watertight, whether the IGES is a closed solid, and how its size compares with the 3MF. The editable-features score isn't given for IGES."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to IGES conversion take?",
-      "answer": "It depends on the mesh. Large or dense meshes can take 10 minutes or more, and we email you when the file is ready."
+      "answer": "It depends on the mesh. Fitting surfaces takes longer than a plain mesh conversion, especially on large or dense meshes. We email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-obj": [
     {
       "question": "How do I convert a 3MF file to OBJ?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download one OBJ mesh in millimetres. Blender, which is free, can also import 3MF with an add-on and export OBJ. Marathon OS is the paid route if you'd rather not install anything: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download one OBJ mesh in millimetres. Blender can also import 3MF with an add-on and export OBJ. Ours needs no install: first 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to OBJ converter free?",
@@ -192,47 +180,39 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "What happens to the separate objects in my 3MF?",
-      "answer": "Every object in the build comes across in its place, merged into one mesh object. Object names, colours and print settings aren't carried over."
+      "answer": "The printable objects are merged into one mesh object, each where it sat on the build plate. In Blender, Separate > By Loose Parts splits pieces that don't touch. Object names aren't carried over."
     },
     {
-      "question": "Will colours carry over?",
-      "answer": "No. We read the geometry only, so the OBJ has no colours, materials or painted regions. Keep the 3MF for colour prints."
-    },
-    {
-      "question": "What units is the OBJ in?",
-      "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres."
+      "question": "Will colours or textures carry over?",
+      "answer": "No. Colours and painted regions are dropped during conversion, no .mtl material file is written and the OBJ has no UV coordinates. Assign materials in your 3D tool, and unwrap UVs before texturing."
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Slicer projects are 3MF files. We read every mesh in the build, so modifier meshes, negative volumes and support blockers come through as ordinary geometry. Remove them in the slicer first if you don't want them in the result."
+      "answer": "Yes. Slicer projects are 3MF files. We read the printable objects; objects set not to print, modifiers, negative volumes and support blockers are left out. If every object is set not to print, we keep them all."
     },
     {
       "question": "Does the converter change the mesh?",
-      "answer": "Only to merge the objects into one mesh. We write the same triangles to OBJ: nothing is repaired, smoothed, reduced or remeshed."
+      "answer": "No repair, smoothing, reduction or remeshing. The objects are merged into one mesh and scaled to millimetres. For games or the web, reduce the triangle count yourself after import."
     },
     {
       "question": "Do I get a quality report?",
-      "answer": "Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the 3MF."
+      "answer": "Usually, yes: a free PDF report is made alongside the file when it can be. It compares the mesh taken from the 3MF with the OBJ: watertight, manifold edges, degenerate triangles and bounding box."
     },
     {
       "question": "Can I convert OBJ back to 3MF?",
-      "answer": "Yes. Our OBJ to 3MF conversion reads the OBJ as millimetres and writes it as one 3MF object."
-    },
-    {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "answer": "Yes. Our OBJ to 3MF conversion reads the OBJ as millimetres and writes it as one 3MF object, without colours."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to OBJ conversion take?",
-      "answer": "It depends on the file. Large meshes take longer, and we email you when the file is ready."
+      "answer": "Usually not long: nothing is fitted or repaired on this route. Large meshes take longer, and we email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-off": [
@@ -242,7 +222,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "How do I convert a 3MF file to OFF?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download one OFF mesh in millimetres. Marathon OS is a paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download one OFF mesh in millimetres. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to OFF converter free?",
@@ -250,49 +230,45 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the OFF file ASCII?",
-      "answer": "Yes. OFF is a plain-text format, so you can open it in a text editor or parse it with a few lines of code."
+      "answer": "Yes. You can open it in a text editor or parse it with a few lines of code. For large meshes, a binary format such as PLY is smaller."
     },
     {
       "question": "What happens to the separate objects in my 3MF?",
-      "answer": "Every object in the build comes across in its place, merged into one mesh. Object names, colours and print settings aren't carried over."
+      "answer": "The printable objects are merged into one vertex and face list, each in its place. Pieces that don't touch stay separate connected components, so split them by connectivity if you need one part per file."
     },
     {
       "question": "What units is the OFF in?",
-      "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres. OFF has no unit field, so normalise or scale the mesh in your own code if you need a different scale."
+      "answer": "Millimetres, converted from the unit stored in the 3MF. OFF has no unit field, so normalise or scale the mesh in your own code if your model expects a unit sphere or cube."
     },
     {
-      "question": "Does the converter change the mesh?",
-      "answer": "Only to merge the objects into one mesh. We write the same triangles to OFF: nothing is repaired, smoothed, reduced or remeshed."
+      "question": "Is the mesh watertight?",
+      "answer": "Only if the 3MF was. Nothing is repaired, smoothed, reduced or remeshed on this route. The free quality report, when it's produced, says whether the source and the output are watertight and manifold."
     },
     {
-      "question": "Do I get a quality report?",
-      "answer": "Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the 3MF."
+      "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
+      "answer": "Yes. We read the printable objects; objects set not to print, modifiers, negative volumes and support blockers are left out of the OFF. If every object is set not to print, we keep them all."
     },
     {
       "question": "Can I convert OFF back to 3MF?",
       "answer": "Yes. Our OFF to 3MF conversion reads the OFF as millimetres and writes it as one 3MF object."
     },
     {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
-    },
-    {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to OFF conversion take?",
-      "answer": "It depends on the file. Large meshes take longer, and we email you when the file is ready."
+      "answer": "Usually not long: nothing is fitted or repaired on this route. Large meshes take longer, and we email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-ply": [
     {
       "question": "How do I convert a 3MF file to PLY?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download one binary PLY in millimetres. Marathon OS is a paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download one binary PLY in millimetres. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to PLY converter free?",
@@ -300,53 +276,49 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is the PLY binary or ASCII?",
-      "answer": "Binary, little-endian: the compact form MeshLab, CloudCompare and Open3D read. If you need ASCII, open it in MeshLab and export with Binary encoding turned off."
+      "answer": "Binary, the compact form MeshLab, CloudCompare and Open3D read. If you need ASCII, open it in MeshLab and export with Binary encoding turned off."
     },
     {
-      "question": "What happens to the separate objects in my 3MF?",
-      "answer": "Every object in the build comes across in its place, merged into one mesh. Object names, colours and print settings aren't carried over."
+      "question": "Can I use it to compare a scan of my print with the model?",
+      "answer": "Yes. Load the PLY and your scan in CloudCompare, align them and compute cloud-to-mesh distances. Keep only the scanned part in the 3MF before converting, because all printable objects are merged into one mesh."
     },
     {
       "question": "Will colours carry over?",
-      "answer": "No. We read the geometry only, so the PLY has no colours, materials or painted regions. Keep the 3MF for colour prints."
+      "answer": "No. PLY can store per-vertex colour, but colours and painted regions are dropped during conversion, so the PLY has none."
     },
     {
       "question": "What units is the PLY in?",
-      "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres. PLY has no unit field, so set the unit in the program you open it in if it expects metres."
+      "answer": "Millimetres, converted from the unit stored in the 3MF. PLY has no unit field, so scale by 0.001 if your Open3D or PCL code works in metres."
     },
     {
       "question": "Does the converter change the mesh?",
-      "answer": "Only to merge the objects into one mesh. We write the same triangles to PLY: nothing is repaired, smoothed, reduced or remeshed."
+      "answer": "No repair, smoothing, reduction or remeshing. The printable objects are merged into one mesh and scaled to millimetres; objects set not to print, modifiers and support blockers are left out. If every object is set not to print, we keep them all."
     },
     {
       "question": "Do I get a quality report?",
-      "answer": "Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the 3MF."
+      "answer": "Usually, yes: a free PDF report is made alongside the file when it can be. It compares the mesh taken from the 3MF with the PLY: watertight, manifold edges, degenerate triangles and bounding box."
     },
     {
       "question": "Can I convert PLY back to 3MF?",
-      "answer": "Yes. Our PLY to 3MF conversion reads the PLY as millimetres and writes it as one 3MF object."
-    },
-    {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "answer": "Yes. Our PLY to 3MF conversion reads the PLY as millimetres and writes it as one 3MF object, without colours."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to PLY conversion take?",
-      "answer": "It depends on the file. Large meshes take longer, and we email you when the file is ready."
+      "answer": "Usually not long: nothing is fitted or repaired on this route. Large meshes take longer, and we email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-step": [
     {
       "question": "How do I convert a 3MF file to STEP?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download the .step file. FreeCAD, which is free, can import a mesh and turn it into a shape, but every triangle becomes a face there. Marathon OS is the paid route: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download the .step file. FreeCAD, which is free, can import a mesh and turn it into a shape, but every triangle becomes a face there. Ours merges flat areas and fits curves first. First 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to STEP converter free?",
@@ -358,19 +330,23 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Which STEP version do I get?",
-      "answer": "STEP AP214, in millimetres."
+      "answer": "STEP AP214. AP242 output isn't offered."
     },
     {
       "question": "Do I need to choose units?",
-      "answer": "No. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres."
+      "answer": "No. A 3MF stores its unit, and we scale it to millimetres before the rebuild, so a 3MF saved in inches comes out at the right size."
     },
     {
       "question": "Why does the STEP open as surfaces instead of a solid?",
-      "answer": "Two reasons: the mesh isn't watertight, or it went through the faceted fallback (every mesh over 1 million triangles, and any mesh the rebuild can't fit), which currently writes surfaces. Repair the mesh, or reduce it below 1 million triangles, and convert again."
+      "answer": "Usually because the mesh isn't watertight: an open mesh has no closed shell to make a solid from. Closed meshes normally come back as solids, through the rebuild or the faceted fallback. Close the gaps in the 3MF, for example with your slicer's repair, and convert again."
     },
     {
-      "question": "Why are the holes still faceted?",
-      "answer": "The rebuild couldn't fit a cylinder to that mesh. Holes with more segments in the 3MF fit better, and a CAD designer can rebuild them exactly."
+      "question": "Which surfaces does the rebuild fit?",
+      "answer": "Planes, cylinders, cones and free-form B-spline surfaces, where the mesh is clean enough. Spheres and tori, such as rounded fillets, aren't fitted; they come back as free-form or faceted faces. Holes exported with more segments fit better."
+    },
+    {
+      "question": "What happens with very large 3MF files?",
+      "answer": "Over 1 million triangles, or 400,000 in one body, surface fitting is skipped. You get a faceted model with one flat face per triangle, and very dense meshes are simplified first. Reduce the mesh in your slicer or Blender first if you want the full rebuild."
     },
     {
       "question": "Do you repair the mesh first?",
@@ -378,41 +354,33 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Is this an AI 3MF to STEP converter?",
-      "answer": "It doesn't use generative AI. The rebuild fits planes, cylinders and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the mesh doesn't have."
+      "answer": "It doesn't use generative AI. The rebuild fits surfaces to the mesh with geometry algorithms, so it doesn't invent detail the mesh doesn't have. There's no feature tree in the result."
     },
     {
-      "question": "Can I convert a sculpted model or a scan?",
-      "answer": "Yes, but organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces. For engineering use, having a designer rebuild the part usually gives a better result."
+      "question": "What happens to a multi-plate slicer project?",
+      "answer": "Every printable object, from every plate, is rebuilt in its place in one STEP file, without names or colours. Objects set not to print, modifiers, negative volumes and support blockers are left out (if every object is set not to print, we keep them all). Delete the objects you don't want in the slicer first."
     },
     {
-      "question": "What happens to the separate objects in my 3MF?",
-      "answer": "Every object in the build is rebuilt in its place, in one STEP file. Object names, colours and print settings aren't carried over."
-    },
-    {
-      "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Slicer projects are 3MF files. We read every mesh in the build, so modifier meshes, negative volumes and support blockers come through as ordinary geometry. Remove them in the slicer first if you don't want them in the result."
-    },
-    {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "question": "Do I get a quality report?",
+      "answer": "Usually, yes: a free PDF report is made when it can be. It says whether the mesh was watertight, whether the STEP is a closed solid, how its size compares with the 3MF and how much of it is editable faces rather than triangles."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to STEP conversion take?",
-      "answer": "It depends on the mesh. Large or dense meshes can take 10 minutes or more, and we email you when the file is ready."
+      "answer": "It depends on the mesh. Fitting surfaces takes longer than a plain mesh conversion, especially on large or dense meshes. We email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ],
   "3mf-to-stl": [
     {
       "question": "How do I convert a 3MF file to STL?",
-      "answer": "Upload the .3mf file to the converter at the top of this page and download one binary STL in millimetres. Bambu Studio, PrusaSlicer and OrcaSlicer can also open a 3MF and export STL themselves. Marathon OS is the paid route if you don't have a slicer at hand: first 2 files free, then {{price}}1 credit per file."
+      "answer": "Upload the .3mf file to the converter at the top of this page and download one binary STL in millimetres. Bambu Studio, PrusaSlicer and OrcaSlicer can also open a 3MF and export STL themselves. Ours works without a slicer: first 2 files free, then {{price}}1 credit per file."
     },
     {
       "question": "Is the Marathon OS 3MF to STL converter free?",
@@ -420,51 +388,47 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Why do I get one STL instead of several?",
-      "answer": "We merge every object in the build into one STL, each in its place. Bambu Studio, PrusaSlicer and OrcaSlicer can split it into parts, or export one STL per object from the 3MF."
+      "answer": "We merge the printable objects into one STL, each in its place. Bambu Studio, PrusaSlicer and OrcaSlicer can split it into parts, or export one STL per object straight from the 3MF."
     },
     {
-      "question": "Will colours carry over?",
-      "answer": "No. We read the geometry only, so the STL has no colours, materials or painted regions. Keep the 3MF for colour prints."
+      "question": "What happens to a multi-plate project?",
+      "answer": "Objects from every plate go into the one STL, at their positions in the project. If you only want one plate, delete the other plates' objects in the slicer before you convert."
+    },
+    {
+      "question": "Will colours or AMS painting carry over?",
+      "answer": "No. Colours and painted regions are dropped during conversion, and STL has no standard colour data. Keep the 3MF for multi-colour prints."
     },
     {
       "question": "What units is the STL in?",
-      "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches or centimetres comes out at the right size in millimetres. STL has no unit field, and most slicers read STL as millimetres, so it comes in at the right size."
+      "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches comes out at the right size. STL has no unit field, and slicers read STL as millimetres, so it imports at the right size."
     },
     {
-      "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Slicer projects are 3MF files. We read every mesh in the build, so modifier meshes, negative volumes and support blockers come through as ordinary geometry. Remove them in the slicer first if you don't want them in the result."
-    },
-    {
-      "question": "Is the STL binary or ASCII?",
-      "answer": "Binary. It's smaller than ASCII, and every slicer reads it."
+      "question": "Are modifiers and support blockers included?",
+      "answer": "No. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't print as solid parts. If every object is set not to print, we keep them rather than return an empty file."
     },
     {
       "question": "Does the converter change the mesh?",
-      "answer": "Only to merge the objects into one mesh. We write the same triangles to STL: nothing is repaired, smoothed, reduced or remeshed."
+      "answer": "No repair, smoothing, reduction or remeshing. The objects are merged into one mesh and scaled to millimetres, so a 3MF that slices cleanly gives an STL that slices cleanly."
     },
     {
       "question": "Do I get a quality report?",
-      "answer": "Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the 3MF."
+      "answer": "Usually, yes: a free PDF report is made alongside the file when it can be. It says whether the 3MF and the STL are watertight and manifold, which is worth knowing before you slice."
     },
     {
       "question": "Can I convert STL back to 3MF?",
-      "answer": "Yes. Our STL to 3MF conversion writes the same triangles as one 3MF object, with millimetres stored."
-    },
-    {
-      "question": "Which 3MF files can I upload?",
-      "answer": ".3mf files up to 300 MB, from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura, CAD programs or model sites such as MakerWorld and Printables."
+      "answer": "Yes. Our STL to 3MF conversion writes the triangles as one 3MF object, with millimetres stored."
     },
     {
       "question": "Do I need an account?",
-      "answer": "To upload your own file, sign in with Google or an emailed code. The sample file works without signing in."
+      "answer": "To upload your own file, sign in with Google or an emailed code."
     },
     {
       "question": "How long does a 3MF to STL conversion take?",
-      "answer": "It depends on the file. Large meshes take longer, and we email you when the file is ready."
+      "answer": "Usually not long: nothing is fitted or repaired on this route. Large meshes take longer, and we email you when the file is ready."
     },
     {
       "question": "Are my 3MF files private?",
-      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
+      "answer": "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy."
     }
   ]
 };

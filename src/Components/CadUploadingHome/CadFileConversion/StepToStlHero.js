@@ -246,7 +246,7 @@ export default function StepToStlHero() {
           </div>
           <ol className={styles.steps}>
             <li><h3>Upload</h3><p>Sign in, then drop a .step or .stp file up to 300 MB onto the converter.</p></li>
-            <li><h3>Convert</h3><p>Every face is meshed at a 0.15 mm chord tolerance.</p></li>
+            <li><h3>Convert</h3><p>Each face is meshed at a 0.15 mm chord tolerance.</p></li>
             <li><h3>Download</h3><p>Download one binary STL in millimetres, plus its quality report.</p></li>
             <li><h3>Check</h3><p>Measure one known dimension, zoom into curved faces and look for repair warnings.</p></li>
           </ol>
@@ -268,7 +268,7 @@ export default function StepToStlHero() {
                 <li>Dimensions, written in millimetres</li>
                 <li>Every part in its assembled position</li>
                 <li>Separate bodies, as separate shells</li>
-                <li>Closed volumes from valid solids (the report confirms it)</li>
+                <li>Closed volumes from valid solids (the report checks this)</li>
               </ul>
             </article>
             <article className={styles.lose}>
@@ -301,7 +301,7 @@ export default function StepToStlHero() {
               </figure>
               <figure>
                 <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 82.4,19.5 94.2,24 104.5,31.1 112.8,40.5 118.6,51.6 121.6,63.7 121.6,76.3 118.6,88.4 112.8,99.5 104.5,108.9 94.2,116 82.4,120.5 70,122 57.6,120.5 45.8,116 35.5,108.9 27.2,99.5 21.4,88.4 18.4,76.3 18.4,63.7 21.4,51.6 27.2,40.5 35.5,31.1 45.8,24 57.6,19.5" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-                <figcaption>About 26 segments<small>our setting, on NIST test holes</small></figcaption>
+                <figcaption>About 26 segments<small>medium tolerance</small></figcaption>
               </figure>
               <figure>
                 <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 75.1,18.3 80.1,19 85.1,20.2 89.9,22 94.5,24.1 98.9,26.8 103,29.8 106.8,33.2 110.2,37 113.2,41.1 115.9,45.5 118,50.1 119.8,54.9 121,59.9 121.7,64.9 122,70 121.7,75.1 121,80.1 119.8,85.1 118,89.9 115.9,94.5 113.2,98.9 110.2,103 106.8,106.8 103,110.2 98.9,113.2 94.5,115.9 89.9,118 85.1,119.8 80.1,121 75.1,121.7 70,122 64.9,121.7 59.9,121 54.9,119.8 50.1,118 45.5,115.9 41.1,113.2 37,110.2 33.2,106.8 29.8,103 26.8,98.9 24.1,94.5 22,89.9 20.2,85.1 19,80.1 18.3,75.1 18,70 18.3,64.9 19,59.9 20.2,54.9 22,50.1 24.1,45.5 26.8,41.1 29.8,37 33.2,33.2 37,29.8 41.1,26.8 45.5,24.1 50.1,22 54.9,20.2 59.9,19 64.9,18.3" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -309,8 +309,8 @@ export default function StepToStlHero() {
               </figure>
             </div>
             <div>
-              <h3>One setting for every file</h3>
-              <p>We mesh every STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles. There are no quality presets.</p>
+              <h3>One setting, no presets</h3>
+              <p>We mesh the STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> (0.5 rad) between neighbouring triangles. There are no quality presets, and the size of a hole decides how many segments it gets: small holes get fewer. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles.</p>
               <div className={styles.terms}>
                 <div className={styles.term}>
                   <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A72 72 0 0 1 110 62" fill="none" stroke="#6A2BE0" strokeWidth="2.2" /><line x1="10" y1="62" x2="110" y2="62" stroke="#2B4C9B" strokeWidth="2.2" /><line x1="60" y1="62" x2="60" y2="43" stroke="#1E7A3B" strokeWidth="1.8" strokeDasharray="3 2" /><path d="M56 47 L60 42 L64 47" fill="none" stroke="#1E7A3B" strokeWidth="1.6" /><circle cx="10" cy="62" r="2.6" fill="#2B4C9B" /><circle cx="110" cy="62" r="2.6" fill="#2B4C9B" /></svg>
@@ -323,7 +323,7 @@ export default function StepToStlHero() {
               </div>
               <p className={styles.measured}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>
-                <span><b>Measured on three public NIST test parts</b> (ftc_10, ftc_08, ctc_01): holes came out with about 25-28 segments and at most 0.087 mm from the STEP.</span>
+                <span><b>When a face won&apos;t mesh</b>, the whole model is meshed again at the next coarser setting: 0.2 and then 0.25 mm at the same angle, then 0.5 and 1.0 mm at a wider 0.8 rad. If this mesher fails outright, a fallback mesher runs from 1.0 mm, and its mesh is usually reduced to about 100,000 triangles. The quality report names the mesher and setting that ran.</span>
               </p>
             </div>
           </div>
@@ -340,14 +340,14 @@ export default function StepToStlHero() {
           <div className={home.sh}>
             <p className={home.eyebrow}>Under the hood</p>
             <h2 className={home.platformTitle} id="hiw-title">What happens to <span className={home.grad}>your file</span></h2>
-            <p>Every STEP to STL conversion runs the same steps on our servers, with the same mesh setting.</p>
+            <p>The steps a STEP to STL conversion runs on our servers.</p>
           </div>
           <ol className={styles.pipe}>
             <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></span><b>Read STEP</b><span>AP203, AP214 and AP242</span></li>
-            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg></span><b>Repair STEP</b><span>Damaged records fixed before reading</span></li>
+            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg></span><b>Clean STEP</b><span>Damaged records are cleaned up before reading</span></li>
             <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg></span><b>Mesh every face</b><span>0.15 mm chord, about 29°</span></li>
-            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><b>Retry</b><span>A face that won&apos;t mesh is retried at a coarser setting</span></li>
-            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><b>Write STL</b><span>One binary STL in millimetres</span></li>
+            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><b>Retry</b><span>If a face won&apos;t mesh, the whole model is meshed again coarser</span></li>
+            <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><b>Write STL</b><span>One binary STL in millimetres, each solid&apos;s triangles joined</span></li>
             <li><span className={styles.pipeIcon}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg></span><b>Check</b><span>The report re-reads the STL and tests whether it&apos;s watertight</span></li>
           </ol>
         </div>
@@ -357,12 +357,12 @@ export default function StepToStlHero() {
         <div className={`${home.wrap} ${styles.qr}`}>
           <div>
             <p className={home.eyebrow}>Free quality report</p>
-            <h2 className={home.platformTitle} id="qr-title">A 12-check report with every conversion</h2>
-            <p>Each conversion comes with a downloadable quality report (PDF) that measures the STL against the source STEP. On a surface-only STEP, 3 checks come back as not applicable. The report is free, and so are re-downloads.</p>
+            <h2 className={home.platformTitle} id="qr-title">A 12-check report on your STL</h2>
+            <p>Your conversion comes with a downloadable quality report (PDF) that measures the STL against the source STEP. On a surface-only STEP, 3 checks (closed solid, solids present, watertight) come back as not applicable. The report is free, and so are re-downloads.</p>
             <div className={styles.facts}>
               <span>12 checks</span>
               <span>PDF report</span>
-              <span>Always free</span>
+              <span>Free to view</span>
             </div>
             <a className={home.go} href="#cad-file-converter">Convert a STEP file</a>
           </div>
@@ -398,7 +398,7 @@ export default function StepToStlHero() {
                 </div>
               </div>
             </div>
-            <figcaption>Illustration of the report layout. The check names are the ones every STEP to STL report uses.</figcaption>
+            <figcaption>Illustration of the report layout. The check names are the ones a STEP to STL report uses.</figcaption>
           </figure>
         </div>
       </section>
@@ -517,8 +517,8 @@ export default function StepToStlHero() {
                 </button>
               ))}
             </div>
-            {cadTab === 0 ? (
-              <div className={styles.appPanel} role="tabpanel" id="stl-panel-0" aria-labelledby="stl-tab-0">
+            {(
+              <div className={styles.appPanel} hidden={cadTab !== 0} role="tabpanel" id="stl-panel-0" aria-labelledby="stl-tab-0">
                 <h3 className={home.srOnly}>Export STL from Fusion</h3>
                 <ol>
                   <li><span>Right-click the body or component in the Browser and choose <strong>Save As Mesh</strong>.</span></li>
@@ -527,9 +527,9 @@ export default function StepToStlHero() {
                 </ol>
                 <p className={styles.tip}>No Fusion licence to hand? <a href="#cad-file-converter">Convert the STEP here</a> instead: {priceSentence}</p>
               </div>
-            ) : null}
-            {cadTab === 1 ? (
-              <div className={styles.appPanel} role="tabpanel" id="stl-panel-1" aria-labelledby="stl-tab-1">
+            )}
+            {(
+              <div className={styles.appPanel} hidden={cadTab !== 1} role="tabpanel" id="stl-panel-1" aria-labelledby="stl-tab-1">
                 <h3 className={home.srOnly}>Export STL from SolidWorks</h3>
                 <ol>
                   <li><span>Go to <strong>File → Save As</strong> and choose <strong>STL (*.stl)</strong>.</span></li>
@@ -539,9 +539,9 @@ export default function StepToStlHero() {
                 </ol>
                 <p className={styles.tip}>No SolidWorks licence to hand? <a href="#cad-file-converter">Convert the STEP here</a> instead: {priceSentence}</p>
               </div>
-            ) : null}
-            {cadTab === 2 ? (
-              <div className={styles.appPanel} role="tabpanel" id="stl-panel-2" aria-labelledby="stl-tab-2">
+            )}
+            {(
+              <div className={styles.appPanel} hidden={cadTab !== 2} role="tabpanel" id="stl-panel-2" aria-labelledby="stl-tab-2">
                 <h3 className={home.srOnly}>Export STL from FreeCAD</h3>
                 <ol>
                   <li><span>Open the STEP file with <strong>File → Open</strong>.</span></li>
@@ -551,9 +551,9 @@ export default function StepToStlHero() {
                 </ol>
                 <p className={styles.tip}>Don&apos;t want to install FreeCAD? <a href="#cad-file-converter">Convert the STEP here</a> instead: {priceSentence}</p>
               </div>
-            ) : null}
-            {cadTab === 3 ? (
-              <div className={styles.appPanel} role="tabpanel" id="stl-panel-3" aria-labelledby="stl-tab-3">
+            )}
+            {(
+              <div className={styles.appPanel} hidden={cadTab !== 3} role="tabpanel" id="stl-panel-3" aria-labelledby="stl-tab-3">
                 <h3 className={home.srOnly}>Export STL from Onshape</h3>
                 <ol>
                   <li><span>Right-click the part in the Parts list and choose <strong>Export</strong>.</span></li>
@@ -562,7 +562,7 @@ export default function StepToStlHero() {
                 </ol>
                 <p className={styles.tip}>No Onshape account? <a href="#cad-file-converter">Convert the STEP here</a> instead: {priceSentence}</p>
               </div>
-            ) : null}
+            )}
           </div>
         </div>
       </section>
@@ -701,7 +701,7 @@ export default function StepToStlHero() {
             </div>
             <div className={styles.fileTiles}>
               <div className={styles.fileTile}><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg></span><b>HTTPS uploads and downloads</b></div>
-              <div className={styles.fileTile}><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5" /></svg></span><b>Deleted after 7 days</b></div>
+              <div className={styles.fileTile}><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5" /></svg></span><b>Deleted automatically within 7 days</b></div>
               <div className={styles.fileTile}><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3 21 2M16 7l3 3M18 5l2 2" /></svg></span><b>You keep ownership</b></div>
               <div className={styles.fileTile}><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 005.4-1.6" /></svg></span><b>Not published unless you choose</b></div>
             </div>
@@ -716,7 +716,7 @@ export default function StepToStlHero() {
             <h2 className={home.platformTitle} id="faq-title">STEP to STL questions</h2>
             <p>Mesh quality, units, assemblies, slicers, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 5 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

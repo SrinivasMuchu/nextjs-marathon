@@ -108,9 +108,8 @@ function FaqBody({ item }) {
 
 export default function ThreeMfToObjHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("3mf-to-obj"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("3mf-to-obj");
 
   return (
     <>
@@ -175,7 +174,7 @@ export default function ThreeMfToObjHero() {
           <h2 id="glance-title" className={home.srOnly}>3MF to OBJ converter at a glance</h2>
           <dl className={styles.glanceList}>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Converts</dt><dd>3MF from any slicer or CAD program to OBJ.</dd></div>
-            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One OBJ file in millimetres, with every object of the 3MF in its place as one mesh object. No .mtl material file.</dd></div>
+            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One OBJ file in millimetres, with every printable object of the 3MF in its place as one mesh object. No .mtl material file and no UVs.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt><dd>Up to 300 MB. We email you when the file is ready.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Price</dt><dd>{priceSentence}</dd></div>
           </dl>
@@ -188,10 +187,10 @@ export default function ThreeMfToObjHero() {
             <p className={home.eyebrow}>How to convert 3MF to OBJ</p>
             <h2 className={home.platformTitle} id="how-title">3MF to OBJ in <span className={home.grad}>four steps</span></h2>
           </div>
-          <div className={styles.answer}><p><b>To convert 3MF to OBJ,</b> sign in, upload the .3mf above and download the .obj. Every object in the build comes across in its place as one mesh object in millimetres, which Blender, Unity, Unreal Engine and Three.js import. Colours and materials stay in the 3MF.</p></div>
+          <div className={styles.answer}><p><b>To convert 3MF to OBJ,</b> sign in, upload the .3mf above and download the .obj. Every printable object in the build comes across in its place as one mesh object in millimetres, which Blender, Unity, Unreal Engine and Three.js import. Colours and materials stay in the 3MF.</p></div>
           <ol className={styles.steps}>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf file up to 300 MB onto the converter.</p></li>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Every object is read in its place, converted to millimetres and written as one OBJ mesh.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf up to 300 MB, such as a model downloaded from MakerWorld or Printables.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Printable objects are read in place, scaled to millimetres and written as one OBJ mesh of triangles.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><h3>Download</h3><p>We email you when the OBJ is ready. Download one .obj file.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span><h3>Import</h3><p>Blender reads 1 unit as 1 metre, so set the importer&apos;s Scale to 0.001.</p></li>
           </ol>
@@ -206,7 +205,7 @@ export default function ThreeMfToObjHero() {
             <p>3MF stores meshes plus units, objects and colours. OBJ stores polygons.</p>
           </div>
           <div className={styles.keepLose}>
-            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the OBJ keeps</h3><ul><li>Every triangle of every object</li><li>Each object&apos;s position</li><li>The size, converted to millimetres</li></ul></article>
+            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the OBJ keeps</h3><ul><li>Every triangle of every printable object</li><li>Each object&apos;s position</li><li>The size, converted to millimetres</li></ul></article>
             <article className={styles.lose}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>What it leaves behind</h3><ul><li>Separate objects: they&apos;re merged into one mesh</li><li>Object names, colours and materials (no .mtl file is written)</li><li>The unit label (OBJ has no unit field)</li></ul></article>
           </div>
           <p className={styles.honest}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Need separate pieces? In Blender, Separate › By Loose Parts splits the mesh back into bodies.</span></p>
@@ -217,15 +216,15 @@ export default function ThreeMfToObjHero() {
         <div className={home.wrap}>
           <div className={home.sh}>
             <p className={home.eyebrow}>What we read from your 3MF</p>
-            <h2 className={home.platformTitle} id="rs-title">Every object, in one mesh</h2>
+            <h2 className={home.platformTitle} id="rs-title">What arrives in Blender or Unity</h2>
             <p>3MF holds more than geometry. Here&apos;s what comes across and what stays behind.</p>
           </div>
           <div className={styles.choose}>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Every object, in place</b></span><p>Every object in the build comes across in its position, merged into one mesh.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Units converted</b></span><p>3MF stores its unit. We convert it to millimetres, so an inch 3MF comes out at the right size.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>OBJ</span><b>Geometry only</b></span><p>Object names, colours, painted regions, print settings and plates stay in the 3MF.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>One object</b></span><p>Printable objects are merged into one mesh object, each where it sat on the build plate. Modifiers and support blockers from slicer projects are left out.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Millimetres, not metres</b></span><p>The 3MF unit is converted to millimetres. OBJ stores no unit, so Blender and Unity read the numbers as metres unless you scale on import.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>OBJ</span><b>No colours or UVs</b></span><p>Colours and painted regions from the 3MF are dropped, no material file is written and there are no texture coordinates.</p></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. Slicer projects can hold modifier meshes and support blockers; we read every mesh, so those come through as geometry too.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. To texture it, add a UV unwrap in Blender first: the OBJ holds triangles only.</span></p>
           <div className={styles.fixes}><div><b>For renders</b><span>Shade Smooth in Blender softens the facets on screen without adding triangles.</span></div><div><b>For games and the web</b><span>Cut the triangle count after import, for example with Blender&apos;s Decimate modifier.</span></div><div><b>For materials</b><span>Assign materials and textures in your 3D tool after import.</span></div></div>
         </div>
       </section>
@@ -316,7 +315,7 @@ export default function ThreeMfToObjHero() {
             <h2 className={home.platformTitle} id="faq-title">3MF to OBJ questions</h2>
             <p>Objects, units, materials, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 14 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

@@ -104,9 +104,8 @@ function FaqBody({ item }) {
 
 export default function StlToPlyHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("stl-to-ply"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("stl-to-ply");
 
   return (
     <>
@@ -125,7 +124,7 @@ export default function StlToPlyHero() {
               Convert STL to PLY <span>online</span>
             </h1>
             <p className={`${home.lede} ${styles.lede}`}>
-              Upload an .stl and download a binary PLY with the same triangles, ready for MeshLab, CloudCompare or Open3D.{" "}
+              Upload an .stl and download a PLY with the same triangles, ready for MeshLab, CloudCompare or Open3D.{" "}
               <span className={styles.price}>{priceSentence}</span>
             </p>
           </div>
@@ -135,7 +134,7 @@ export default function StlToPlyHero() {
               <h2>STL to PLY converter</h2>
               <span className={`${home.secure} ${styles.hideNarrow}`}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
-                Binary .ply
+                PLY · no colours
               </span>
             </div>
             <div className={styles.route}>
@@ -166,7 +165,7 @@ export default function StlToPlyHero() {
                       <option key={option.id} value={option.id}>{option.id}</option>
                     ))}
                   </select>
-                  <small>binary mesh</small>
+                  <small>mesh for scan tools</small>
                 </div>
               </div>
             </div>
@@ -207,7 +206,7 @@ export default function StlToPlyHero() {
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-              <dd>One binary PLY file (little-endian) with the same triangles as your STL, with shared vertices. No colours.</dd>
+              <dd>One PLY file with the same triangles as your STL, as a vertex list and a face list. No colours.</dd>
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -228,7 +227,7 @@ export default function StlToPlyHero() {
             <h2 className={home.platformTitle} id="how-title">STL to PLY in <span className={home.grad}>four steps</span></h2>
           </div>
           <div className={styles.answer}>
-            <p><b>To convert STL to PLY,</b> sign in, upload the .stl above and download the .ply. You get the same triangles as one binary mesh that MeshLab, CloudCompare, Open3D and Blender open. We don&apos;t repair, smooth or reduce the mesh.</p>
+            <p><b>To convert STL to PLY,</b> sign in, upload the .stl above and download the .ply. You get the same triangles as one mesh that MeshLab, CloudCompare, Open3D and Blender open. We don&apos;t repair, smooth or reduce the mesh.</p>
           </div>
           <ol className={styles.steps}>
             <li>
@@ -239,12 +238,12 @@ export default function StlToPlyHero() {
             <li>
               <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span>
               <h3>Convert</h3>
-              <p>The STL&apos;s triangles are written to binary PLY, with matching corners shared as vertices.</p>
+              <p>The STL&apos;s triangles are written to PLY as a vertex list and a face list.</p>
             </li>
             <li>
               <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span>
               <h3>Download</h3>
-              <p>We email you when the PLY is ready. Download one binary .ply.</p>
+              <p>We email you when the PLY is ready. Download one .ply file.</p>
             </li>
             <li>
               <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span>
@@ -271,7 +270,7 @@ export default function StlToPlyHero() {
               <ul>
                 <li>Every triangle of the mesh</li>
                 <li>The coordinates, unchanged</li>
-                <li>Shared vertices, so the mesh is connected</li>
+                <li>Every body, in one mesh</li>
               </ul>
             </article>
             <article className={styles.lose}>
@@ -302,12 +301,12 @@ export default function StlToPlyHero() {
               <p>We don&apos;t repair, smooth, reduce or remesh. Every triangle is written to the PLY as it was.</p>
             </div>
             <div>
-              <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Shared vertices</b></span>
-              <p>STL stores three corners per triangle. PLY stores each corner once and lets faces share it, which mesh tools expect.</p>
+              <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Vertices and faces</b></span>
+              <p>STL stores three corners per triangle. PLY stores a vertex list and faces that point into it, the layout mesh tools expect.</p>
             </div>
             <div>
-              <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Binary, little-endian</b></span>
-              <p>The compact form MeshLab, CloudCompare and Open3D read. Coordinates carry across unchanged.</p>
+              <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Geometry only</b></span>
+              <p>STL has no standard colour data, so the PLY has no vertex colours. Coordinates carry across unchanged.</p>
             </div>
           </div>
           <p className={styles.unitNote}>
@@ -320,8 +319,8 @@ export default function StlToPlyHero() {
               <span>Load the PLY and your scan in CloudCompare, align them and compute cloud-to-mesh distances.</span>
             </div>
             <div>
-              <b>Need ASCII PLY?</b>
-              <span>Open the binary PLY in MeshLab and export it with Binary encoding turned off.</span>
+              <b>Need ASCII or binary?</b>
+              <span>If a tool needs one encoding, open the PLY in MeshLab and export it with Binary encoding turned on or off.</span>
             </div>
             <div>
               <b>Need points, not a mesh?</b>
@@ -353,7 +352,7 @@ export default function StlToPlyHero() {
                 <tr><th scope="row">Geometry</th><td>Triangles</td><td className={styles.hl}>Vertices and faces</td><td>Polygons</td></tr>
                 <tr><th scope="row">Units</th><td>Not stored</td><td className={styles.hl}>Not stored</td><td>Not stored</td></tr>
                 <tr><th scope="row">Colour</th><td>No standard colour data</td><td className={styles.hl}>Per-vertex colour possible (ours has none)</td><td>Separate .mtl file</td></tr>
-                <tr><th scope="row">Storage</th><td>Binary or ASCII</td><td className={styles.hl}>Binary or ASCII (ours is binary)</td><td>Text</td></tr>
+                <tr><th scope="row">Storage</th><td>Binary or ASCII</td><td className={styles.hl}>Binary or ASCII</td><td>Text</td></tr>
                 <tr><th scope="row">Best for</th><td>3D printing</td><td className={styles.hl}>Scans, point clouds and research</td><td>Rendering and games</td></tr>
               </tbody>
             </table>
@@ -397,7 +396,7 @@ export default function StlToPlyHero() {
           </div>
           <p className={styles.unitNote}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg>
-            <span>Our PLY is binary little-endian, with no colours. The coordinates are the same numbers as in your STL.</span>
+            <span>Our PLY has no colours, and the coordinates are the same numbers as in your STL. Like STL, PLY stores no unit, so measure one known dimension after opening.</span>
           </p>
         </div>
       </section>
@@ -484,7 +483,7 @@ export default function StlToPlyHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to PLY questions</h2>
             <p>Binary or ASCII, scans, units, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

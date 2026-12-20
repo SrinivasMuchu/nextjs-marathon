@@ -104,9 +104,8 @@ function FaqBody({ item }) {
 
 export default function StlToObjHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("stl-to-obj"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("stl-to-obj");
 
   return (
     <>
@@ -207,7 +206,7 @@ export default function StlToObjHero() {
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-              <dd>One OBJ file with the same triangles as your STL, as one mesh object. No .mtl material file.</dd>
+              <dd>One OBJ file with the same triangles as your STL, as one mesh object. No materials or colours.</dd>
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -281,7 +280,7 @@ export default function StlToObjHero() {
               </h3>
               <ul>
                 <li>A unit label (neither format has one)</li>
-                <li>Materials (no .mtl file is written)</li>
+                <li>Materials and colours: you download one .obj file</li>
                 <li>Nothing is repaired: holes and flipped triangles stay as they were</li>
               </ul>
             </article>
@@ -356,7 +355,7 @@ export default function StlToObjHero() {
               <tbody>
                 <tr><th scope="row">Geometry</th><td>Triangles</td><td className={styles.hl}>Polygons (ours are triangles)</td><td>Triangle meshes</td></tr>
                 <tr><th scope="row">Units</th><td>Not stored</td><td className={styles.hl}>Not stored</td><td>Stored</td></tr>
-                <tr><th scope="row">Colours and materials</th><td>No standard colour data</td><td className={styles.hl}>Separate .mtl file (we don&apos;t write one)</td><td>Display colours</td></tr>
+                <tr><th scope="row">Colours and materials</th><td>No standard colour data</td><td className={styles.hl}>Separate .mtl file (ours has none)</td><td>Display colours</td></tr>
                 <tr><th scope="row">Best for</th><td>3D printing</td><td className={styles.hl}>Rendering, games and web 3D</td><td>Modern slicers</td></tr>
               </tbody>
             </table>
@@ -419,7 +418,7 @@ export default function StlToObjHero() {
           </div>
           <p className={styles.reverseNote}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-            <span>Going the other way? We also convert <Link href="/tools/convert-obj-to-stl">OBJ to STL</Link>. Polygons are split into triangles; nothing else changes.</span>
+            <span>Going the other way? We also convert <Link href="/tools/convert-obj-to-stl">OBJ to STL</Link>. Polygons are split into triangles; groups, materials and UVs are dropped.</span>
           </p>
           <div className={styles.hub}>
             <div className={styles.hubCard}>
@@ -487,7 +486,7 @@ export default function StlToObjHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to OBJ questions</h2>
             <p>Units, materials, triangle counts, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

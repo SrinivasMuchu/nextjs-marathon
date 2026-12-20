@@ -1,3 +1,7 @@
+import { OBJ_PAIR_PAGES } from './pairPages/objPages';
+import { OFF_PLY_PAIR_PAGES } from './pairPages/offPlyPages';
+import { RHINO_BREP_DRAWING_PAIR_PAGES } from './pairPages/rhinoBrepDrawingPages';
+
 /**
  * Approved unique copy from step-stl-report.xlsx for dedicated converter pair pages.
  */
@@ -5,9 +9,9 @@
 export const UNIQUE_PAIR_PAGES = {
   'stl-to-step': {
     meta: {
-      title: 'STL to STEP & STP Converter – Open Meshes as CAD Solids | Marathon OS',
+      title: 'STL to STEP Converter Online – Mesh to Solid, First 2 Free | Marathon OS',
       description:
-        'STL to STEP or STP for SolidWorks, Fusion and Onshape: flat faces merged, holes fitted on clean meshes. Up to 300 MB, first 2 files free.',
+        'Convert STL to STEP (STP) online: mesh to solid with flat faces merged and holes fitted as cylinders, plus a deviation report. Up to 300 MB, first 2 free.',
     },
     h1: 'Convert STL to STEP online',
     heroIntro:
@@ -1406,13 +1410,13 @@ export const UNIQUE_PAIR_PAGES = {
   },
   'step-to-stl': {
     meta: {
-      title: 'STEP & STP to STL Converter Online – For 3D Printing | Marathon OS',
+      title: 'STEP to STL Converter Online – For 3D Printing | Marathon OS',
       description:
-        'Convert STEP and STP files to a binary STL for 3D printing. Millimetres, a free quality report, up to 300 MB, first 2 files free.',
+        'Convert STEP or STP to a binary STL in millimetres, meshed at a 0.15 mm chord tolerance. Free quality report, up to 300 MB, first 2 files free.',
     },
     h1: 'Convert STEP to STL online',
     heroIntro:
-      'Upload a .step or .stp CAD model and download a print-ready STL mesh. Choose the mesh quality, output units and how assemblies are split, then open the file in PrusaSlicer, Bambu Studio, Cura or any other slicer. Nothing to install.',
+      'Upload a .step or .stp CAD model and download a print-ready STL mesh. You get one binary STL in millimetres, meshed at a 0.15 mm chord tolerance, ready for PrusaSlicer, Bambu Studio, Cura or any other slicer. Nothing to install.',
     badges: ['First 2 conversions free', '.step and .stp to .stl', 'Any size up to 300 MB'],
     trust: ['Encrypted uploads', 'Files up to 300 MB', 'Opens in any slicer', 'Deleted automatically within 7 days'],
     uploadHeading: 'Upload your STEP file',
@@ -2358,7 +2362,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
   '3mf-to-3dm': {
     title: '3MF to 3DM Converter – 3MF to Rhino 3DM Mesh | Marathon OS',
     description:
-      'Convert 3MF to a Rhino 7 3DM file with the model as one mesh, in millimetres. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
+      'Convert 3MF to a Rhino 7 3DM file: printable objects as one mesh, in millimetres, not NURBS. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-brep': {
     title: '3MF to BREP Converter – 3MF to Open CASCADE BREP | Marathon OS',
@@ -2373,62 +2377,62 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
   '3mf-to-obj': {
     title: '3MF to OBJ Converter – Convert 3MF to OBJ Online | Marathon OS',
     description:
-      'Convert 3MF to OBJ for Blender, Unity, Unreal and web 3D. Every object in place, units converted to millimetres. Up to 300 MB, first 2 files free.',
+      'Convert 3MF to OBJ for Blender, Unity and web 3D: printable objects as one mesh in millimetres, no colours or UVs. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-off': {
     title: '3MF to OFF Converter – Convert 3MF to OFF Online | Marathon OS',
     description:
-      'Convert 3MF to a plain-text OFF mesh in millimetres for CGAL, libigl, Open3D and MeshLab. Every object in place. Up to 300 MB, first 2 files free.',
+      'Convert 3MF to a plain-text OFF mesh in millimetres for CGAL, libigl and Open3D. Printable objects in one vertex list. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-ply': {
     title: '3MF to PLY Converter – Convert 3MF to PLY Online | Marathon OS',
     description:
-      'Convert 3MF to a binary PLY mesh in millimetres for MeshLab, CloudCompare and Open3D. Every object in place, up to 300 MB, first 2 files free.',
+      'Convert 3MF to a binary PLY mesh in millimetres for MeshLab, CloudCompare and scan comparison. No colours. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-step': {
     title: '3MF to STEP Converter – Convert 3MF to STEP & STP | Marathon OS',
     description:
-      'Convert 3MF to STEP or STP for SolidWorks, Fusion and Onshape, with flat areas merged into single faces, in millimetres. Up to 300 MB, first 2 files free.',
+      'Convert 3MF to STEP (AP214) for SolidWorks, Fusion and Onshape: flat faces merged, cylinders and cones fitted. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-stl': {
     title: '3MF to STL Converter – Convert 3MF to STL Online | Marathon OS',
     description:
-      'Convert 3MF to STL for any slicer or print service. Every object in place, units converted to millimetres, up to 300 MB, first 2 files free.',
+      'Convert a 3MF or slicer project to one binary STL in millimetres. Modifiers and support blockers left out. Up to 300 MB, first 2 files free.',
   },
   'stl-to-ply': {
-    title: 'Convert STL to PLY Online – First 2 Free | Marathon OS',
+    title: 'STL to PLY Converter for MeshLab and CloudCompare | Marathon OS',
     description:
-      'Convert STL to a binary PLY mesh for MeshLab, CloudCompare and Open3D. The same triangles, no repair. Up to 300 MB, first 2 files free.',
+      'Convert STL to a PLY mesh for MeshLab, CloudCompare and Open3D, e.g. to compare a scan with the model. Same triangles, no colours. Up to 300 MB, first 2 free.',
   },
   'stl-to-off': {
-    title: 'Convert STL to OFF Online – First 2 Free | Marathon OS',
+    title: 'STL to OFF Converter – Plain-Text Mesh for CGAL | Marathon OS',
     description:
-      'Convert STL to a plain-text OFF mesh for CGAL, libigl, Open3D and MeshLab. The same triangles. Up to 300 MB, first 2 files free.',
+      'Convert STL to a plain-text OFF mesh for CGAL, libigl, Open3D and ModelNet-style datasets. Same triangles, no repair. Up to 300 MB, first 2 files free.',
   },
   'stl-to-obj': {
-    title: 'Convert STL to OBJ Online – First 2 Free | Marathon OS',
+    title: 'STL to OBJ Converter – Mesh for Blender and Unity | Marathon OS',
     description:
-      'Convert STL to OBJ for Blender, Unity, Unreal and web 3D. The same triangles, with no repair or reduction. Up to 300 MB, first 2 files free.',
+      'Convert STL to OBJ for Blender, Unity, Unreal and web 3D. Same triangles, no repair or reduction, one .obj with no materials. Up to 300 MB, first 2 free.',
   },
   'stl-to-iges': {
-    title: 'Convert STL to IGES Online – First 2 Free | Marathon OS',
+    title: 'STL to IGES (IGS) Converter – Mesh to Solid for CAM | Marathon OS',
     description:
-      'Convert STL meshes to IGES (IGS) for CAM, Rhino and older CAD, with flat areas merged into single faces, in millimetres. Up to 300 MB, first 2 files free.',
+      'Convert STL to IGES for CAM, Rhino and older CAD: flat areas merged on clean meshes, closed meshes as B-rep solids, in mm. Up to 300 MB, first 2 free.',
   },
   'stl-to-brep': {
-    title: 'Convert STL to BREP Online – First 2 Free | Marathon OS',
+    title: 'STL to BREP Converter – Mesh to Open CASCADE Solid | Marathon OS',
     description:
-      'Convert STL meshes to Open CASCADE BREP for FreeCAD, CadQuery and gmsh, with flat areas merged into single faces. Up to 300 MB, first 2 files free.',
+      'Convert STL to an Open CASCADE .brep for FreeCAD, CadQuery and gmsh: flat areas merged and cylinders fitted on clean meshes. Up to 300 MB, first 2 free.',
   },
   'stl-to-3mf': {
-    title: 'Convert STL to 3MF Online – First 2 Free | Marathon OS',
+    title: 'STL to 3MF Converter – Slicer-Ready, Units in mm | Marathon OS',
     description:
-      'Convert STL to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura. One object, units in millimetres, same triangles. Up to 300 MB, first 2 files free.',
+      'Convert STL to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura: same triangles as one object, millimetres stored. Up to 300 MB, first 2 free.',
   },
   'stl-to-3dm': {
-    title: 'Convert STL to 3DM Online – First 2 Free | Marathon OS',
+    title: 'STL to 3DM Converter – STL Mesh to Rhino 7 File | Marathon OS',
     description:
-      'Convert STL to a Rhino 7 3DM file with the mesh as one object, in millimetres. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
+      'Convert STL to a Rhino 7 .3dm with the triangles as one mesh object, not NURBS. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
   },
   'obj-to-stl': {
     title: 'OBJ to STL Converter Online – OBJ Files for 3D Printing | Marathon OS',
@@ -2436,9 +2440,9 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert OBJ to STL online for 3D printing. Turn any OBJ model into an STL for Cura, PrusaSlicer or Bambu Studio. Up to 300 MB, first 2 files free.',
   },
   'iges-to-step': {
-    title: 'IGES to STEP Converter – Convert IGS Files to STP Online | Marathon OS',
+    title: 'IGES to STEP Converter – IGS to STP Online | Marathon OS',
     description:
-      'Convert IGES or IGS to STEP (STP) for SolidWorks, Fusion and CATIA. Exact geometry in millimetres, up to 300 MB, first 2 files free.',
+      'Convert IGES or IGS to an AP214 STEP (STP) file for SolidWorks, Fusion and CATIA. Exact geometry in millimetres, up to 300 MB, first 2 files free.',
   },
   'iges-to-stl': {
     title: 'Convert IGES to STL Online – First 2 Free | Marathon OS',
@@ -2448,7 +2452,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
   'iges-to-ply': {
     title: 'Convert IGES to PLY Online – First 2 Free | Marathon OS',
     description:
-      'Convert IGES or IGS to a binary PLY mesh for MeshLab, CloudCompare and Open3D. Millimetres, up to 300 MB, first 2 files free.',
+      'Convert IGES or IGS to a PLY triangle mesh for MeshLab, CloudCompare and Open3D. Millimetres, up to 300 MB, first 2 files free.',
   },
   'iges-to-off': {
     title: 'Convert IGES to OFF Online – First 2 Free | Marathon OS',
@@ -2468,7 +2472,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
   'iges-to-3mf': {
     title: 'Convert IGES to 3MF Online – First 2 Free | Marathon OS',
     description:
-      'Convert IGES or IGS to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura. One object per solid, in millimetres. Up to 300 MB, first 2 files free.',
+      'Convert IGES or IGS to 3MF for Bambu Studio, PrusaSlicer and Cura. One object per solid, with names and colours when the IGES has them. First 2 files free.',
   },
   'iges-to-3dm': {
     title: 'Convert IGES to 3DM Online – First 2 Free | Marathon OS',
@@ -2476,9 +2480,9 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert IGES or IGS to a Rhino 3DM mesh in millimetres. Need NURBS? Rhino opens IGES directly. Up to 300 MB, first 2 files free.',
   },
   'step-to-3dm': {
-    title: 'STEP to 3DM Converter – Open STEP & STP Files in Rhino | Marathon OS',
+    title: 'STEP to 3DM Converter – STP to Rhino 7 Mesh | Marathon OS',
     description:
-      'Convert STEP or STP files to Rhino 3DM online and work on models from SolidWorks, Fusion or CATIA as native Rhino files. Up to 300 MB, first 2 files free.',
+      'Convert STEP or STP to a Rhino 7 .3dm holding one triangle mesh. Need editable NURBS? Rhino opens STEP directly. Up to 300 MB, first 2 files free.',
   },
   'step-to-3mf': {
     title: 'STEP to 3MF Converter – STP to 3MF for 3D Printing | Marathon OS',
@@ -2486,24 +2490,24 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert STEP or STP to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura. One object per part, in millimetres. Up to 300 MB, first 2 files free.',
   },
   'step-to-brep': {
-    title: 'Convert STEP to BREP Online – First 2 Free | Marathon OS',
+    title: 'STEP to BREP Converter – Open CASCADE .brep | Marathon OS',
     description:
-      'Convert STEP or STP to an Open CASCADE BREP file for FreeCAD, CadQuery and gmsh. Exact geometry, up to 300 MB, first 2 files free.',
+      'Convert STEP or STP to an exact Open CASCADE BREP for FreeCAD, CadQuery and gmsh. No meshing, no healing. Up to 300 MB, first 2 files free.',
   },
   'step-to-iges': {
-    title: 'STEP to IGES Converter – STP to IGS for CAM & Suppliers | Marathon OS',
+    title: 'STEP to IGES Converter – STP to IGS for CAM | Marathon OS',
     description:
       'Convert STEP or STP to IGES (IGS) for CAM software, suppliers and older CAD. Exact geometry in millimetres, up to 300 MB, first 2 files free.',
   },
   'step-to-off': {
-    title: 'Convert STEP to OFF Online – First 2 Free | Marathon OS',
+    title: 'STEP to OFF Converter – Mesh for CGAL & libigl | Marathon OS',
     description:
-      'Convert STEP or STP to a plain-text OFF mesh for CGAL, libigl, Open3D and MeshLab. Millimetres, up to 300 MB, first 2 files free.',
+      'Convert STEP or STP to a plain-text OFF triangle mesh in millimetres for CGAL, libigl, Open3D and datasets. Up to 300 MB, first 2 files free.',
   },
   'step-to-ply': {
-    title: 'Convert STEP to PLY Online – First 2 Free | Marathon OS',
+    title: 'STEP to PLY Converter – For MeshLab & CloudCompare | Marathon OS',
     description:
-      'Convert STEP or STP to a binary PLY mesh for MeshLab, CloudCompare and Open3D. Millimetres, up to 300 MB, first 2 files free.',
+      'Convert STEP or STP to a PLY triangle mesh in millimetres for MeshLab, CloudCompare, Open3D and scan comparison. Up to 300 MB, first 2 files free.',
   },
   'dwg-to-dxf': {
     title: 'DWG to DXF Converter Online – For Laser Cutting & CNC | Marathon OS',
@@ -2518,8 +2522,16 @@ export function getConverterPairMetadata(conversionParams) {
     .split('/')
     .filter(Boolean)
     .pop()
-  return CONVERTER_PAIR_META_OVERRIDES[key] || UNIQUE_PAIR_PAGES[key]?.meta || null
+  return NEW_PAIR_PAGES[key]?.meta || CONVERTER_PAIR_META_OVERRIDES[key] || UNIQUE_PAIR_PAGES[key]?.meta || null
 }
+
+// Pages in pairPages/ replace the older entries above for the same route.
+const NEW_PAIR_PAGES = {
+  ...OBJ_PAIR_PAGES,
+  ...OFF_PLY_PAIR_PAGES,
+  ...RHINO_BREP_DRAWING_PAIR_PAGES,
+};
+const ALL_PAIR_PAGES = { ...UNIQUE_PAIR_PAGES, ...NEW_PAIR_PAGES };
 
 export function getUniquePairPage(conversionParams) {
   const key = String(conversionParams || '')
@@ -2527,5 +2539,5 @@ export function getUniquePairPage(conversionParams) {
     .split('/')
     .filter(Boolean)
     .pop()
-  return UNIQUE_PAIR_PAGES[key] || null
+  return ALL_PAIR_PAGES[key] || null
 }

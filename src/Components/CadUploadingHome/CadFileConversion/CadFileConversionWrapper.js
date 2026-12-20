@@ -813,7 +813,7 @@ function CadFileConversionWrapper({ children, convert, conversionParams, designV
                 {isStep3dm ? (
                     <div className={pairStyles.signin}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" /></svg>
-                        <p>Sign in with Google or an emailed code to upload your own file. The sample file works without signing in.</p>
+                        <p>Sign in with Google or an emailed code to upload your own file.{sampleFile ? ' The sample file works without signing in.' : ''}</p>
                         {sampleFile ? (
                             <button type="button" className={pairStyles.sample} onClick={() => handleSampleFileUpload(sampleFile)}>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z" /><path d="M4 7.5 12 12l8-4.5M12 12v9" /></svg>

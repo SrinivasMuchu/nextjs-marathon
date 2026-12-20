@@ -112,9 +112,8 @@ function StepViz() {
 
 export default function IgesToStepHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("iges-to-step"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("iges-to-step");
 
   return (
     <>
@@ -133,7 +132,7 @@ export default function IgesToStepHero() {
             Convert IGES or IGS to STEP <span>online</span>
           </h1>
           <p className={`${home.lede} ${styles.lede}`}>
-            Upload an .iges or .igs file and download a STEP file with the same exact geometry in millimetres, ready for SolidWorks, Fusion, CATIA or a supplier.{" "}
+            Upload an .iges or .igs file and download a STEP file in millimetres, ready for SolidWorks, Fusion, CATIA or a supplier.{" "}
             <span className={styles.price}>{priceSentence}</span>
           </p>
         </div>
@@ -197,7 +196,7 @@ export default function IgesToStepHero() {
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>
-              Inch files scaled to mm
+              AP214 STEP file
             </li>
           </ul>
           <figure className={`${home.viz} ${styles.viz}`}><StepViz /></figure>
@@ -215,7 +214,7 @@ export default function IgesToStepHero() {
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-            <dd>One STEP file with the same faces as your IGES, exact and in millimetres. We don&apos;t sew trimmed surfaces into a solid.</dd>
+            <dd>One AP214 STEP file in millimetres, with your IGES faces copied as they are. An invalid face may be repaired or replaced with a simpler face, which can change its shape. We don&apos;t sew trimmed surfaces into a solid.</dd>
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -236,7 +235,7 @@ export default function IgesToStepHero() {
           <h2 className={home.platformTitle} id="how-title">IGES to STEP in <span className={home.grad}>four steps</span></h2>
         </div>
         <div className={styles.answer}>
-          <p><b>To convert IGES or IGS to STEP,</b> sign in, upload your .iges or .igs file above and download the .step. The geometry stays exact, with no triangles, and the STEP is in millimetres. We don&apos;t sew trimmed surfaces into a solid, so the STEP holds the same faces as your IGES. IGS to STP works the same way.</p>
+          <p><b>To convert IGES or IGS to STEP,</b> sign in, upload your .iges or .igs file above and download the .step. Nothing is meshed, and the STEP is in millimetres. We don&apos;t sew trimmed surfaces into a solid, so the STEP holds your IGES faces as they are, apart from invalid faces we repair. IGS to STP works the same way.</p>
         </div>
         <ol className={styles.steps}>
           <li>
@@ -247,7 +246,7 @@ export default function IgesToStepHero() {
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span>
             <h3>Convert</h3>
-            <p>The exact geometry is written to STEP in millimetres. Faces whose trims STEP can&apos;t store are rebuilt first.</p>
+            <p>The geometry is written to STEP in millimetres, without meshing. Faces whose trims STEP can&apos;t store are rebuilt first.</p>
           </li>
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span>
@@ -281,7 +280,7 @@ export default function IgesToStepHero() {
               <li>B-rep solids (IGES type 186), as solids</li>
               <li>Trimmed surfaces (type 144), as surfaces</li>
               <li>Every part in its assembled position</li>
-              <li>Dimensions in millimetres, with inch files scaled</li>
+              <li>Dimensions in millimetres</li>
             </ul>
           </article>
           <article className={styles.lose}>
@@ -318,7 +317,7 @@ export default function IgesToStepHero() {
           </div>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>IGES</span><b>Trimmed surfaces (type 144)</b></span>
-            <p>Surfaces stay surfaces. We don&apos;t sew or heal them into a solid, so the STEP has the same faces as your IGES.</p>
+            <p>Surfaces stay surfaces. We don&apos;t sew them into a solid, so the STEP keeps your IGES faces as they are, apart from invalid faces we repair.</p>
           </div>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>STEP</span><b>Faces with bad trims</b></span>
@@ -327,7 +326,7 @@ export default function IgesToStepHero() {
         </div>
         <p className={styles.unitNote}>
           <InfoIcon />
-          <span>Both cases write millimetres and keep the geometry exact. Surfaces of revolution that STEP would read back as invalid are rewritten as NURBS, and kept only when they read back at the same area.</span>
+          <span>Both cases write millimetres, with faces copied as they are. An invalid face may be repaired or replaced with a simpler face, which can change its shape. Surfaces of revolution that STEP would read back as invalid are rewritten as NURBS, and kept only when they read back at a similar area.</span>
         </p>
       </div>
     </section>
@@ -350,7 +349,7 @@ export default function IgesToStepHero() {
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Standard</th><td>IGES 5.3, last updated in 1996</td><td className={styles.hl}>ISO 10303, still developed</td></tr>
+              <tr><th scope="row">Standard</th><td>IGES 5.3, last updated in 1996</td><td className={styles.hl}>ISO 10303, still developed (ours is AP214)</td></tr>
               <tr><th scope="row">Geometry</th><td>Exact curves and surfaces; solids in B-rep mode</td><td className={styles.hl}>Exact solids and surfaces</td></tr>
               <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Stored (ours is mm)</td></tr>
               <tr><th scope="row">Names, colours and assembly tree</th><td>Possible</td><td className={styles.hl}>Possible (none carried from IGES)</td></tr>
@@ -476,7 +475,7 @@ export default function IgesToStepHero() {
           <h2 className={home.platformTitle} id="faq-title">IGES to STEP questions</h2>
           <p>Solids or surfaces, units, CAD programs, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (
