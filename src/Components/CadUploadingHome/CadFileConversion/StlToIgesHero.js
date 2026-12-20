@@ -426,7 +426,7 @@ export default function StlToIgesHero() {
           </div>
           <p className={styles.reverseNote}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-            <span>Going the other way? You can also <Link href="/tools/convert-iges-to-stl">convert IGES back to STL</Link>. It meshes the IGES surfaces at a 1.0 mm tolerance by default, finer where a solid doesn&apos;t close, with up to 100,000 triangles.</span>
+            <span>Going the other way? You can also <Link href="/tools/convert-iges-to-stl">convert IGES back to STL</Link>. It meshes the IGES surfaces at a 0.15 mm chord tolerance, with no quality presets.</span>
           </p>
           <div className={styles.hub}>
             <div className={styles.hubCard}>

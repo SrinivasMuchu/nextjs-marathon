@@ -280,7 +280,7 @@ export default function StlToStepHero() {
           </div>
           <p className={styles.honest}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg>
-            <span>Sculpts and scans have few flat or round areas to fit, and meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to about 100,000), usually a solid if the mesh is watertight. After download, open the STEP and look at a hole: a rebuilt hole is one cylindrical face; a faceted one is many strips.</span>
+            <span>Sculpts and scans have few flat or round areas to fit, and meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to tens of thousands of faces), usually a solid if the mesh is watertight. After download, open the STEP and look at a hole: a rebuilt hole is one cylindrical face; a faceted one is many strips.</span>
           </p>
         </div>
       </section>

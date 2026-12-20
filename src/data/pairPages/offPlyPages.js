@@ -18,7 +18,7 @@
  *   rebuild fits planes, cylinders, cones and B-spline surfaces (no spheres or
  *   tori), skipped above 1,000,000 triangles or 400,000 in one body; facet
  *   solid fallback (one flat face per triangle, dense meshes reduced to about
- *   100,000 faces). IGES is written in millimetres, as B-rep solid IGES only
+ *   35,000 faces per body, 48,000 per file). IGES is written in millimetres, as B-rep solid IGES only
  *   when that keeps every face (fc/iges_brep.py).
  * Prices come from the {{singlePrice}} and {{packPrice}} tokens
  * (withConverterFaqPrice in cadToolFaqs.js).
@@ -127,7 +127,7 @@ const OFF_TO_STEP = page({
     "Design history: there are no sketches or features to recover",
   ],
   behaviorNote:
-    "The rebuild is skipped for meshes over 1,000,000 triangles, or with any one body over 400,000. Those go straight to the facet solid, and dense meshes are reduced to about 100,000 faces first.",
+    "The rebuild is skipped for meshes over 1,000,000 triangles, or with any one body over 400,000. Those go straight to the facet solid, and dense meshes are reduced first to tens of thousands of faces.",
   comparisonHeading: "OFF compared with STEP",
   comparisonIntro: "OFF is for algorithms. STEP is for CAD systems and suppliers.",
   comparisonRows: [
@@ -191,7 +191,7 @@ const OFF_TO_STEP = page({
     { question: "My OFF is normalised to a unit cube. What unit should I pick?", answer: "Pick the unit you want 1.0 to mean. Choosing metres makes a 1.0-wide model 1,000 mm wide in the STEP. Choosing millimetres makes it 1 mm wide." },
     { question: "Does it read binary OFF?", answer: "Yes. Both ASCII OFF and binary OFF are read. Faces with four or more vertices are split into triangles." },
     { question: "Which surfaces are fitted?", answer: "Planes, cylinders, cones and B-spline freeform surfaces. Spheres and tori are not fitted; those areas become freeform or faceted faces." },
-    { question: "What happens with a very dense mesh?", answer: "Above 1,000,000 triangles, or 400,000 in any one body, the fitting step is skipped. The STEP is then a facet solid, and dense meshes are reduced to about 100,000 faces first." },
+    { question: "What happens with a very dense mesh?", answer: "Above 1,000,000 triangles, or 400,000 in any one body, the fitting step is skipped. The STEP is then a facet solid, and dense meshes are reduced first to tens of thousands of faces." },
     { question: "Will vertex indices or per-face data survive?", answer: "No. STEP stores faces and edges, not a vertex list. Colours, normals and any extra values in the OFF file are dropped." },
     { question: "Which STEP version is written?", answer: "STEP AP214, readable by SolidWorks, Fusion, Inventor, Onshape, FreeCAD and most CAD tools." },
     { question: "Does the STEP have a feature tree?", answer: "No. It holds solid geometry only. Sketches and features would have to be modelled by hand." },
@@ -316,7 +316,7 @@ const OFF_TO_IGES = page({
     { question: "What unit is the IGES in?", answer: "Millimetres. You choose the unit of the OFF (mm, cm, m or in) and the mesh is scaled to millimetres first." },
     { question: "Will the IGES be a solid or surfaces?", answer: "A B-rep solid IGES is written when it keeps every face and solid. If not, the file holds trimmed surfaces. Open meshes give surfaces or shells." },
     { question: "Are curved areas smooth?", answer: "Cylinders and cones are fitted as exact surfaces, and other curved areas may become B-spline surfaces. Spheres and tori are not fitted." },
-    { question: "Is there a size limit for fitting?", answer: "Fitting is skipped above 1,000,000 triangles, or 400,000 in any one body. Then each triangle becomes a flat face, after dense meshes are reduced to about 100,000 faces." },
+    { question: "Is there a size limit for fitting?", answer: "Fitting is skipped above 1,000,000 triangles, or 400,000 in any one body. Then each triangle becomes a flat face, after dense meshes are reduced to tens of thousands of faces." },
     { question: "Does it accept polygon faces, not just triangles?", answer: "Yes. Quads and other polygons in the OFF are split into triangles when the file is read." },
     { question: "Should I choose IGES or STEP?", answer: "STEP if the receiver accepts it. IGES when a CAM program, Rhino workflow or older CAD system asks for it." },
     priceFaq("OFF", "IGES"),
@@ -1117,7 +1117,7 @@ const PLY_TO_STEP = page({
     "Design intent: no sketches or features",
   ],
   behaviorNote:
-    "Scans are often dense. Fitting is skipped above 1,000,000 triangles, or 400,000 in one body, and the scan becomes a facet solid reduced to about 100,000 faces. Decimate the scan first if you want fitted faces.",
+    "Scans are often dense. Fitting is skipped above 1,000,000 triangles, or 400,000 in one body, and the scan becomes a facet solid, with dense scans reduced first to tens of thousands of faces. Decimate the scan first if you want fitted faces.",
   comparisonHeading: "PLY compared with STEP",
   comparisonIntro: "A scan records a surface. STEP describes a designed part.",
   comparisonRows: [
@@ -1181,7 +1181,7 @@ const PLY_TO_STEP = page({
     { question: "Can I convert a point cloud PLY?", answer: "Yes. A PLY with no faces is turned into a surface with Poisson reconstruction first. That surface is smoothed and approximate, and fine detail can be lost. It needs at least 100 points." },
     { question: "Are vertex colours kept?", answer: "No. STEP output carries geometry only." },
     { question: "What units should I choose?", answer: "The unit your scan was exported in. Check your scanner software's export setting. Photogrammetry is often unscaled: scale it to a known length first." },
-    { question: "My scan has millions of triangles. What happens?", answer: "Above 1,000,000 triangles, or 400,000 in one body, fitting is skipped and you get a facet solid reduced to about 100,000 faces. Decimate first for a better result." },
+    { question: "My scan has millions of triangles. What happens?", answer: "Above 1,000,000 triangles, or 400,000 in one body, fitting is skipped and you get a facet solid, with dense scans reduced first to tens of thousands of faces. Decimate first for a better result." },
     { question: "Will holes in the scan be closed?", answer: "Only small ones, up to 48 edges around, and only for meshes up to 800,000 triangles. Larger gaps stay open and the result is a shell rather than a solid." },
     { question: "Which STEP version do I get?", answer: "STEP AP214." },
     signInFaq("PLY"),

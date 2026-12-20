@@ -14,7 +14,7 @@
  *   as trimmed B-splines. Group names are not written.
  * - OBJ to STEP/BREP: repair, then a rebuild that fits planes, cylinders, cones and B-spline surfaces
  *   (no spheres or tori). Skipped above 1,000,000 triangles or 400,000 in one body; then a facet solid
- *   (one flat face per triangle, reduced to about 100,000 faces).
+ *   (one flat face per triangle; dense meshes reduced to about 35,000 faces per body, 48,000 per file).
  * - Quality report: free PDF, best effort. Files deleted automatically within 7 days.
  */
 
@@ -104,7 +104,7 @@ export const OBJ_PAIR_PAGES = {
     workflowCta: 'Convert OBJ to STEP',
     behaviorHeading: 'What happens to an OBJ on the way to STEP',
     behaviorSummary:
-      'The OBJ is read as one triangle mesh and scaled to millimetres from the unit you chose. Quads and polygons are split into triangles. For meshes up to 800,000 triangles, small faults are repaired: duplicate and zero-area triangles are removed, faces are oriented consistently, and small holes (simple loops up to 48 edges) are filled. Large openings are left open on purpose. The converter then fits planes, cylinders, cones and B-spline surfaces to regions of the mesh and sews them into a solid. Meshes over 1,000,000 triangles, or with one piece over 400,000, skip that step. They become a facet solid: one flat face per triangle, reduced to about 100,000 faces.',
+      'The OBJ is read as one triangle mesh and scaled to millimetres from the unit you chose. Quads and polygons are split into triangles. For meshes up to 800,000 triangles, small faults are repaired: duplicate and zero-area triangles are removed, faces are oriented consistently, and small holes (simple loops up to 48 edges) are filled. Large openings are left open on purpose. The converter then fits planes, cylinders, cones and B-spline surfaces to regions of the mesh and sews them into a solid. Meshes over 1,000,000 triangles, or with one piece over 400,000, skip that step. They become a facet solid: one flat face per triangle, with dense meshes reduced first to tens of thousands of faces.',
     behaviorNote: 'Spheres and tori are not fitted. Domes, balls and rounded edges come back as B-spline or faceted areas.',
     retainedHeading: 'What carries over',
     changedHeading: 'What is lost or changed',
@@ -234,7 +234,7 @@ export const OBJ_PAIR_PAGES = {
       },
       {
         question: 'My OBJ is a high-poly scan. What happens?',
-        answer: 'Above 1,000,000 triangles, or 400,000 in any one piece, the rebuild is skipped. The STEP becomes a facet solid with one flat face per triangle, reduced to about 100,000 faces. For a better result, decimate a copy below those limits first.',
+        answer: 'Above 1,000,000 triangles, or 400,000 in any one piece, the rebuild is skipped. The STEP becomes a facet solid with one flat face per triangle, with dense meshes reduced first to tens of thousands of faces. For a better result, decimate a copy below those limits first.',
       },
       {
         question: 'What happens to the materials, textures and groups?',
@@ -568,7 +568,7 @@ export const OBJ_PAIR_PAGES = {
     workflowCta: 'Convert OBJ to BREP',
     behaviorHeading: 'What happens to an OBJ on the way to BREP',
     behaviorSummary:
-      'The OBJ is read as one triangle mesh, scaled to millimetres from your unit choice, and repaired (for meshes up to 800,000 triangles): duplicate and zero-area triangles are removed, faces are oriented, and small holes are filled. Large openings are left open. The converter then fits planes, cylinders, cones and B-spline surfaces to regions of the mesh and sews the faces into a solid, written with Open CASCADE\'s own BREP writer. Meshes over 1,000,000 triangles, or with one piece over 400,000, skip the fitting and become a facet solid with one flat face per triangle, reduced to about 100,000 faces.',
+      'The OBJ is read as one triangle mesh, scaled to millimetres from your unit choice, and repaired (for meshes up to 800,000 triangles): duplicate and zero-area triangles are removed, faces are oriented, and small holes are filled. Large openings are left open. The converter then fits planes, cylinders, cones and B-spline surfaces to regions of the mesh and sews the faces into a solid, written with Open CASCADE\'s own BREP writer. Meshes over 1,000,000 triangles, or with one piece over 400,000, skip the fitting and become a facet solid with one flat face per triangle, with dense meshes reduced first to tens of thousands of faces.',
     behaviorNote: 'BREP files have no unit field. Numbers are millimetres; tell your script or mesher that.',
     retainedHeading: 'What carries over',
     changedHeading: 'What is lost or changed',

@@ -197,7 +197,7 @@ export default function IgesTo3dmHero() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>
               You get
             </dt>
-            <dd>One Rhino 7 .3dm file holding a single mesh object, coordinates in millimetres, meshed at a 1.0 mm chord tolerance. Not NURBS.</dd>
+            <dd>One Rhino 7 .3dm file holding a single mesh object, coordinates in millimetres, meshed at a 0.15 mm chord tolerance. Not NURBS.</dd>
           </div>
           <div>
             <dt>
@@ -239,7 +239,7 @@ export default function IgesTo3dmHero() {
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg>
             </span>
             <h3>Convert</h3>
-            <p>Each solid is meshed into triangles at a 1.0 mm chord tolerance and about 29°.</p>
+            <p>Each solid is meshed into triangles at a 0.15 mm chord tolerance and about 29°.</p>
           </li>
           <li>
             <span className={styles.stepIcon} aria-hidden="true">
@@ -292,7 +292,6 @@ export default function IgesTo3dmHero() {
               <li>Exact NURBS surfaces, which become triangles</li>
               <li>Part names, layers and colours</li>
               <li>Any assembly structure</li>
-              <li>Detail on very large meshes, which are reduced to about 100,000 triangles</li>
             </ul>
           </article>
         </div>
@@ -325,23 +324,23 @@ export default function IgesTo3dmHero() {
           </div>
         </div>
         <div className={styles.tess}>
-          <div className={styles.tessViz} role="img" aria-label="Illustration: a small hole drawn with about 13 flat segments, and a 160 mm circle drawn with about 20 and about 52 segments">
-            <figure>
-              <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><g stroke="#A57BFF" strokeWidth="0.7" strokeOpacity="0.6"><line x1="70" y1="70" x2="70" y2="18" /><line x1="70" y1="70" x2="94.2" y2="24" /><line x1="70" y1="70" x2="112.8" y2="40.5" /><line x1="70" y1="70" x2="121.6" y2="63.7" /><line x1="70" y1="70" x2="118.6" y2="88.4" /><line x1="70" y1="70" x2="104.5" y2="108.9" /><line x1="70" y1="70" x2="82.4" y2="120.5" /><line x1="70" y1="70" x2="57.6" y2="120.5" /><line x1="70" y1="70" x2="35.5" y2="108.9" /><line x1="70" y1="70" x2="21.4" y2="88.4" /><line x1="70" y1="70" x2="18.4" y2="63.7" /><line x1="70" y1="70" x2="27.2" y2="40.5" /><line x1="70" y1="70" x2="45.8" y2="24" /></g><polygon points="70,18 94.2,24 112.8,40.5 121.6,63.7 118.6,88.4 104.5,108.9 82.4,120.5 57.6,120.5 35.5,108.9 21.4,88.4 18.4,63.7 27.2,40.5 45.8,24" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 13 segments<small>a hole up to about 60 mm across</small></figcaption>
-            </figure>
-            <figure>
-              <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><g stroke="#A57BFF" strokeWidth="0.7" strokeOpacity="0.6"><line x1="70" y1="70" x2="70" y2="18" /><line x1="70" y1="70" x2="86.1" y2="20.5" /><line x1="70" y1="70" x2="100.6" y2="27.9" /><line x1="70" y1="70" x2="112.1" y2="39.4" /><line x1="70" y1="70" x2="119.5" y2="53.9" /><line x1="70" y1="70" x2="122" y2="70" /><line x1="70" y1="70" x2="119.5" y2="86.1" /><line x1="70" y1="70" x2="112.1" y2="100.6" /><line x1="70" y1="70" x2="100.6" y2="112.1" /><line x1="70" y1="70" x2="86.1" y2="119.5" /><line x1="70" y1="70" x2="70" y2="122" /><line x1="70" y1="70" x2="53.9" y2="119.5" /><line x1="70" y1="70" x2="39.4" y2="112.1" /><line x1="70" y1="70" x2="27.9" y2="100.6" /><line x1="70" y1="70" x2="20.5" y2="86.1" /><line x1="70" y1="70" x2="18" y2="70" /><line x1="70" y1="70" x2="20.5" y2="53.9" /><line x1="70" y1="70" x2="27.9" y2="39.4" /><line x1="70" y1="70" x2="39.4" y2="27.9" /><line x1="70" y1="70" x2="53.9" y2="20.5" /></g><polygon points="70,18 86.1,20.5 100.6,27.9 112.1,39.4 119.5,53.9 122,70 119.5,86.1 112.1,100.6 100.6,112.1 86.1,119.5 70,122 53.9,119.5 39.4,112.1 27.9,100.6 20.5,86.1 18,70 20.5,53.9 27.9,39.4 39.4,27.9 53.9,20.5" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 20 segments<small>a 160 mm circle at 1.0 mm</small></figcaption>
-            </figure>
-            <figure>
-              <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 76.3,18.4 82.4,19.5 88.4,21.4 94.2,24 99.5,27.2 104.5,31.1 108.9,35.5 112.8,40.5 116,45.8 118.6,51.6 120.5,57.6 121.6,63.7 122,70 121.6,76.3 120.5,82.4 118.6,88.4 116,94.2 112.8,99.5 108.9,104.5 104.5,108.9 99.5,112.8 94.2,116 88.4,118.6 82.4,120.5 76.3,121.6 70,122 63.7,121.6 57.6,120.5 51.6,118.6 45.8,116 40.5,112.8 35.5,108.9 31.1,104.5 27.2,99.5 24,94.2 21.4,88.4 19.5,82.4 18.4,76.3 18,70 18.4,63.7 19.5,57.6 21.4,51.6 24,45.8 27.2,40.5 31.1,35.5 35.5,31.1 40.5,27.2 45.8,24 51.6,21.4 57.6,19.5 63.7,18.4" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 52 segments<small>the same circle at 0.15 mm</small></figcaption>
-            </figure>
-          </div>
+          <div className={styles.tessViz} role="img" aria-label="A circle drawn with 8, about 26 and 64 flat segments, compared with the true curve">
+              <figure>
+                <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><g stroke="#A57BFF" strokeWidth="0.7" strokeOpacity="0.6"><line x1="70" y1="70" x2="70" y2="18" /><line x1="70" y1="70" x2="106.8" y2="33.2" /><line x1="70" y1="70" x2="122" y2="70" /><line x1="70" y1="70" x2="106.8" y2="106.8" /><line x1="70" y1="70" x2="70" y2="122" /><line x1="70" y1="70" x2="33.2" y2="106.8" /><line x1="70" y1="70" x2="18" y2="70" /><line x1="70" y1="70" x2="33.2" y2="33.2" /></g><polygon points="70,18 106.8,33.2 122,70 106.8,106.8 70,122 33.2,106.8 18,70 33.2,33.2" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
+                <figcaption>8 segments<small>very loose tolerance</small></figcaption>
+              </figure>
+              <figure>
+                <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 82.4,19.5 94.2,24 104.5,31.1 112.8,40.5 118.6,51.6 121.6,63.7 121.6,76.3 118.6,88.4 112.8,99.5 104.5,108.9 94.2,116 82.4,120.5 70,122 57.6,120.5 45.8,116 35.5,108.9 27.2,99.5 21.4,88.4 18.4,76.3 18.4,63.7 21.4,51.6 27.2,40.5 35.5,31.1 45.8,24 57.6,19.5" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
+                <figcaption>About 26 segments<small>medium tolerance</small></figcaption>
+              </figure>
+              <figure>
+                <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 75.1,18.3 80.1,19 85.1,20.2 89.9,22 94.5,24.1 98.9,26.8 103,29.8 106.8,33.2 110.2,37 113.2,41.1 115.9,45.5 118,50.1 119.8,54.9 121,59.9 121.7,64.9 122,70 121.7,75.1 121,80.1 119.8,85.1 118,89.9 115.9,94.5 113.2,98.9 110.2,103 106.8,106.8 103,110.2 98.9,113.2 94.5,115.9 89.9,118 85.1,119.8 80.1,121 75.1,121.7 70,122 64.9,121.7 59.9,121 54.9,119.8 50.1,118 45.5,115.9 41.1,113.2 37,110.2 33.2,106.8 29.8,103 26.8,98.9 24.1,94.5 22,89.9 20.2,85.1 19,80.1 18.3,75.1 18,70 18.3,64.9 19,59.9 20.2,54.9 22,50.1 24.1,45.5 26.8,41.1 29.8,37 33.2,33.2 37,29.8 41.1,26.8 45.5,24.1 50.1,22 54.9,20.2 59.9,19 64.9,18.3" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
+                <figcaption>64 segments<small>fine CAD export</small></figcaption>
+              </figure>
+            </div>
           <div>
-            <h3>Our IGES mesh setting</h3>
-            <p>We mesh each solid at a <b>1.0 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles. The angle sets small holes, which get about 13 flat sides. The tolerance shows on large curves. On files under 20,000 faces and 200 solids, a part that doesn&apos;t come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped.</p>
+            <h3>One setting, no presets</h3>
+            <p>We mesh the IGES at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> (0.5 rad) between neighbouring triangles, the same setting as our STEP converters. There are no quality presets, and the size of a hole decides how many segments it gets: small holes get fewer. When a face won&apos;t mesh, the whole model is meshed again at the next coarser setting: 0.2 and then 0.25 mm at the same angle, then 0.5 and 1.0 mm at a wider 0.8 rad. If this mesher fails outright, a fallback mesher runs from 1.0 mm, and its mesh is usually reduced to about 100,000 triangles. The quality report names the mesher and setting that ran.</p>
             <div className={styles.terms}>
               <div className={styles.term}>
                 <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A72 72 0 0 1 110 62" fill="none" stroke="#6A2BE0" strokeWidth="2.2" /><line x1="10" y1="62" x2="110" y2="62" stroke="#2B4C9B" strokeWidth="2.2" /><line x1="60" y1="62" x2="60" y2="43" stroke="#1E7A3B" strokeWidth="1.8" strokeDasharray="3 2" /><path d="M56 47 L60 42 L64 47" fill="none" stroke="#1E7A3B" strokeWidth="1.6" /><circle cx="10" cy="62" r="2.6" fill="#2B4C9B" /><circle cx="110" cy="62" r="2.6" fill="#2B4C9B" /></svg>

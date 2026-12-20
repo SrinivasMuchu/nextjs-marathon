@@ -545,7 +545,7 @@ const STL_TO_STEP_FAQS = [
   },
   {
     question: 'Can I convert a 3D scan or a sculpted model?',
-    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to about 100,000), usually a solid if the mesh is watertight. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
+    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to tens of thousands of faces), usually a solid if the mesh is watertight. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
   },
   {
     question: 'How long does an STL to STEP conversion take?',
@@ -616,7 +616,7 @@ const IGES_TO_3DM_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Each solid is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles, so a small hole gets about 13 flat sides. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Do I get a quality report?',
@@ -675,7 +675,7 @@ const IGES_TO_3MF_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every part is meshed at a 0.15 mm chord tolerance and about 29° between neighbouring triangles, finer than our other IGES mesh outputs. A part whose faces won't mesh at that setting is meshed again coarser, up to 1.0 mm. If the part-by-part writer fails, the single-object fallback uses our 1.0 mm setting. There are no quality presets.",
+    answer: "Every part is meshed at a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our other IGES mesh outputs. A part whose faces won't mesh at that setting is meshed again coarser, up to 1.0 mm. If the part-by-part writer fails, the single-object fallback uses our 1.0 mm setting. There are no quality presets.",
   },
   {
     question: 'Do I get a quality report?',
@@ -793,7 +793,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Each solid is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles, so a small hole gets about 13 flat sides. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -801,7 +801,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'How do I reduce the triangle count for games or the web?',
-    answer: "Meshes over 100,000 triangles are already reduced to about 100,000. To go lower, decimate after import, for example with Blender's Decimate modifier.",
+    answer: "There is no triangle cap on the main mesher, so a large curved part can be dense. To go lower, decimate after import, for example with Blender's Decimate modifier.",
   },
   {
     question: 'What if my IGES is only surfaces?',
@@ -864,7 +864,7 @@ const IGES_TO_OFF_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Each solid is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles, so a small hole gets about 13 flat sides. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -927,7 +927,7 @@ const IGES_TO_PLY_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Each solid is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles, so a small hole gets about 13 flat sides. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -1033,7 +1033,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'Will the STL be watertight?',
-    answer: "We work to make it watertight: we mesh each solid on its own, weld its vertices, cap small holes and, on smaller files, mesh a part again finer when it stays open. Large openings are left open. The quality report checks whether the mesh came out watertight. An IGES of loose surfaces can leave gaps we can't close.",
+    answer: "For a valid closed solid, normally yes: neighbouring faces share their edge points, so the mesh closes. The quality report checks whether the mesh came out watertight. An IGES of loose surfaces can leave gaps we can't close.",
   },
   {
     question: 'Is the STL binary or ASCII?',
@@ -1045,7 +1045,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Each solid is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles, so a small hole gets about 13 flat sides. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000. In most cases, not all, a reduction that would open the mesh or change its size is skipped. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',

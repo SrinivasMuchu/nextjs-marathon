@@ -96,7 +96,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
+      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
     },
     {
       "question": "Do I need an account?",
@@ -146,7 +146,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
+      "answer": "Yes. Bambu Studio, OrcaSlicer and PrusaSlicer projects are 3MF files. We rebuild the printable objects. Objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out, so they don't turn into extra solids. If every object is set not to print, we keep them all."
     },
     {
       "question": "Do I get a quality report?",
@@ -188,7 +188,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. Slicer projects are 3MF files. We read the printable objects; objects set not to print, modifiers, negative volumes and support blockers are left out. If every object is set not to print, we keep them all."
+      "answer": "Yes. Slicer projects are 3MF files. We read the printable objects; objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out. If every object is set not to print, we keep them all."
     },
     {
       "question": "Does the converter change the mesh?",
@@ -246,7 +246,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Can I convert a Bambu Studio or PrusaSlicer project?",
-      "answer": "Yes. We read the printable objects; objects set not to print, modifiers, negative volumes and support blockers are left out of the OFF. If every object is set not to print, we keep them all."
+      "answer": "Yes. We read the printable objects; objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out of the OFF. If every object is set not to print, we keep them all."
     },
     {
       "question": "Can I convert OFF back to 3MF?",
@@ -292,7 +292,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "Does the converter change the mesh?",
-      "answer": "No repair, smoothing, reduction or remeshing. The printable objects are merged into one mesh and scaled to millimetres; objects set not to print, modifiers and support blockers are left out. If every object is set not to print, we keep them all."
+      "answer": "No repair, smoothing, reduction or remeshing. The printable objects are merged into one mesh and scaled to millimetres; objects set not to print, modifiers, negative parts and support blockers or enforcers are left out. If every object is set not to print, we keep them all."
     },
     {
       "question": "Do I get a quality report?",
@@ -358,7 +358,7 @@ export const THREE_MF_PAIR_FAQS = {
     },
     {
       "question": "What happens to a multi-plate slicer project?",
-      "answer": "Every printable object, from every plate, is rebuilt in its place in one STEP file, without names or colours. Objects set not to print, modifiers, negative volumes and support blockers are left out (if every object is set not to print, we keep them all). Delete the objects you don't want in the slicer first."
+      "answer": "Every printable object, from every plate, is rebuilt in its place in one STEP file, without names or colours. Objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out (if every object is set not to print, we keep them all). Delete the objects you don't want in the slicer first."
     },
     {
       "question": "Do I get a quality report?",
@@ -403,8 +403,8 @@ export const THREE_MF_PAIR_FAQS = {
       "answer": "Millimetres. A 3MF stores its unit, and we convert it, so a 3MF saved in inches comes out at the right size. STL has no unit field, and slicers read STL as millimetres, so it imports at the right size."
     },
     {
-      "question": "Are modifiers and support blockers included?",
-      "answer": "No. Objects set not to print, modifiers, negative volumes and support blockers are left out, so they don't print as solid parts. If every object is set not to print, we keep them rather than return an empty file."
+      "question": "Are modifiers, support blockers and enforcers included?",
+      "answer": "No. Objects set not to print, modifiers, negative volumes, support blockers and support enforcers are left out, so they don't print as solid parts. If every object is set not to print, we keep them rather than return an empty file."
     },
     {
       "question": "Does the converter change the mesh?",

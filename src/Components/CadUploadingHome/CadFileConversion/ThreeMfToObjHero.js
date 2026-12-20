@@ -220,7 +220,7 @@ export default function ThreeMfToObjHero() {
             <p>3MF holds more than geometry. Here&apos;s what comes across and what stays behind.</p>
           </div>
           <div className={styles.choose}>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>One object</b></span><p>Printable objects are merged into one mesh object, each where it sat on the build plate. Modifiers and support blockers from slicer projects are left out.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>One object</b></span><p>Printable objects are merged into one mesh object, each where it sat on the build plate. Modifiers, negative parts, support blockers and support enforcers from slicer projects are left out.</p></div>
             <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Millimetres, not metres</b></span><p>The 3MF unit is converted to millimetres. OBJ stores no unit, so Blender and Unity read the numbers as metres unless you scale on import.</p></div>
             <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>OBJ</span><b>No colours or UVs</b></span><p>Colours and painted regions from the 3MF are dropped, no material file is written and there are no texture coordinates.</p></div>
           </div>

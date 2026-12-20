@@ -7,8 +7,8 @@
  *   8x8 grid (trim curves ignored), every Mesh/Extrusion/Brep/Surface object is merged into one mesh, layers, names,
  *   colours and units are not read. 3DM to STEP/IGES/BREP is a mesh-to-solid rebuild.
  * - 3DM output is a Rhino 7 file holding one triangle mesh.
- * - BREP to STL/OBJ/PLY/OFF/3DM: FreeCAD MeshPart, 1.0 mm linear / 0.5 angular deflection,
- *   finer retries when a solid is not watertight, reduced to about 100,000 faces (edge splitting can add more).
+ * - BREP to STL/OBJ/PLY/OFF/3DM: OCP Delabella mesher (same as STEP), 0.15 mm / 0.5 rad, no triangle cap,
+ *   coarser retries (0.2-1.0 mm) when a face gets no triangles; FreeCAD MeshPart fallback (1.0 mm, ~100,000 faces) only if it fails.
  * - BREP to 3MF: one object per solid ("Solid N"), 0.15 mm / 0.5 rad, millimetres.
  * - BREP to STEP/IGES: exact shape written out, no healing or sewing, no names/colours/assembly.
  * - DWG/DXF: ODA File Converter writes AutoCAD 2018 (ACAD2018); LibreDWG fallback writes R2000 DWG; DWG to DXF keeps the DWG's own version where possible, else R2000.
@@ -1502,17 +1502,17 @@ const BREP_TO_IGES = {
   designerSecondary: 'Convert another BREP file',
 }
 
-// BREP to mesh pages share the MeshPart facts (1.0 mm / 0.5, finer retries, reduced to about 100,000 faces).
+// BREP to mesh pages share the OCP mesher facts (0.15 mm / 0.5 rad, no cap, coarser retries; MeshPart 1.0 mm fallback).
 
 const BREP_TO_STL = {
   meta: {
     title: 'BREP to STL Converter – Open CASCADE BREP to STL | Marathon OS',
     description:
-      'Convert an Open CASCADE .brep to STL for slicers. Meshed at 1.0 mm deviation, dense meshes reduced to about 100,000 faces. Up to 300 MB, first 2 free.',
+      'Convert an Open CASCADE .brep to STL for slicers. Meshed at 0.15 mm deviation, no triangle cap. Up to 300 MB, first 2 free.',
   },
   h1: 'Convert BREP to STL online',
   heroIntro:
-    'Mesh an Open CASCADE .brep from FreeCAD, CadQuery or gmsh into an .stl for Cura, PrusaSlicer, Bambu Studio or a print service. The surfaces are meshed with a 1.0 mm deviation limit and an angle limit, made finer on smaller models if a solid does not close, and usually reduced to about 100,000 triangles.',
+    'Mesh an Open CASCADE .brep from FreeCAD, CadQuery or gmsh into an .stl for Cura, PrusaSlicer, Bambu Studio or a print service. The surfaces are meshed with a 0.15 mm deviation limit and an angle limit, the same setting as our STEP to STL converter, with no triangle cap.',
   badges: ['First 2 conversions free', 'BREP → STL', 'Watertight where possible'],
   trust: TRUST,
   uploadHeading: 'Upload your BREP file',
@@ -1521,8 +1521,8 @@ const BREP_TO_STL = {
   convertCta: 'Convert BREP to STL',
   benefits: [
     { title: 'Print CadQuery and FreeCAD models', description: 'Get a slicer-ready STL without opening the modelling tool.' },
-    { title: 'Aims for a closed mesh', description: 'On smaller models, if a solid’s mesh comes out open, it is meshed again at 0.5, 0.2 and 0.1 mm.' },
-    { title: 'Kept to a usable size', description: 'Meshes over 100,000 triangles are reduced to about that size. In most cases the reduction is skipped if it would open the mesh or shift its size.' },
+    { title: 'Aims for a closed mesh', description: 'Neighbouring faces share their edge points, so valid closed solids give closed meshes.' },
+    { title: 'Fine by default', description: 'Meshed at 0.15 mm with no triangle cap, so holes and fillets stay round.' },
     { title: 'Check it in the browser', description: 'Open the STL before slicing.', href: '/tools/stl-file-viewer', cta: 'Open STL viewer' },
   ],
   resourcesEyebrow: 'Before and after',
@@ -1537,23 +1537,23 @@ const BREP_TO_STL = {
   workflowIntro: 'Three steps from an Open CASCADE solid to a slicer.',
   workflowSteps: [
     ['Upload the .brep', 'Verify your email, then choose one .brep or .brp file up to 300 MB.'],
-    ['Mesh to STL', 'Each solid is meshed at 1.0 mm / 0.5 deflection, refined if open (smaller models), and usually reduced to about 100,000 triangles.'],
+    ['Mesh to STL', 'Each solid is meshed at 0.15 mm / 0.5 rad deflection, with coarser retries only where a face will not mesh.'],
     ['Download and slice', 'Open the .stl in your slicer and check size and curved faces.'],
   ],
   workflowCta: 'Convert BREP to STL',
   behaviorHeading: 'How the BREP is meshed',
   behaviorSummary:
-    'Each solid is meshed with a linear deflection of 1.0 mm (how far a triangle may sit from the true surface) and an angular deflection of 0.5 (radians, about 29°, which keeps small round features from going blocky). On smaller models (under 20,000 faces and 200 solids), a solid whose mesh is not watertight is meshed again at 0.5, 0.2 and 0.1 mm. Small holes are filled, and meshes over 100,000 triangles are reduced to about that size. In most cases the reduction is undone if it would open the mesh or move its bounding box by more than 1%.',
+    'Each solid is meshed with a linear deflection of 0.15 mm (how far a triangle may sit from the true surface) and an angular deflection of 0.5 (radians, about 29°, which keeps small round features from going blocky). There is no triangle cap. If a face will not mesh, the whole model is meshed again coarser (0.2, 0.25, 0.5, then 1.0 mm); if that mesher fails outright, a fallback runs from 1.0 mm and reduces the mesh to about 100,000 triangles. The quality report names the setting that ran.',
   retainedHeading: 'What carries over',
   changedHeading: 'What changes',
   retained: ['The shape, within the deviation limit', 'All solids, in one STL', 'Coordinates, unchanged (read as millimetres by slicers)', 'A closed mesh when the solid is valid'],
-  changed: ['Exact curves become flat triangles', 'Fine detail on large models, when reduced to about 100,000 triangles', 'Separate solids (one STL)', 'Units (STL has none)'],
-  behaviorNote: 'For a finer print mesh, BREP to 3MF uses a tighter 0.15 mm limit, keeps each solid as its own object and has no triangle cap.',
+  changed: ['Exact curves become flat triangles', 'Separate solids (one STL)', 'Units (STL has none)'],
+  behaviorNote: 'BREP to 3MF uses the same 0.15 mm mesher but keeps each solid as its own object.',
   comparisonHeading: 'BREP versus STL',
   comparisonIntro: 'From exact solids to printable triangles.',
   comparisonRows: [
-    ['Geometry', 'Exact surfaces', 'Triangles within 1.0 mm (finer where needed to close)'],
-    ['Size', 'Compact', 'Large meshes reduced to about 100,000 triangles'],
+    ['Geometry', 'Exact surfaces', 'Triangles within 0.15 mm'],
+    ['Size', 'Compact', 'No triangle cap: large curved parts give large files'],
     ['Units', 'None', 'None; slicers assume millimetres'],
     ['Bodies', 'Several solids', 'One mesh'],
     ['Opens in', 'Open CASCADE tools', 'Every slicer and print service'],
@@ -1561,22 +1561,22 @@ const BREP_TO_STL = {
   chooseToHeading: 'Choose STL when',
   chooseTo: ['You want to print the model', 'A print service asks for STL', 'Moderate facet detail is fine', 'One mesh for all bodies is fine'],
   keepFromHeading: 'Choose 3MF or export yourself when',
-  keepFrom: ['You need a finer mesh: BREP to 3MF uses 0.15 mm', 'Parts must stay separate', 'You want to set the mesh tolerance yourself in FreeCAD or CadQuery', 'You still edit the model'],
+  keepFrom: ['You need a mesh finer than 0.15 mm, for example for resin prints', 'Parts must stay separate', 'You want to set the mesh tolerance yourself in FreeCAD or CadQuery', 'You still edit the model'],
   checksHeading: 'Check the STL before slicing',
   checksIntro: 'Quick checks that catch most print problems.',
   checks: [
     ['Check size', 'Slicers read millimetres. A BREP built in other units needs scaling.'],
-    ['Look at small curves', 'At 1.0 mm deviation, small fillets and holes on tiny parts can look faceted.'],
+    ['Look at small curves', 'At 0.15 mm, holes and fillets are smooth for FDM; resin prints of tiny parts may still show facets.'],
     ['Check watertightness', 'The slicer should not report holes. Open shells in the BREP cannot become a closed mesh.'],
-    ['Check detail on big models', 'Large models may have been reduced to about 100,000 triangles.'],
+    ['Check the file size', 'There is no triangle cap, so large curved models give large STL files.'],
     ['Check wall thickness', 'Thin walls in the design may not print.'],
     ['Read the free report', 'When available, the PDF shows watertight, coverage and overshoot checks against the solid.'],
   ],
   troubleHeading: 'BREP to STL troubleshooting',
   troubleIntro: 'Most issues are mesh density or problems in the source shape.',
   problems: [
-    { title: 'Small curves look blocky', description: 'Cause: The 1.0 mm deviation limit is coarse for small parts.', fix: 'Use BREP to 3MF (0.15 mm), or export STL from FreeCAD with a finer tolerance.' },
-    { title: 'Fine detail is lost', description: 'Cause: Meshes over 100,000 triangles are reduced.', fix: 'Convert detailed parts separately, or use BREP to 3MF, which has no cap.' },
+    { title: 'Small curves look blocky', description: 'Cause: A face would not mesh at 0.15 mm, so a coarser retry ran (the quality report shows which).', fix: 'Repair the face in FreeCAD, or export STL from FreeCAD with your own tolerance.' },
+    { title: 'The STL is very large', description: 'Cause: There is no triangle cap at 0.15 mm, so big curved parts give many triangles.', fix: 'Decimate in your slicer or MeshLab, or convert parts separately.' },
     { title: 'Slicer reports holes', description: 'Cause: The BREP holds open shells or invalid faces.', fix: 'Check and fix the shape in FreeCAD, then convert again.' },
     { title: 'Wrong size', description: 'Cause: BREP has no units.', fix: 'Scale in the slicer.' },
     { title: 'All bodies in one mesh', description: 'Cause: STL holds one mesh.', fix: 'Split in the slicer, or use BREP to 3MF for one object per solid.' },
@@ -1606,10 +1606,10 @@ const BREP_TO_STL = {
   faqHeading: 'BREP to STL questions',
   faqIntro: 'Mesh settings, size limits, units and file handling.',
   faqs: [
-    { question: 'What mesh settings are used?', answer: 'Linear deflection 1.0 mm and angular deflection 0.5 (radians). On smaller models, if a solid’s mesh is not watertight, it is meshed again at 0.5, 0.2 and 0.1 mm. There is no setting to choose on this page.' },
-    { question: 'Is there a triangle limit?', answer: 'Not a hard one. Meshes over 100,000 triangles are reduced to about that size, and later edge splitting can add some back. In most cases the reduction is undone if it would open a closed mesh or move the bounding box by more than 1%.' },
-    { question: 'How do I get a finer mesh?', answer: 'Use BREP to 3MF, which meshes at 0.15 mm with no triangle cap, or export STL from FreeCAD or CadQuery with your own tolerance.' },
-    { question: 'Will the STL be watertight?', answer: 'When the BREP holds valid closed solids, usually yes: finer meshing is tried and small holes are filled. Open shells in the source cannot become a closed mesh.' },
+    { question: 'What mesh settings are used?', answer: 'Linear deflection 0.15 mm and angular deflection 0.5 (radians). If a face will not mesh, the whole model is meshed again coarser (0.2, 0.25, 0.5, then 1.0 mm). There is no setting to choose on this page.' },
+    { question: 'Is there a triangle limit?', answer: 'No. The main mesher has no triangle cap. Only if it fails outright does a fallback mesher run from 1.0 mm and reduce the result to about 100,000 triangles; the quality report says which ran.' },
+    { question: 'How do I get a finer mesh?', answer: 'Export STL from FreeCAD or CadQuery with your own tolerance. BREP to 3MF uses the same 0.15 mm setting as this page.' },
+    { question: 'Will the STL be watertight?', answer: 'When the BREP holds valid closed solids, usually yes: neighbouring faces share their edge points, so the mesh closes. Open shells in the source cannot become a closed mesh.' },
     { question: 'What units does the STL use?', answer: 'STL has no units, and BREP has none either. The numbers are copied, and slicers read them as millimetres.' },
     { question: 'Are separate solids kept apart?', answer: 'They are all in one STL. Split them in the slicer, or use BREP to 3MF for one object per solid.' },
     pricingFaq('BREP', 'STL'),
@@ -1625,12 +1625,12 @@ const BREP_TO_OBJ = {
   meta: {
     title: 'BREP to OBJ Converter – Open CASCADE to OBJ Mesh | Marathon OS',
     description:
-      'Convert an Open CASCADE .brep to OBJ for Blender, Unity or web viewers. Meshed at 1.0 mm deviation, dense meshes reduced to about 100,000 faces, no materials. First 2 free.',
+      'Convert an Open CASCADE .brep to OBJ for Blender, Unity or web viewers. Meshed at 0.15 mm deviation, no materials. First 2 free.',
   },
   h1: 'Convert BREP to OBJ online',
   heroIntro:
-    'Mesh an Open CASCADE .brep from FreeCAD, CadQuery or gmsh into an .obj for Blender, 3ds Max, Unity, Unreal or a web viewer. The surfaces are meshed at a 1.0 mm deviation limit and the result is usually reduced to about 100,000 triangles, a sensible size for visualisation. The OBJ holds geometry only.',
-  badges: ['First 2 conversions free', 'BREP → OBJ', 'About 100,000 faces for dense parts'],
+    'Mesh an Open CASCADE .brep from FreeCAD, CadQuery or gmsh into an .obj for Blender, 3ds Max, Unity, Unreal or a web viewer. The surfaces are meshed at a 0.15 mm deviation limit with no triangle cap, so large curved parts can be dense. The OBJ holds geometry only.',
+  badges: ['First 2 conversions free', 'BREP → OBJ', 'Meshed at 0.15 mm'],
   trust: TRUST,
   uploadHeading: 'Upload your BREP file',
   uploadHelper: 'One .brep or .brp file. Output is one .obj.',
@@ -1638,8 +1638,8 @@ const BREP_TO_OBJ = {
   convertCta: 'Convert BREP to OBJ',
   benefits: [
     { title: 'Engineering shapes in 3D tools', description: 'Bring a CadQuery or FreeCAD part into a render or game scene.' },
-    { title: 'A light mesh', description: 'Usually reduced to about 100,000 triangles, so it loads quickly in viewers and engines.' },
-    { title: 'Closed where possible', description: 'Open meshes are re-meshed finer and small holes filled.' },
+    { title: 'Smooth curves', description: 'Meshed at 0.15 mm, so holes and fillets stay round up close.' },
+    { title: 'Closed where possible', description: 'Neighbouring faces share their edge points, so valid closed solids give closed meshes.' },
     { title: 'Check it in the browser', description: 'Open the OBJ first.', href: '/tools/obj-file-viewer', cta: 'Open OBJ viewer' },
   ],
   resourcesEyebrow: 'Before and after',
@@ -1654,22 +1654,22 @@ const BREP_TO_OBJ = {
   workflowIntro: 'Three steps from an Open CASCADE shape to a 3D scene.',
   workflowSteps: [
     ['Upload the .brep', 'Verify your email, then choose one .brep or .brp file up to 300 MB.'],
-    ['Mesh to OBJ', 'Solids are meshed at 1.0 mm / 0.5 deflection and usually reduced to about 100,000 triangles.'],
+    ['Mesh to OBJ', 'Solids are meshed at 0.15 mm / 0.5 rad deflection, with no triangle cap.'],
     ['Download and import', 'Import the .obj, set scale and assign materials.'],
   ],
   workflowCta: 'Convert BREP to OBJ',
   behaviorHeading: 'How the BREP becomes an OBJ',
   behaviorSummary:
-    'Each solid is meshed at 1.0 mm linear and 0.5 rad angular deflection, re-meshed finer (0.5, 0.2, 0.1 mm) on smaller models if it does not close, and a result over 100,000 triangles is reduced to about that size. In most cases the reduction is skipped if it would open the mesh or change its size. The triangles are written as one OBJ mesh with no materials, colours or texture coordinates. BREP has no names to turn into OBJ groups.',
+    'Each solid is meshed at 0.15 mm linear and 0.5 rad angular deflection, with no triangle cap. If a face will not mesh, the whole model is meshed again coarser (0.2, 0.25, 0.5, then 1.0 mm); if that mesher fails outright, a fallback runs from 1.0 mm and reduces the mesh to about 100,000 triangles. The quality report names the setting that ran. The triangles are written as one OBJ mesh with no materials, colours or texture coordinates. BREP has no names to turn into OBJ groups.',
   retainedHeading: 'What carries over',
   changedHeading: 'What changes',
   retained: ['The shape, within the deviation limit', 'All solids, in one mesh', 'Coordinates, unchanged', 'Closed meshes for valid solids'],
-  changed: ['Exact curves become triangles', 'Detail on large models (reduced to about 100,000 triangles)', 'Materials, UVs and groups (not written)', 'Units (OBJ has none)'],
-  behaviorNote: 'Need finer curves for close-up renders? Export OBJ from FreeCAD with a smaller deviation.',
+  changed: ['Exact curves become triangles', 'Materials, UVs and groups (not written)', 'Units (OBJ has none)'],
+  behaviorNote: 'Mesh too heavy for a game engine or the web? Decimate it in Blender after import.',
   comparisonHeading: 'BREP versus OBJ',
   comparisonIntro: 'Exact engineering geometry versus a visual mesh.',
   comparisonRows: [
-    ['Geometry', 'Exact surfaces', 'Triangles, usually about 100,000 or fewer'],
+    ['Geometry', 'Exact surfaces', 'Triangles within 0.15 mm, no triangle cap'],
     ['Appearance', 'None', 'None written; assign materials later'],
     ['Units', 'None', 'None'],
     ['Structure', 'Solids and shells', 'One mesh'],
@@ -1684,7 +1684,7 @@ const BREP_TO_OBJ = {
   checks: [
     ['Set the scale', 'The numbers are millimetre-style coordinates. Blender assumes metres, so a 100 mm part may appear 100 m long; scale by 0.001.'],
     ['Check shading', 'Use smooth shading with an angle limit so flat faces stay crisp and curves look round.'],
-    ['Check curve quality', 'At 1.0 mm deviation, small round features show facets up close.'],
+    ['Check the triangle count', 'There is no cap, so large curved parts can be heavy for real-time use. Decimate if needed.'],
     ['Separate parts', 'All solids are one mesh. Split by loose parts if needed.'],
     ['Assign materials', 'None are included.'],
     ['Read the free report', 'When available, the PDF shows watertight and coverage checks.'],
@@ -1693,7 +1693,7 @@ const BREP_TO_OBJ = {
   troubleIntro: 'Typical issues bringing engineering shapes into 3D tools.',
   problems: [
     { title: 'The model is huge in Blender', description: 'Cause: Coordinates are in millimetre-scale numbers; Blender uses metres.', fix: 'Scale by 0.001 on import.' },
-    { title: 'Curves look faceted', description: 'Cause: 1.0 mm deviation and reduction to about 100,000 triangles.', fix: 'Export OBJ from FreeCAD with a finer tolerance for close-ups.' },
+    { title: 'The mesh is too heavy', description: 'Cause: 0.15 mm meshing with no triangle cap.', fix: 'Use Blender’s Decimate modifier after import.' },
     { title: 'No materials', description: 'Cause: BREP has none and none are written.', fix: 'Assign materials in your 3D program.' },
     { title: 'One object only', description: 'Cause: All solids are merged.', fix: 'Separate by loose parts.' },
     { title: 'Holes in the mesh', description: 'Cause: Open shells in the BREP.', fix: 'Fix the shape in FreeCAD and convert again.' },
@@ -1723,11 +1723,11 @@ const BREP_TO_OBJ = {
   faqHeading: 'BREP to OBJ questions',
   faqIntro: 'Mesh density, scale, materials and file handling.',
   faqs: [
-    { question: 'How detailed is the mesh?', answer: 'Surfaces are meshed with a 1.0 mm deviation limit and a 0.5 rad angle limit, and the mesh is usually reduced to about 100,000 triangles. That suits viewers and engines; close-up renders may want a finer export from FreeCAD.' },
+    { question: 'How detailed is the mesh?', answer: 'Surfaces are meshed with a 0.15 mm deviation limit and a 0.5 rad angle limit, with no triangle cap. That is fine enough for close-up renders; for real-time use you may want to decimate.' },
     { question: 'Does the OBJ have materials?', answer: 'No. BREP has no appearance data and none is written. Assign materials after import.' },
     { question: 'Why is the model so large in Blender?', answer: 'Open CASCADE models are usually in millimetres and the numbers are copied as they are. Blender treats them as metres, so scale by 0.001.' },
     { question: 'Are separate solids separate objects?', answer: 'No. All solids are written as one mesh. Separate them by loose parts in your 3D program.' },
-    { question: 'Is the mesh watertight?', answer: 'For valid closed solids, usually: open meshes are re-meshed finer and small holes are filled. Open shells in the source stay open.' },
+    { question: 'Is the mesh watertight?', answer: 'For valid closed solids, usually: neighbouring faces share their edge points, so the mesh closes. Open shells in the source stay open.' },
     pricingFaq('BREP', 'OBJ'),
     accountFaq('BREP'),
     FILES_FAQ,
@@ -1741,11 +1741,11 @@ const BREP_TO_PLY = {
   meta: {
     title: 'BREP to PLY Converter – Open CASCADE to PLY Mesh | Marathon OS',
     description:
-      'Convert an Open CASCADE .brep to PLY for MeshLab, CloudCompare and Open3D. Meshed at 1.0 mm deviation, dense meshes reduced to about 100,000 faces. Up to 300 MB, first 2 free.',
+      'Convert an Open CASCADE .brep to PLY for MeshLab, CloudCompare and Open3D. Meshed at 0.15 mm deviation, no triangle cap. Up to 300 MB, first 2 free.',
   },
   h1: 'Convert BREP to PLY online',
   heroIntro:
-    'Mesh an Open CASCADE .brep into a .ply for MeshLab, CloudCompare, Open3D or a scan-to-CAD comparison. Surfaces are meshed at a 1.0 mm deviation limit, made finer on smaller models when a solid does not close, and usually reduced to about 100,000 triangles. The PLY holds geometry only.',
+    'Mesh an Open CASCADE .brep into a .ply for MeshLab, CloudCompare, Open3D or a scan-to-CAD comparison. Surfaces are meshed at a 0.15 mm deviation limit with no triangle cap. The PLY holds geometry only.',
   badges: ['First 2 conversions free', 'BREP → PLY', 'Geometry only'],
   trust: TRUST,
   uploadHeading: 'Upload your BREP file',
@@ -1755,7 +1755,7 @@ const BREP_TO_PLY = {
   benefits: [
     { title: 'CAD reference for scan work', description: 'Load the nominal shape next to scan data in CloudCompare or MeshLab.' },
     { title: 'Same coordinates', description: 'Numbers are copied unchanged, so the part stays where it was modelled.' },
-    { title: 'Closed where possible', description: 'Open meshes are re-meshed finer and small holes filled.' },
+    { title: 'Closed where possible', description: 'Neighbouring faces share their edge points, so valid closed solids give closed meshes.' },
     { title: 'Check it in the browser', description: 'Open the PLY first.', href: '/tools/ply-file-viewer', cta: 'Open PLY viewer' },
   ],
   resourcesEyebrow: 'Before and after',
@@ -1770,22 +1770,22 @@ const BREP_TO_PLY = {
   workflowIntro: 'Three steps from an Open CASCADE shape to a mesh tool.',
   workflowSteps: [
     ['Upload the .brep', 'Verify your email, then choose one .brep or .brp file up to 300 MB.'],
-    ['Mesh to PLY', 'Solids are meshed at 1.0 mm / 0.5 deflection and usually reduced to about 100,000 triangles.'],
+    ['Mesh to PLY', 'Solids are meshed at 0.15 mm / 0.5 rad deflection, with no triangle cap.'],
     ['Download and load', 'Open the .ply in MeshLab, CloudCompare or Open3D.'],
   ],
   workflowCta: 'Convert BREP to PLY',
   behaviorHeading: 'How the BREP becomes a PLY',
   behaviorSummary:
-    'Each solid is meshed at 1.0 mm linear and 0.5 rad angular deflection. On smaller models, solids whose mesh does not close are meshed again at 0.5, 0.2 and 0.1 mm. Small holes are filled. Meshes over 100,000 triangles are reduced to about that size; in most cases the reduction is skipped if it would open them or move the bounding box by more than 1%. The PLY carries vertices and faces, with no colours.',
+    'Each solid is meshed at 0.15 mm linear and 0.5 rad angular deflection, with no triangle cap. If a face will not mesh, the whole model is meshed again coarser (0.2, 0.25, 0.5, then 1.0 mm); if that mesher fails outright, a fallback runs from 1.0 mm and reduces the mesh to about 100,000 triangles. The quality report names the setting that ran. The PLY carries vertices and faces, with no colours.',
   retainedHeading: 'What carries over',
   changedHeading: 'What changes',
   retained: ['The shape, within the deviation limit', 'Coordinates, unchanged', 'All solids, in one mesh', 'Closed meshes for valid solids'],
-  changed: ['Exact surfaces become triangles', 'Detail lost when reduced to about 100,000 triangles', 'Colours (none written)', 'Units (PLY has none)'],
-  behaviorNote: 'For deviation analysis, remember the reference mesh itself may be up to about 1.0 mm off the true surface. Compare against the BREP or STEP where your tool allows.',
+  changed: ['Exact surfaces become triangles', 'Colours (none written)', 'Units (PLY has none)'],
+  behaviorNote: 'For deviation analysis, remember the reference mesh itself may be up to about 0.15 mm off the true surface (more if a coarser retry ran). Compare against the BREP or STEP where your tool allows.',
   comparisonHeading: 'BREP versus PLY',
   comparisonIntro: 'Exact solids versus a mesh for analysis tools.',
   comparisonRows: [
-    ['Geometry', 'Exact surfaces', 'Triangles within 1.0 mm, usually about 100,000 or fewer'],
+    ['Geometry', 'Exact surfaces', 'Triangles within 0.15 mm, no triangle cap'],
     ['Colour', 'None', 'None'],
     ['Units', 'None', 'None'],
     ['Opens in', 'Open CASCADE tools', 'MeshLab, CloudCompare, Open3D'],
@@ -1799,8 +1799,8 @@ const BREP_TO_PLY = {
   checksIntro: 'Quick checks before alignment or measurement.',
   checks: [
     ['Match units', 'BREP has no units; make sure the scan uses the same scale as the modelled numbers.'],
-    ['Know the mesh tolerance', 'The reference mesh may deviate up to about 1.0 mm from the true surface (less where refined).'],
-    ['Check detail', 'Large models may have been reduced to about 100,000 triangles.'],
+    ['Know the mesh tolerance', 'The reference mesh may deviate up to about 0.15 mm from the true surface; the quality report shows if a coarser retry ran.'],
+    ['Check the size', 'There is no triangle cap, so large curved parts give large PLY files.'],
     ['Check closure', 'Signed-distance and volume tools need a closed mesh.'],
     ['Separate parts if needed', 'All solids are one mesh.'],
     ['Read the free report', 'When available, the PDF lists watertight, coverage and overshoot checks.'],
@@ -1808,9 +1808,9 @@ const BREP_TO_PLY = {
   troubleHeading: 'BREP to PLY troubleshooting',
   troubleIntro: 'Common issues in scan-comparison and mesh workflows.',
   problems: [
-    { title: 'Deviation map shows a noisy floor', description: 'Cause: The reference mesh itself sits within about 1.0 mm of the true surface.', fix: 'Compare against the exact CAD, or export a finer mesh from FreeCAD.' },
+    { title: 'Deviation map shows a noisy floor', description: 'Cause: The reference mesh itself sits within about 0.15 mm of the true surface.', fix: 'Compare against the exact CAD, or export a finer mesh from FreeCAD.' },
     { title: 'Scales do not match', description: 'Cause: BREP has no units.', fix: 'Scale one dataset to match the other.' },
-    { title: 'Detail missing on a large part', description: 'Cause: Reduction to about 100,000 triangles.', fix: 'Export a finer mesh from FreeCAD or CadQuery.' },
+    { title: 'The PLY is very large', description: 'Cause: No triangle cap at 0.15 mm.', fix: 'Decimate in MeshLab or CloudCompare before analysis.' },
     { title: 'Mesh has holes', description: 'Cause: Open shells in the BREP.', fix: 'Fix the shape in FreeCAD and convert again.' },
     { title: 'No colours', description: 'Cause: None are written.', fix: 'Colour the mesh in MeshLab or CloudCompare.' },
     { title: 'Need expert help', description: 'Cause: Inspection setups vary.', fix: 'Get help preparing the model.', href: '/cad-services', cta: 'Hire a CAD designer' },
@@ -1839,7 +1839,7 @@ const BREP_TO_PLY = {
   faqHeading: 'BREP to PLY questions',
   faqIntro: 'Mesh accuracy, units and file handling.',
   faqs: [
-    { question: 'How accurate is the mesh?', answer: 'Triangles may sit up to 1.0 mm from the true surface, with a 0.5 rad angle limit; on smaller models, solids that do not close are re-meshed down to 0.1 mm. Meshes over 100,000 triangles are reduced.' },
+    { question: 'How accurate is the mesh?', answer: 'Triangles may sit up to 0.15 mm from the true surface, with a 0.5 rad angle limit. If a face will not mesh, a coarser retry (up to 1.0 mm) runs, and the quality report shows which setting was used.' },
     { question: 'Is it precise enough for scan comparison?', answer: 'For coarse checks, yes. For sub-millimetre inspection, compare against the exact CAD or export a finer mesh from FreeCAD.' },
     { question: 'Does the PLY have colours?', answer: 'No. BREP has no colours and none are written.' },
     { question: 'What units are used?', answer: 'None. The BREP numbers are copied as they are, usually millimetres for Open CASCADE models.' },
@@ -1857,11 +1857,11 @@ const BREP_TO_OFF = {
   meta: {
     title: 'BREP to OFF Converter – Open CASCADE to OFF Mesh | Marathon OS',
     description:
-      'Convert an Open CASCADE .brep to an OFF mesh for CGAL, libigl or Geomview. 1.0 mm deviation, dense meshes reduced to about 100,000 faces, closed where valid. First 2 free.',
+      'Convert an Open CASCADE .brep to an OFF mesh for CGAL, libigl or Geomview. 0.15 mm deviation, no triangle cap, closed where valid. First 2 free.',
   },
   h1: 'Convert BREP to OFF online',
   heroIntro:
-    'Mesh an Open CASCADE .brep into an .off for CGAL, libigl, Open3D, Geomview or your own geometry code. The surfaces are meshed at a 1.0 mm deviation limit, re-meshed finer on smaller models when a solid does not close, and usually reduced to about 100,000 triangles. Unlike a display mesh, valid solids come out as closed meshes.',
+    'Mesh an Open CASCADE .brep into an .off for CGAL, libigl, Open3D, Geomview or your own geometry code. The surfaces are meshed at a 0.15 mm deviation limit with no triangle cap. Unlike a display mesh, valid solids come out as closed meshes.',
   badges: ['First 2 conversions free', 'BREP → OFF', 'Closed where valid'],
   trust: TRUST,
   uploadHeading: 'Upload your BREP file',
@@ -1870,8 +1870,8 @@ const BREP_TO_OFF = {
   convertCta: 'Convert BREP to OFF',
   benefits: [
     { title: 'CAD shapes for geometry code', description: 'Turn CadQuery or gmsh models into input for CGAL or libigl.' },
-    { title: 'Closed meshes from valid solids', description: 'Open results are re-meshed finer and small holes filled, which suits volume and boolean code.' },
-    { title: 'A manageable size', description: 'Usually reduced to about 100,000 triangles, unless reduction would open the mesh.' },
+    { title: 'Closed meshes from valid solids', description: 'Neighbouring faces share their edge points, so valid solids give closed meshes, which suits volume and boolean code.' },
+    { title: 'Fine by default', description: 'Meshed at 0.15 mm with no triangle cap.' },
     { title: 'Check it in the browser', description: 'Open the OFF first.', href: '/tools/off-file-viewer', cta: 'Open OFF viewer' },
   ],
   resourcesEyebrow: 'Before and after',
@@ -1886,22 +1886,22 @@ const BREP_TO_OFF = {
   workflowIntro: 'Three steps from an Open CASCADE shape to your library.',
   workflowSteps: [
     ['Upload the .brep', 'Verify your email, then choose one .brep or .brp file up to 300 MB.'],
-    ['Mesh to OFF', 'Solids are meshed at 1.0 mm / 0.5 deflection, refined if open (smaller models), usually reduced to about 100,000 triangles.'],
+    ['Mesh to OFF', 'Solids are meshed at 0.15 mm / 0.5 rad deflection, with no triangle cap.'],
     ['Download and load', 'Read the .off in your code and run your checks.'],
   ],
   workflowCta: 'Convert BREP to OFF',
   behaviorHeading: 'How the BREP becomes an OFF',
   behaviorSummary:
-    'Each solid is meshed at 1.0 mm linear and 0.5 rad angular deflection. On smaller models, a mesh that does not close is meshed again at 0.5, 0.2 and 0.1 mm. Small holes are filled. Long edges are split and zero-area triangles dropped. Meshes over 100,000 triangles are reduced to about that size; in most cases the reduction is skipped if it would open them or change the bounding box by more than 1%. The OFF holds vertices and faces only.',
+    'Each solid is meshed at 0.15 mm linear and 0.5 rad angular deflection, with no triangle cap, and zero-area triangles are dropped. If a face will not mesh, the whole model is meshed again coarser (0.2, 0.25, 0.5, then 1.0 mm); if that mesher fails outright, a fallback runs from 1.0 mm and reduces the mesh to about 100,000 triangles. The quality report names the setting that ran. The OFF holds vertices and faces only.',
   retainedHeading: 'What carries over',
   changedHeading: 'What changes',
   retained: ['The shape, within the deviation limit', 'Closed meshes for valid solids', 'Coordinates, unchanged', 'All solids, in one mesh'],
-  changed: ['Exact surfaces become triangles', 'Detail lost when reduced to about 100,000 triangles', 'Face and edge identities from the BREP', 'Units (OFF has none)'],
+  changed: ['Exact surfaces become triangles', 'Face and edge identities from the BREP', 'Units (OFF has none)'],
   behaviorNote: 'Need a specific mesh density or a quality mesh for simulation? gmsh reads BREP directly and gives full control.',
   comparisonHeading: 'BREP versus OFF',
   comparisonIntro: 'Exact topology versus a minimal mesh.',
   comparisonRows: [
-    ['Geometry', 'Exact surfaces', 'Triangles within 1.0 mm, usually about 100,000 or fewer'],
+    ['Geometry', 'Exact surfaces', 'Triangles within 0.15 mm, no triangle cap'],
     ['Topology', 'Faces, edges, vertices, solids', 'Vertex and face lists'],
     ['Units', 'None', 'None'],
     ['Readers', 'Open CASCADE tools', 'CGAL, libigl, Open3D, Geomview, MeshLab'],
@@ -1919,7 +1919,7 @@ const BREP_TO_OFF = {
     ['Check scale', 'Numbers are copied unchanged; normalise as your code expects.'],
     ['Check triangle quality', 'Meshes from CAD contain long thin triangles. Remesh if your algorithm needs well-shaped ones.'],
     ['Check component count', 'Each solid is a separate component in one file.'],
-    ['Check the size', 'Large models may have been reduced to about 100,000 triangles.'],
+    ['Check the size', 'There is no triangle cap, so large curved parts give large OFF files.'],
   ],
   troubleHeading: 'BREP to OFF troubleshooting',
   troubleIntro: 'Typical issues when CAD meshes meet geometry code.',
@@ -1927,7 +1927,7 @@ const BREP_TO_OFF = {
     { title: 'Thin, sliver triangles', description: 'Cause: CAD meshing follows surface curvature, not triangle quality.', fix: 'Remesh (isotropic remeshing in CGAL or MeshLab), or mesh the BREP in gmsh.' },
     { title: 'Non-manifold edges', description: 'Cause: Solids touching each other in the BREP.', fix: 'Separate components before processing, or fuse the solids first.' },
     { title: 'Mesh is open', description: 'Cause: The BREP holds open shells.', fix: 'Fix the shape in FreeCAD and convert again.' },
-    { title: 'Not enough detail', description: 'Cause: 1.0 mm deviation and reduction to about 100,000 triangles.', fix: 'Mesh the BREP yourself in gmsh or FreeCAD with finer settings.' },
+    { title: 'Too many triangles', description: 'Cause: 0.15 mm meshing with no triangle cap.', fix: 'Decimate in MeshLab or libigl, or mesh the BREP yourself in gmsh with coarser settings.' },
     { title: 'Wrong scale', description: 'Cause: No units in either format.', fix: 'Scale in code.' },
     { title: 'Need help preparing models', description: 'Cause: Source shapes need cleanup.', fix: 'Get help.', href: '/cad-services', cta: 'Hire a CAD designer' },
   ],
@@ -1955,8 +1955,8 @@ const BREP_TO_OFF = {
   faqHeading: 'BREP to OFF questions',
   faqIntro: 'Mesh quality, closure, units and file handling.',
   faqs: [
-    { question: 'Will the OFF mesh be closed?', answer: 'For valid closed solids, normally yes. On smaller models, open meshes are re-meshed at 0.5, 0.2 and 0.1 mm and small holes are filled. Open shells in the BREP stay open.' },
-    { question: 'What density is the mesh?', answer: 'Set by a 1.0 mm deviation limit and a 0.5 rad angle limit, with dense meshes reduced to about 100,000 triangles. There is no density setting here.' },
+    { question: 'Will the OFF mesh be closed?', answer: 'For valid closed solids, normally yes: neighbouring faces share their edge points. Open shells in the BREP stay open.' },
+    { question: 'What density is the mesh?', answer: 'Set by a 0.15 mm deviation limit and a 0.5 rad angle limit, with no triangle cap. There is no density setting here.' },
     { question: 'Are triangles well shaped?', answer: 'No guarantee. CAD meshing follows curvature, so long thin triangles are common. Remesh if your algorithm needs good triangle quality.' },
     { question: 'Should I use gmsh instead?', answer: 'For simulation meshes or precise density, yes: gmsh reads BREP directly. This page is a quick way to a closed triangle mesh.' },
     { question: 'What units are the coordinates in?', answer: 'Neither BREP nor OFF stores units. The numbers are copied unchanged.' },
@@ -1986,7 +1986,7 @@ const BREP_TO_3MF = {
   convertCta: 'Convert BREP to 3MF',
   benefits: [
     { title: 'Parts stay separate', description: 'Each solid is its own object, so you can place, orient and assign filaments per part.' },
-    { title: 'A fine mesh', description: 'Meshed at 0.15 mm deviation with no triangle cap, finer than this converter’s STL route from BREP.' },
+    { title: 'A fine mesh', description: 'Meshed at 0.15 mm deviation with no triangle cap, the same as this converter’s other BREP mesh routes.' },
     { title: 'Unit in the file', description: '3MF declares millimetres, so the slicer does not guess.' },
     { title: 'Check it in the browser', description: 'Open the 3MF before slicing.', href: '/tools/3mf-file-viewer', cta: 'Open 3MF viewer' },
   ],
@@ -2074,7 +2074,7 @@ const BREP_TO_3MF = {
     { question: 'Will each part be a separate object?', answer: 'Yes. Each solid in the BREP becomes its own 3MF object. If the 3MF writer fails, a fallback writes everything as one object.' },
     { question: 'Why are my objects called Solid 1, Solid 2?', answer: 'BREP files store no part names. To keep names, export STEP from FreeCAD or CadQuery and use STEP to 3MF.' },
     { question: 'Are colours kept?', answer: 'BREP has no colours, so none appear. STEP to 3MF carries colours from a coloured STEP.' },
-    { question: 'How fine is the mesh?', answer: 'Linear deflection 0.15 mm and angular deflection 0.5 rad, with no triangle cap. That is finer than the 1.0 mm used for BREP to STL.' },
+    { question: 'How fine is the mesh?', answer: 'Linear deflection 0.15 mm and angular deflection 0.5 rad, with no triangle cap. That is the same setting as BREP to STL.' },
     { question: 'What units does the 3MF use?', answer: 'Millimetres. BREP has no unit, so the numbers are copied and labelled millimetres.' },
     pricingFaq('BREP', '3MF'),
     accountFaq('BREP'),
@@ -2089,11 +2089,11 @@ const BREP_TO_3DM = {
   meta: {
     title: 'BREP to 3DM Converter – BREP to Rhino Mesh | Marathon OS',
     description:
-      'Convert an Open CASCADE .brep to a Rhino 7 3DM holding one mesh object. Meshed at 1.0 mm, about 100,000 faces for dense parts. Need NURBS? Go via STEP. First 2 free.',
+      'Convert an Open CASCADE .brep to a Rhino 7 3DM holding one mesh object. Meshed at 0.15 mm, no triangle cap. Need NURBS? Go via STEP. First 2 free.',
   },
   h1: 'Convert BREP to 3DM online',
   heroIntro:
-    'Get a Rhino .3dm from an Open CASCADE .brep. Be clear on what you get: a Rhino 7 file holding one triangle mesh, meshed at a 1.0 mm deviation limit and usually reduced to about 100,000 faces. It is not NURBS. If you want editable surfaces in Rhino, convert BREP to STEP and open the STEP in Rhino instead.',
+    'Get a Rhino .3dm from an Open CASCADE .brep. Be clear on what you get: a Rhino 7 file holding one triangle mesh, meshed at a 0.15 mm deviation limit with no triangle cap. It is not NURBS. If you want editable surfaces in Rhino, convert BREP to STEP and open the STEP in Rhino instead.',
   badges: ['First 2 conversions free', 'BREP → 3DM', 'Rhino 7 mesh'],
   trust: TRUST,
   uploadHeading: 'Upload your BREP file',
@@ -2118,22 +2118,22 @@ const BREP_TO_3DM = {
   workflowIntro: 'Three steps from an Open CASCADE shape to a Rhino mesh.',
   workflowSteps: [
     ['Upload the .brep', 'Verify your email, then choose one .brep or .brp file up to 300 MB.'],
-    ['Mesh to 3DM', 'Solids are meshed at 1.0 mm / 0.5 deflection, usually reduced to about 100,000 faces and written as one Rhino mesh.'],
+    ['Mesh to 3DM', 'Solids are meshed at 0.15 mm / 0.5 rad deflection and written as one Rhino mesh.'],
     ['Download and open', 'Open the .3dm in Rhino 7 or later and check scale against your document units.'],
   ],
   workflowCta: 'Convert BREP to 3DM',
   behaviorHeading: 'What the 3DM contains',
   behaviorSummary:
-    'Each solid is meshed at 1.0 mm linear and 0.5 rad angular deflection, re-meshed finer on smaller models if it does not close, and reduced to about 100,000 faces if larger (in most cases not if that would open it or shift its size by more than 1%). All solids go into one triangle mesh object in a Rhino 7 file. There are no NURBS surfaces, polysurfaces or layers.',
+    'Each solid is meshed at 0.15 mm linear and 0.5 rad angular deflection, with no triangle cap; a face that will not mesh triggers a coarser retry, up to 1.0 mm. All solids go into one triangle mesh object in a Rhino 7 file. There are no NURBS surfaces, polysurfaces or layers.',
   retainedHeading: 'What carries over',
   changedHeading: 'What changes',
   retained: ['The shape, within the deviation limit', 'All solids, as one mesh object', 'Coordinates, unchanged', 'Closed meshes for valid solids'],
-  changed: ['Exact surfaces (no NURBS or polysurfaces)', 'Separate solids (one mesh object)', 'Detail lost when reduced to about 100,000 faces', 'Units (BREP has none to carry)'],
+  changed: ['Exact surfaces (no NURBS or polysurfaces)', 'Separate solids (one mesh object)', 'Units (BREP has none to carry)'],
   behaviorNote: 'Rhino imports STEP as NURBS polysurfaces. For editable geometry, use BREP to STEP and open the result in Rhino.',
   comparisonHeading: 'BREP versus the 3DM you get here',
   comparisonIntro: 'The second column describes this converter’s output.',
   comparisonRows: [
-    ['Geometry', 'Exact B-rep surfaces', 'One triangle mesh, usually about 100,000 faces or fewer'],
+    ['Geometry', 'Exact B-rep surfaces', 'One triangle mesh within 0.15 mm'],
     ['Editability in Rhino', 'Not readable by Rhino', 'Mesh editing only'],
     ['Units', 'None', 'Numbers copied; check against the Rhino document'],
     ['Version', 'Open CASCADE format', 'Rhino 7 file'],
@@ -2148,7 +2148,7 @@ const BREP_TO_3DM = {
   checks: [
     ['Check units', 'BREP has no units and the numbers are copied. Compare with your Rhino document units and scale if needed.'],
     ['Confirm it is a mesh', 'Rhino will report a mesh object. That is expected on this route.'],
-    ['Check detail', 'Large models may have been reduced to about 100,000 faces; small curves may look faceted at 1.0 mm.'],
+    ['Check the size', 'There is no triangle cap, so large curved parts give a heavy mesh in Rhino.'],
     ['Separate parts', 'All solids are one mesh. Use ExplodeMesh or SplitDisjointMesh to separate them.'],
     ['Check closure', 'Valid solids normally give closed meshes; open shells stay open.'],
     ['Read the free report', 'When available, the PDF shows watertight and coverage checks.'],
@@ -2160,7 +2160,7 @@ const BREP_TO_3DM = {
     { title: 'Everything is one object', description: 'Cause: All solids are merged into one mesh.', fix: 'Run SplitDisjointMesh in Rhino.' },
     { title: 'Older Rhino cannot open it', description: 'Cause: The file is Rhino 7 format.', fix: 'Open it in Rhino 7 or later, or use STEP or OBJ for older versions.' },
     { title: 'Wrong scale', description: 'Cause: BREP has no units.', fix: 'Scale in Rhino to match your document units.' },
-    { title: 'Faceted curves', description: 'Cause: 1.0 mm deviation and reduction to about 100,000 faces.', fix: 'Use BREP to STEP for exact geometry.' },
+    { title: 'Heavy mesh', description: 'Cause: 0.15 mm meshing with no triangle cap.', fix: 'Reduce it in Rhino with ReduceMesh, or use BREP to STEP for exact geometry.' },
     { title: 'Need a Rhino-native model', description: 'Cause: Meshes are not editable surfaces.', fix: 'Have it remodelled.', href: '/cad-services', cta: 'Hire a CAD designer' },
   ],
   ...PRIVACY,
@@ -2189,7 +2189,7 @@ const BREP_TO_3DM = {
   faqs: [
     { question: 'Will I get NURBS surfaces in Rhino?', answer: 'No. The 3DM holds one triangle mesh. For editable surfaces, convert BREP to STEP and open the STEP in Rhino, which imports it as polysurfaces.' },
     { question: 'Which Rhino version can open it?', answer: 'The file is written in Rhino 7 format, so Rhino 7 and later open it.' },
-    { question: 'How detailed is the mesh?', answer: 'Meshed at 1.0 mm linear and 0.5 rad angular deflection, re-meshed finer on smaller models if a solid does not close, and usually reduced to about 100,000 faces.' },
+    { question: 'How detailed is the mesh?', answer: 'Meshed at 0.15 mm linear and 0.5 rad angular deflection, with no triangle cap. If a face will not mesh, a coarser retry runs, up to 1.0 mm.' },
     { question: 'Are separate solids kept apart?', answer: 'No. All solids are one mesh object. Use SplitDisjointMesh in Rhino to separate them.' },
     { question: 'What about units?', answer: 'BREP has no units. The numbers are copied as they are; check them against your Rhino document units.' },
     pricingFaq('BREP', '3DM'),

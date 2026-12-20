@@ -364,7 +364,7 @@ export default function IgesTo3mfHero() {
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 94.2,24 112.8,40.5 121.6,63.7 118.6,88.4 104.5,108.9 82.4,120.5 57.6,120.5 35.5,108.9 21.4,88.4 18.4,63.7 27.2,40.5 45.8,24" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 13 segments<small>a hole up to about 10 mm across at our setting</small></figcaption>
+              <figcaption>About 13 segments<small>a small hole at our setting</small></figcaption>
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 75.1,18.3 80.1,19 85.1,20.2 89.9,22 94.5,24.1 98.9,26.8 103,29.8 106.8,33.2 110.2,37 113.2,41.1 115.9,45.5 118,50.1 119.8,54.9 121,59.9 121.7,64.9 122,70 121.7,75.1 121,80.1 119.8,85.1 118,89.9 115.9,94.5 113.2,98.9 110.2,103 106.8,106.8 103,110.2 98.9,113.2 94.5,115.9 89.9,118 85.1,119.8 80.1,121 75.1,121.7 70,122 64.9,121.7 59.9,121 54.9,119.8 50.1,118 45.5,115.9 41.1,113.2 37,110.2 33.2,106.8 29.8,103 26.8,98.9 24.1,94.5 22,89.9 20.2,85.1 19,80.1 18.3,75.1 18,70 18.3,64.9 19,59.9 20.2,54.9 22,50.1 24.1,45.5 26.8,41.1 29.8,37 33.2,33.2 37,29.8 41.1,26.8 45.5,24.1 50.1,22 54.9,20.2 59.9,19 64.9,18.3" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -373,7 +373,7 @@ export default function IgesTo3mfHero() {
           </div>
           <div>
             <h3>Our 3MF mesh setting</h3>
-            <p>We mesh each part at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, finer than our other IGES mesh outputs. A part whose faces won&apos;t mesh at that setting is meshed again coarser, up to 1.0 mm. Small holes get about 13 flat sides. There are no quality presets.</p>
+            <p>We mesh each part at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, the same as our other IGES mesh outputs. A part whose faces won&apos;t mesh at that setting is meshed again coarser, up to 1.0 mm. Small holes get about 13 flat sides. There are no quality presets.</p>
             <div className={styles.terms}>
               <div className={styles.term}>
                 <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A72 72 0 0 1 110 62" fill="none" stroke="#6A2BE0" strokeWidth="2.2" /><line x1="10" y1="62" x2="110" y2="62" stroke="#2B4C9B" strokeWidth="2.2" /><line x1="60" y1="62" x2="60" y2="43" stroke="#1E7A3B" strokeWidth="1.8" strokeDasharray="3 2" /><path d="M56 47 L60 42 L64 47" fill="none" stroke="#1E7A3B" strokeWidth="1.6" /><circle cx="10" cy="62" r="2.6" fill="#2B4C9B" /><circle cx="110" cy="62" r="2.6" fill="#2B4C9B" /></svg>

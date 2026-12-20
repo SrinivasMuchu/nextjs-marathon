@@ -2397,7 +2397,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
   '3mf-to-stl': {
     title: '3MF to STL Converter – Convert 3MF to STL Online | Marathon OS',
     description:
-      'Convert a 3MF or slicer project to one binary STL in millimetres. Modifiers and support blockers left out. Up to 300 MB, first 2 files free.',
+      'Convert a 3MF or slicer project to one binary STL in millimetres. Modifiers and support parts left out. Up to 300 MB, first 2 files free.',
   },
   'stl-to-ply': {
     title: 'STL to PLY Converter for MeshLab and CloudCompare | Marathon OS',
