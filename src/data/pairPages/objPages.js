@@ -500,7 +500,7 @@ export const OBJ_PAIR_PAGES = {
   // ---------------------------------------------------------------- OBJ to BREP
   'obj-to-brep': {
     meta: {
-      title: 'OBJ to BREP Converter – OBJ to Open CASCADE BREP | Marathon OS',
+      title: 'OBJ to BREP Converter – Open CASCADE Solid | Marathon OS',
       description:
         'Convert OBJ to an Open CASCADE .brep for FreeCAD, CadQuery and gmsh. Mesh repaired, planes and cylinders fitted where possible. First 2 files free.',
     },
@@ -949,7 +949,7 @@ export const OBJ_PAIR_PAGES = {
   // ---------------------------------------------------------------- OBJ to 3MF
   'obj-to-3mf': {
     meta: {
-      title: 'OBJ to 3MF Converter – OBJ for Bambu, Prusa & Orca | Marathon OS',
+      title: 'OBJ to 3MF Converter for Bambu, Prusa & Orca | Marathon OS',
       description:
         'Convert OBJ to 3MF for Bambu Studio, PrusaSlicer and OrcaSlicer. One object in millimetres, same triangles, no colours. First 2 files free.',
     },
@@ -1383,7 +1383,7 @@ export const OBJ_PAIR_PAGES = {
   // ---------------------------------------------------------------- OBJ to PLY
   'obj-to-ply': {
     meta: {
-      title: 'OBJ to PLY Converter – OBJ for MeshLab & Open3D | Marathon OS',
+      title: 'OBJ to PLY Converter for MeshLab & Open3D | Marathon OS',
       description:
         'Convert OBJ to PLY for MeshLab, CloudCompare and Open3D. Same triangles, no repair or reduction; colours and UVs are dropped. First 2 files free.',
     },

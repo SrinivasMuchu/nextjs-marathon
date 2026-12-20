@@ -44,7 +44,8 @@ function priceFaq(from, to) {
   return {
     question: `Is ${from} to ${to} conversion free?`,
     answer:
-      "Your first 2 conversions are free, any size up to 300 MB. After that you pay only when you click Download: {{singlePrice}} for one file, or from {{packPrice}} per file with a credit pack. Sample files are always free.",
+      "Your first 2 conversions are free, any size up to 300 MB. After that you pay only when you click Download: {{singlePrice}} for one file, or from {{packPrice}} per file with a credit pack." +
+      (from === 'PLY' ? " The PLY sample file is always free." : ""),
   };
 }
 
@@ -451,7 +452,7 @@ const OFF_TO_BREP = page({
 
 const OFF_TO_STL = page({
   meta: {
-    title: "OFF to STL Converter: Same Triangles, No Repair | Marathon OS",
+    title: "OFF to STL Converter: Same Triangles Kept | Marathon OS",
     description:
       "Convert an OFF mesh to STL for slicers and CAD import. Polygons become triangles, nothing is repaired or reduced, every body in one mesh. First 2 free.",
   },
@@ -573,7 +574,7 @@ const OFF_TO_STL = page({
 
 const OFF_TO_OBJ = page({
   meta: {
-    title: "OFF to OBJ Converter: OFF Mesh to Wavefront OBJ | Marathon OS",
+    title: "OFF to OBJ Converter: Mesh to Wavefront OBJ | Marathon OS",
     description:
       "Convert an OFF mesh to OBJ for Blender, Unity, Unreal or web viewers. Triangulated geometry only, no repair; colours not carried. First 2 free.",
   },
@@ -1563,7 +1564,7 @@ const PLY_TO_STL = page({
 
 const PLY_TO_OBJ = page({
   meta: {
-    title: "PLY to OBJ Converter: Scan Mesh to Wavefront OBJ | Marathon OS",
+    title: "PLY to OBJ Converter: Scan Mesh to OBJ | Marathon OS",
     description:
       "Convert a PLY scan to OBJ for Blender, Unity, Unreal or web viewers. Geometry only: vertex colours are not carried. Point clouds meshed first. First 2 free.",
   },

@@ -9,7 +9,7 @@ import { RHINO_BREP_DRAWING_PAIR_PAGES } from './pairPages/rhinoBrepDrawingPages
 export const UNIQUE_PAIR_PAGES = {
   'stl-to-step': {
     meta: {
-      title: 'STL to STEP Converter Online – Mesh to Solid, First 2 Free | Marathon OS',
+      title: 'STL to STEP Converter – Mesh to Solid Online | Marathon OS',
       description:
         'Convert STL to STEP (STP) online: mesh to solid with flat faces merged and holes fitted as cylinders, plus a deviation report. Up to 300 MB, first 2 free.',
     },
@@ -2365,72 +2365,72 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert 3MF to a Rhino 7 3DM file: printable objects as one mesh, in millimetres, not NURBS. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-brep': {
-    title: '3MF to BREP Converter – 3MF to Open CASCADE BREP | Marathon OS',
+    title: '3MF to BREP Converter – Open CASCADE Solid | Marathon OS',
     description:
       'Convert 3MF to Open CASCADE BREP for FreeCAD, CadQuery and gmsh, with flat areas merged into single faces, in millimetres. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-iges': {
-    title: '3MF to IGES Converter – Convert 3MF to IGS Online | Marathon OS',
+    title: '3MF to IGES Converter – 3MF to IGS Online | Marathon OS',
     description:
       'Convert 3MF to IGES (IGS) for CAM, Rhino and older CAD, with flat areas merged into single faces, in millimetres. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-obj': {
-    title: '3MF to OBJ Converter – Convert 3MF to OBJ Online | Marathon OS',
+    title: '3MF to OBJ Converter – Slicer File to OBJ | Marathon OS',
     description:
       'Convert 3MF to OBJ for Blender, Unity and web 3D: printable objects as one mesh in millimetres, no colours or UVs. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-off': {
-    title: '3MF to OFF Converter – Convert 3MF to OFF Online | Marathon OS',
+    title: '3MF to OFF Converter – Text Mesh for CGAL | Marathon OS',
     description:
       'Convert 3MF to a plain-text OFF mesh in millimetres for CGAL, libigl and Open3D. Printable objects in one vertex list. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-ply': {
-    title: '3MF to PLY Converter – Convert 3MF to PLY Online | Marathon OS',
+    title: '3MF to PLY Converter for MeshLab & Open3D | Marathon OS',
     description:
       'Convert 3MF to a binary PLY mesh in millimetres for MeshLab, CloudCompare and scan comparison. No colours. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-step': {
-    title: '3MF to STEP Converter – Convert 3MF to STEP & STP | Marathon OS',
+    title: '3MF to STEP Converter – 3MF to STEP & STP | Marathon OS',
     description:
       'Convert 3MF to STEP (AP214) for SolidWorks, Fusion and Onshape: flat faces merged, cylinders and cones fitted. Up to 300 MB, first 2 files free.',
   },
   '3mf-to-stl': {
-    title: '3MF to STL Converter – Convert 3MF to STL Online | Marathon OS',
+    title: '3MF to STL Converter – Slicer File to STL | Marathon OS',
     description:
       'Convert a 3MF or slicer project to one binary STL in millimetres. Modifiers and support parts left out. Up to 300 MB, first 2 files free.',
   },
   'stl-to-ply': {
-    title: 'STL to PLY Converter for MeshLab and CloudCompare | Marathon OS',
+    title: 'STL to PLY Converter – Mesh for CloudCompare | Marathon OS',
     description:
       'Convert STL to a PLY mesh for MeshLab, CloudCompare and Open3D, e.g. to compare a scan with the model. Same triangles, no colours. Up to 300 MB, first 2 free.',
   },
   'stl-to-off': {
-    title: 'STL to OFF Converter – Plain-Text Mesh for CGAL | Marathon OS',
+    title: 'STL to OFF Converter – Text Mesh for CGAL | Marathon OS',
     description:
       'Convert STL to a plain-text OFF mesh for CGAL, libigl, Open3D and ModelNet-style datasets. Same triangles, no repair. Up to 300 MB, first 2 files free.',
   },
   'stl-to-obj': {
-    title: 'STL to OBJ Converter – Mesh for Blender and Unity | Marathon OS',
+    title: 'STL to OBJ Converter for Blender and Unity | Marathon OS',
     description:
       'Convert STL to OBJ for Blender, Unity, Unreal and web 3D. Same triangles, no repair or reduction, one .obj with no materials. Up to 300 MB, first 2 free.',
   },
   'stl-to-iges': {
-    title: 'STL to IGES (IGS) Converter – Mesh to Solid for CAM | Marathon OS',
+    title: 'STL to IGES Converter – Mesh to Solid for CAM | Marathon OS',
     description:
       'Convert STL to IGES for CAM, Rhino and older CAD: flat areas merged on clean meshes, closed meshes as B-rep solids, in mm. Up to 300 MB, first 2 free.',
   },
   'stl-to-brep': {
-    title: 'STL to BREP Converter – Mesh to Open CASCADE Solid | Marathon OS',
+    title: 'STL to BREP Converter – Mesh to OCC Solid | Marathon OS',
     description:
       'Convert STL to an Open CASCADE .brep for FreeCAD, CadQuery and gmsh: flat areas merged and cylinders fitted on clean meshes. Up to 300 MB, first 2 free.',
   },
   'stl-to-3mf': {
-    title: 'STL to 3MF Converter – Slicer-Ready, Units in mm | Marathon OS',
+    title: 'STL to 3MF Converter – Slicer-Ready, in mm | Marathon OS',
     description:
       'Convert STL to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura: same triangles as one object, millimetres stored. Up to 300 MB, first 2 free.',
   },
   'stl-to-3dm': {
-    title: 'STL to 3DM Converter – STL Mesh to Rhino 7 File | Marathon OS',
+    title: 'STL to 3DM Converter – Mesh to Rhino 7 File | Marathon OS',
     description:
       'Convert STL to a Rhino 7 .3dm with the triangles as one mesh object, not NURBS. Opens in Rhino 7 and 8. Up to 300 MB, first 2 files free.',
   },
@@ -2485,7 +2485,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert STEP or STP to a Rhino 7 .3dm holding one triangle mesh. Need editable NURBS? Rhino opens STEP directly. Up to 300 MB, first 2 files free.',
   },
   'step-to-3mf': {
-    title: 'STEP to 3MF Converter – STP to 3MF for 3D Printing | Marathon OS',
+    title: 'STEP to 3MF Converter for 3D Printing | Marathon OS',
     description:
       'Convert STEP or STP to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and Cura. One object per part, in millimetres. Up to 300 MB, first 2 files free.',
   },
@@ -2505,7 +2505,7 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
       'Convert STEP or STP to a plain-text OFF triangle mesh in millimetres for CGAL, libigl, Open3D and datasets. Up to 300 MB, first 2 files free.',
   },
   'step-to-ply': {
-    title: 'STEP to PLY Converter – For MeshLab & CloudCompare | Marathon OS',
+    title: 'STEP to PLY Converter – MeshLab & CloudCompare | Marathon OS',
     description:
       'Convert STEP or STP to a PLY triangle mesh in millimetres for MeshLab, CloudCompare, Open3D and scan comparison. Up to 300 MB, first 2 files free.',
   },

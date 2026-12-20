@@ -75,7 +75,7 @@ const DESIGNER_COMMON = {
 
 const THREEDM_TO_STEP = {
   meta: {
-    title: '3DM to STEP Converter – Rhino Model to STEP Solid | Marathon OS',
+    title: '3DM to STEP Converter – Rhino to STEP Solid | Marathon OS',
     description:
       'Convert Rhino 3DM to STEP (AP214) without Rhino. The model is meshed, then rebuilt as a solid; NURBS are not copied. Up to 300 MB, first 2 free.',
   },
@@ -299,7 +299,7 @@ const THREEDM_TO_STEP = {
 
 const THREEDM_TO_IGES = {
   meta: {
-    title: '3DM to IGES Converter – Rhino File to IGES Online | Marathon OS',
+    title: '3DM to IGES Converter – Rhino File to IGES | Marathon OS',
     description:
       'Convert Rhino 3DM to IGES (IGS) in millimetres for CAM and older CAD. The model is meshed and rebuilt; NURBS are not copied. Up to 300 MB, first 2 free.',
   },
@@ -474,7 +474,7 @@ const THREEDM_TO_IGES = {
 
 const THREEDM_TO_BREP = {
   meta: {
-    title: '3DM to BREP Converter – Rhino to Open CASCADE BREP | Marathon OS',
+    title: '3DM to BREP Converter – Rhino to Open CASCADE | Marathon OS',
     description:
       'Convert Rhino 3DM to an Open CASCADE BREP for FreeCAD, CadQuery and gmsh. Rebuilt from the meshed model, NURBS not copied. Up to 300 MB, first 2 free.',
   },
@@ -638,7 +638,7 @@ const THREEDM_TO_BREP = {
 
 const THREEDM_TO_STL = {
   meta: {
-    title: '3DM to STL Converter – Rhino File to STL Online | Marathon OS',
+    title: '3DM to STL Converter – Rhino File to STL | Marathon OS',
     description:
       'Convert Rhino 3DM to STL for slicers without Rhino. Uses the saved render mesh, all objects in one STL, units as stored. Up to 300 MB, first 2 free.',
   },
@@ -1146,7 +1146,7 @@ const THREEDM_TO_OFF = {
 
 const THREEDM_TO_3MF = {
   meta: {
-    title: '3DM to 3MF Converter – Rhino Model to 3MF Print File | Marathon OS',
+    title: '3DM to 3MF Converter – Rhino to 3MF for Print | Marathon OS',
     description:
       'Convert Rhino 3DM to 3MF for Bambu Studio, PrusaSlicer and OrcaSlicer. One object, labelled millimetres, no colours. Up to 300 MB, first 2 free.',
   },
@@ -1269,7 +1269,7 @@ const BREP_SOLID_CHECKS_INTRO = 'The shape is written out as it was read. These 
 
 const BREP_TO_STEP = {
   meta: {
-    title: 'BREP to STEP Converter – Open CASCADE BREP to STEP | Marathon OS',
+    title: 'BREP to STEP Converter – Open CASCADE to STEP | Marathon OS',
     description:
       'Convert an Open CASCADE .brep from FreeCAD, CadQuery or gmsh to STEP (AP214) with the exact geometry. No healing applied. Up to 300 MB, first 2 free.',
   },
@@ -1387,7 +1387,7 @@ const BREP_TO_STEP = {
 
 const BREP_TO_IGES = {
   meta: {
-    title: 'BREP to IGES Converter – Open CASCADE BREP to IGES | Marathon OS',
+    title: 'BREP to IGES Converter – Open CASCADE to IGES | Marathon OS',
     description:
       'Convert an Open CASCADE .brep to IGES (IGS) in millimetres with exact geometry. Solids written as IGES solids where possible. Up to 300 MB, first 2 free.',
   },
@@ -1506,7 +1506,7 @@ const BREP_TO_IGES = {
 
 const BREP_TO_STL = {
   meta: {
-    title: 'BREP to STL Converter – Open CASCADE BREP to STL | Marathon OS',
+    title: 'BREP to STL Converter – Open CASCADE to STL | Marathon OS',
     description:
       'Convert an Open CASCADE .brep to STL for slicers. Meshed at 0.15 mm deviation, no triangle cap. Up to 300 MB, first 2 free.',
   },
@@ -1623,7 +1623,7 @@ const BREP_TO_STL = {
 
 const BREP_TO_OBJ = {
   meta: {
-    title: 'BREP to OBJ Converter – Open CASCADE to OBJ Mesh | Marathon OS',
+    title: 'BREP to OBJ Converter – Open CASCADE to OBJ | Marathon OS',
     description:
       'Convert an Open CASCADE .brep to OBJ for Blender, Unity or web viewers. Meshed at 0.15 mm deviation, no materials. First 2 free.',
   },
@@ -1739,7 +1739,7 @@ const BREP_TO_OBJ = {
 
 const BREP_TO_PLY = {
   meta: {
-    title: 'BREP to PLY Converter – Open CASCADE to PLY Mesh | Marathon OS',
+    title: 'BREP to PLY Converter – Open CASCADE to PLY | Marathon OS',
     description:
       'Convert an Open CASCADE .brep to PLY for MeshLab, CloudCompare and Open3D. Meshed at 0.15 mm deviation, no triangle cap. Up to 300 MB, first 2 free.',
   },
@@ -1855,7 +1855,7 @@ const BREP_TO_PLY = {
 
 const BREP_TO_OFF = {
   meta: {
-    title: 'BREP to OFF Converter – Open CASCADE to OFF Mesh | Marathon OS',
+    title: 'BREP to OFF Converter – Open CASCADE to OFF | Marathon OS',
     description:
       'Convert an Open CASCADE .brep to an OFF mesh for CGAL, libigl or Geomview. 0.15 mm deviation, no triangle cap, closed where valid. First 2 free.',
   },
@@ -2210,7 +2210,7 @@ const DRAWING_REPORT_ANSWER =
 
 const DWG_TO_DXF = {
   meta: {
-    title: 'DWG to DXF Converter – For Laser Cutting, CNC & CAM | Marathon OS',
+    title: 'DWG to DXF Converter for Laser Cutting & CNC | Marathon OS',
     description:
       'Convert AutoCAD DWG to DXF for laser cutters, CNC, CAM and programs that cannot open DWG. Written as AutoCAD 2018 DXF. Up to 300 MB, first 2 free.',
   },
