@@ -112,8 +112,12 @@ export default async function RootLayout({ children }) {
   // Seed site-wide PricingProvider from admin APIs (converter cached 5 min).
   // WebApplication + aggregateRating live on the homepage only; converter/techdraw
   // pages use SoftwareApplicationJsonLd with family-scoped feedback ratings.
-  const { pricingInfo } = await getConverterPricingForRender();
-  const drawingPrices = await fetchTechDrawPriceDisplay();
+  // Both are cached for 5 min and time out after 5 s, so the layout never holds a
+  // page on a slow backend or forces site-wide dynamic rendering.
+  const [{ pricingInfo }, drawingPrices] = await Promise.all([
+    getConverterPricingForRender(),
+    fetchTechDrawPriceDisplay(),
+  ]);
 
   return (
     <html lang="en" > 

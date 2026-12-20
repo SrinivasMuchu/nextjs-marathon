@@ -32,12 +32,8 @@ function emptyPricing() {
     currency: 'USD',
     pricingNote: PRICING_NOTE,
     pricingHeading: PRICING_HEADING,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      description: PRICING_NOTE,
-    },
+    // Price unknown: JSON-LD omits the Offer instead of claiming the tool is free.
+    offers: null,
   }
 }
 
@@ -49,6 +45,7 @@ async function fetchPublicConverterPricingInfo() {
       'user-uuid': CONVERTER_CATALOG_UUID,
     },
     next: { revalidate: 300 },
+    signal: AbortSignal.timeout(5000),
   })
   const payload = await res.json()
   if (!payload?.meta?.success) {

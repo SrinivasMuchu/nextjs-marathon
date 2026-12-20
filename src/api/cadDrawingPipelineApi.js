@@ -69,10 +69,13 @@ export function getTechDrawPriceDisplay(basePrice, totalWithGst) {
 export async function fetchTechDrawPricingInfo() {
   if (!BASE_URL) throw new Error("App API URL is not configured.");
   const url = `${BASE_URL}${TECHDRAW_API_BASE}/pricing-info`;
-  // Prefer native fetch with no-store so Next does not freeze the price at build time.
+  // Re-read every 5 min (not no-store): the root layout calls this, and no-store
+  // made every page on the site render on demand. Checkout always charges the
+  // live admin price, so a few minutes of lag only affects display text.
   if (typeof fetch === "function") {
     const res = await fetch(url, {
-      cache: "no-store",
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
       headers: { Accept: "application/json" },
     });
     if (!res.ok) throw new Error(`TechDraw pricing HTTP ${res.status}`);

@@ -13,7 +13,7 @@ import styles from "./CadDrawingPipeline.module.css";
 const HERO_STATS = [
   { value: LIBRARY_MODELS_SHORT, label: `CAD files processed as of ${PUBLIC_STATS_AS_OF}`, accent: false },
   { value: "9 sheets", label: "Per drawing set", accent: true },
-  { value: "4 min", label: "Average processing time", accent: true },
+  { value: "Minutes", label: "Typical processing time", accent: true },
   { value: null, label: "Per drawing set", accent: true, priceKey: true },
   { value: "4 formats", label: "PDF · SVG · DXF · PNG", accent: true },
 ];

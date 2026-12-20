@@ -9,15 +9,15 @@ const faqQuestions = [
     },
     {
         question: "How do I get paid?",
-        answer: "Our monetization features are coming soon! Once launched, you'll be able to set prices for your designs and receive payments via Stripe. We'll take a small platform fee, and the rest goes directly to you."
+        answer: "You can set a price for each design. When it sells, Marathon keeps a 10% platform fee and pays the rest out to you. Complete KYC in your dashboard so payouts can be processed by the Marathon team."
     },
     {
         question: "Is Marathon-OS free to join?",
-        answer: "Yes, creating a profile and sharing your designs is completely free. We only charge a small fee when you monetize your designs (optional)."
+        answer: "Yes, creating a profile and sharing your designs is free. We only take a 10% platform fee on paid designs that sell."
     },
     {
-        question: "What happens if there's an IP dispute?",
-        answer: "We take intellectual property seriously. If there's a dispute, we have a clear process for review. You maintain ownership of your designs, and we provide tools to help protect your work."
+        question: "Do my uploads go live straight away?",
+        answer: "No. Every upload is reviewed by the Marathon team before it appears in the public library."
     },
     {
         question: "What happens if there’s an IP dispute?",

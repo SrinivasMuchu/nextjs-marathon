@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import {
+  applyConverterFreePlanText,
   fetchConverterPricingInfo,
   getLowestPackPerFileLabelFromInfo,
   getSinglePriceLabelFromInfo,
@@ -107,26 +108,30 @@ export function usePricing() {
 
 /** FAQ list for a converter pair with live {{price}} / {{packPrice}} tokens filled. */
 export function useConverterFaqs(conversionKey) {
-  const { singlePriceLabel, packPriceLabel } = usePricing();
+  const { singlePriceLabel, packPriceLabel, pricingInfo } = usePricing();
   return useMemo(
     () =>
       withConverterFaqPrice(
         getConverterFaqQuestions(conversionKey),
         singlePriceLabel,
         packPriceLabel,
+        pricingInfo,
       ),
-    [conversionKey, singlePriceLabel, packPriceLabel],
+    [conversionKey, singlePriceLabel, packPriceLabel, pricingInfo],
   );
 }
 
 /** Shared free-then-paid sentence used across converter heroes. */
 export function useConverterPriceSentence() {
-  const { singlePriceLabel, packPriceLabel } = usePricing();
+  const { singlePriceLabel, packPriceLabel, pricingInfo } = usePricing();
   const paid = singlePriceLabel ? `${singlePriceLabel} or ` : "";
   return {
     priceLabel: singlePriceLabel,
     packPriceLabel,
     paid,
-    priceSentence: `First 2 files free, any size up to 300 MB. After that, ${paid}1 credit per file.`,
+    priceSentence: applyConverterFreePlanText(
+      `First 2 files free, any size up to 300 MB. After that, ${paid}1 credit per file.`,
+      pricingInfo,
+    ),
   };
 }

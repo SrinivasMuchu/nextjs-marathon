@@ -120,7 +120,7 @@ export default function TwoDDrawingRightSidebar({
           <h3 className={styles.ctaTitle}>
             Have a CAD file?
             <br />
-            Get 2D drawings in 4 min.
+            Get 2D drawings in minutes.
           </h3>
           <p className={styles.ctaDesc}>
             Upload any STEP or CAD file. AI analyses the geometry and generates a full 2D
@@ -132,7 +132,7 @@ export default function TwoDDrawingRightSidebar({
           </div>
           <TwoDDrawingUploadGenerateButton href={generateHref} />
           <div className={styles.metaRow}>
-            <span className={styles.metaItem}>⏱ &lt;4 minutes</span>
+            <span className={styles.metaItem}>⏱ Usually minutes</span>
             <span className={styles.metaItem}>📄 {sheetWord}</span>
             <span className={styles.metaItem}>📦 4 formats</span>
           </div>

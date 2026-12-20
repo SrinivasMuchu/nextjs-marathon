@@ -169,7 +169,7 @@ const FORMAT_HERO = {
     label: '3DM',
     extensions: '.3dm',
     kind: 'CAD model',
-    into: 'into Rhino 3DM (.3dm) for Rhino, Grasshopper and OpenNURBS workflows',
+    into: 'into a Rhino 3DM (.3dm) mesh that opens in Rhino and Grasshopper',
   },
   '3mf': {
     article: 'a',
@@ -203,7 +203,7 @@ const CAD_TRANSLATE_SENTENCE =
 const MESH_TESSELLATE_SENTENCE =
   "The converter tessellates the model's exact curves and surfaces into polygonal geometry that can be downloaded and inspected in your browser."
 const RHINO_SENTENCE =
-  'Compatible solids, shells, surfaces and curves are translated into Rhino-readable geometry without requiring desktop CAD software.'
+  'The output is a triangulated mesh, not NURBS surfaces, so it suits visualization and reference work rather than further surface editing. No desktop CAD software is needed.'
 const DRAWING_UPLOAD_SENTENCE =
   'Upload the file directly in your browser without installing AutoCAD or another desktop converter.'
 

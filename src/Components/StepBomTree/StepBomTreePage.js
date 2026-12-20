@@ -193,7 +193,7 @@ const FAQ_ITEMS = [
   {
     question: "How are uploaded files handled?",
     answer:
-      "Uploaded files are transferred securely, processed privately and automatically deleted within 7 days. Uploaded designs are not intended to become part of the public CAD library.",
+      "Uploaded files are transferred securely, processed privately, and job results expire after about 8 days. Uploaded designs are not intended to become part of the public CAD library.",
   },
 ];
 
@@ -1446,7 +1446,7 @@ export default function StepBomTreePage() {
                 <Upload size={15} aria-hidden /> Up to {MAX_UPLOAD_LABEL}
               </span>
               <span>
-                <Clock3 size={15} aria-hidden /> Automatically deleted within 7 days
+                <Clock3 size={15} aria-hidden /> Job results expire after about 8 days
               </span>
             </div>
           </div>

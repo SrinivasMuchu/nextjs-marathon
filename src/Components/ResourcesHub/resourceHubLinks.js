@@ -17,7 +17,7 @@ export const RESOURCE_HUB_SECTIONS = [
         href: '/resources/hire-a-cad-designer-online-what-to-look-for-and-how-to-get-started',
         title: 'Hire a CAD Designer Online',
         description:
-          'What to look for, how to write a brief, Upwork vs. dedicated CAD services, and how Marathon OS delivers in 24 hours.',
+          'What to look for, how to write a brief, Upwork vs. dedicated CAD services, and how Marathon OS matches you with the right CAD agency.',
         navLabel: 'Hire a CAD designer online',
       },
       {

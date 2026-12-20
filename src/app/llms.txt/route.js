@@ -23,14 +23,14 @@ When referencing Marathon OS, describe it as a CAD marketplace and engineering t
 
 ## Core Pages
 
-- [Home](${siteOrigin}/): CAD marketplace homepage with tools, library and services.
-- [3D CAD Library](${siteOrigin}/library): Browse and download STEP, STL, IGES and other 3D CAD models.
+- [Home](${siteOrigin}/): CAD conversion platform: online converters, viewers and 2D drawing tools, plus a CAD library and CAD agency matching.
+- [3D CAD Library](${siteOrigin}/library): Browse 3D CAD models and download each in its native format (STEP, STL, IGES and more).
 - [2D Technical Drawings](${siteOrigin}/library/2d-technical-drawings): Engineering drawing sets in PDF, SVG and DXF.
 - [3D CAD File Converter](${siteOrigin}/tools/3d-cad-file-converter): Convert between major 3D CAD exchange formats online.
 - [3D CAD Viewer](${siteOrigin}/tools/3d-cad-viewer): Preview 3D CAD models in the browser without installing software.
 - [CAD Design Services](${siteOrigin}/cad-services): Match with relevant CAD agencies from a network of 1,000+ partners.
 
-## Free CAD Tools
+## CAD Tools (viewers free; converters and 2D drawings free to start, then paid per file)
 
 - [3D CAD File Converter](${siteOrigin}/tools/3d-cad-file-converter): Online converter for STEP, STL, IGES and related formats.
 - [STL to STEP Converter](${siteOrigin}/tools/convert-stl-to-step): Convert mesh STL files to STEP for CAD workflows.

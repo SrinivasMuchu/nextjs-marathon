@@ -1,7 +1,7 @@
 import IndustryParts from '@/Components/IndustryParts/IndustryParts';
-import { ASSET_PREFIX_URL, BASE_URL } from '@/config';
+import { ASSET_PREFIX_URL } from '@/config';
 import { partMetaDescription } from '@/lib/seo/listingCopy';
-import { notFound } from 'next/navigation'; // 👈
+import { resolveIndustryPart } from '@/lib/industryFetch';
 
 function labelFromSlug(slug) {
   return String(slug || '')
@@ -14,35 +14,12 @@ function labelFromSlug(slug) {
 export async function generateMetadata({ params }) {
   const industry = params['industry'];
   const part = params['part'];
-  const partLabel = labelFromSlug(part);
-  const industryLabel = labelFromSlug(industry);
-
-  let partName = partLabel;
-  let industryName = industryLabel;
-  let shortDescription = '';
-  try {
-    const [industryResponse, partResponse] = await Promise.all([
-      fetch(`${BASE_URL}/v1/cad/get-industry-data?route=${industry}`, {
-        method: 'GET',
-        next: { revalidate: 3600 },
-      }),
-      fetch(`${BASE_URL}/v1/cad/get-industry-part-data?route=${part}`, {
-        method: 'GET',
-        next: { revalidate: 3600 },
-      }),
-    ]);
-    if (industryResponse.ok && partResponse.ok) {
-      const [industryData, partData] = await Promise.all([
-        industryResponse.json(),
-        partResponse.json(),
-      ]);
-      partName = partData?.data?.part_name || partLabel;
-      industryName = industryData?.data?.industry || industryLabel;
-      shortDescription = partData?.data?.short_description || '';
-    }
-  } catch (error) {
-    console.error('Failed to fetch part metadata:', error);
-  }
+  // 404s on a real "not found", redirects a part listed under the wrong industry,
+  // and throws (cached page / 5xx) on backend errors.
+  const { industryData, partData } = await resolveIndustryPart(industry, part);
+  const partName = partData.part_name || labelFromSlug(part);
+  const industryName = industryData.industry || labelFromSlug(industry);
+  const shortDescription = partData.short_description || '';
 
   return {
     title: `${partName} CAD Viewer | ${industryName} | Marathon OS`,
@@ -68,50 +45,22 @@ export async function generateMetadata({ params }) {
 async function IndustryPart({ params }) {
   const industry = params.industry;
   const part = params.part;
+  const { industryData, partData } = await resolveIndustryPart(industry, part);
 
-  try {
-    const [industryResponse, partResponse] = await Promise.all([
-      fetch(`${BASE_URL}/v1/cad/get-industry-data?route=${industry}`, {
-        method: 'GET',
-        next: { revalidate: 3600 },
-      }),
-      fetch(`${BASE_URL}/v1/cad/get-industry-part-data?route=${part}`, {
-        method: 'GET',
-        next: { revalidate: 3600 },
-      }),
-    ]);
+  const combinedData = {
+    ...industryData,
+    ...partData,
+    industry_description: industryData.description || '',
+    industry_usage: industryData.usage || '',
+  };
 
-    if (!industryResponse.ok || !partResponse.ok) {
-      throw new Error(`HTTP error! status: ${industryResponse.status} or ${partResponse.status}`);
-    }
-
-    const [industryData, partData] = await Promise.all([
-      industryResponse.json(),
-      partResponse.json(),
-    ]);
-
-    if (!industryData.data || !partData.data) {
-      notFound(); // 👈 If either missing, show 404
-    }
-
-    const combinedData = {
-      ...industryData.data,
-      ...partData.data,
-      industry_description: industryData.data.description || '',
-      industry_usage: industryData.data.usage || '',
-    };
-
-    return (
-      <IndustryParts 
-        industry={industry} 
-        part_name={part} 
-        industryData={combinedData} 
-      />
-    );
-  } catch (error) {
-    console.error("Failed to fetch industry/part data:", error);
-    notFound(); // 👈 Error = 404
-  }
+  return (
+    <IndustryParts 
+      industry={industry} 
+      part_name={part} 
+      industryData={combinedData} 
+    />
+  );
 }
 
 export default IndustryPart;

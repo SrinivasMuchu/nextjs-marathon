@@ -1,21 +1,21 @@
 export const LIBRARY_DEFAULT_TITLE =
-  'Engineering CAD Design Library | Download 3D CAD Models | Marathon OS';
+  'Engineering CAD Library | 3D CAD Models | Marathon OS';
 
 export const LIBRARY_DEFAULT_DESCRIPTION =
-  'Browse engineering-ready 3D CAD models on Marathon OS. Preview and download STEP, STP, IGES, STL, OBJ, PLY, DWG and DXF files for design, prototyping and manufacturing.';
+  'Browse engineering-ready 3D CAD models. Preview online, download each model in its native format (STEP, IGES, STL, OBJ and more), or convert it.';
 
 export const LIBRARY_DEFAULT_H1 = 'Engineering CAD Design Library';
 
 export const LIBRARY_HUB_H1 = 'The CAD library that thinks in parts, not just files.';
 
 export const LIBRARY_HUB_INTRO =
-  'Browse quality-checked 3D CAD models for engineering, product design and manufacturing. Every model carries specs, standards and mating parts — preview online and download in STEP, STL, IGES, OBJ, DWG and DXF.';
+  'Browse quality-checked 3D CAD models for engineering, product design and manufacturing. Every model carries specs, standards and mating parts — preview online, download the native file or convert it to STEP, STL, IGES and more.';
 
 export const LIBRARY_HUB_SEARCH_PLACEHOLDER =
   'Search by part, standard or spec — "M8", "NEMA 17", "608 bea..."';
 
 export const LIBRARY_DEFAULT_INTRO =
-  'Browse quality-checked 3D CAD models for engineering, product design, prototyping and manufacturing. Preview models online and download files in STEP, STP, IGES, STL, OBJ, PLY, DWG, DXF and more.';
+  'Browse quality-checked 3D CAD models for engineering, product design, prototyping and manufacturing. Preview models online, download each in its native format, or convert it with our CAD converter.';
 
 export const LIBRARY_3D_HUB_CARDS = [
   {
@@ -92,6 +92,8 @@ export const LIBRARY_BROWSE_CATEGORIES = [
 export const LIBRARY_FILE_FORMAT_PAGES = {
   step: {
     apiValue: 'STEP',
+    // Backend filter also matches the short extension (file_type is stored as either).
+    apiQuery: 'STEP,STP',
     title: 'STEP CAD Models Library | Download STEP Files | Marathon OS',
     description:
       'Browse and download STEP 3D CAD models for engineering and manufacturing. Preview models online and filter by category, price and popularity on Marathon OS.',
@@ -110,6 +112,8 @@ export const LIBRARY_FILE_FORMAT_PAGES = {
   },
   iges: {
     apiValue: 'IGES',
+    // Backend filter also matches the short extension (file_type is stored as either).
+    apiQuery: 'IGES,IGS',
     title: 'IGES CAD Models Library | Download IGES Files | Marathon OS',
     description:
       'Browse and download IGES 3D CAD models for legacy CAD exchange. Preview models online and filter by category, price and popularity on Marathon OS.',
@@ -157,65 +161,65 @@ export const LIBRARY_FILE_FORMAT_PAGES = {
 
 export const LIBRARY_CATEGORY_PAGES = {
   automotive: {
-    title: 'Automotive CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Automotive 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse automotive 3D CAD models for vehicle design, engineering and prototyping. Preview and download STEP, STL, IGES and more on Marathon OS.',
+      'Browse automotive 3D CAD models for vehicle design, engineering and prototyping. Preview in 3D and download native STEP, STL or IGES files.',
     h1: 'Automotive CAD Models',
     intro:
       'Browse automotive CAD models for vehicle components, assemblies and engineering projects. Preview online and download files for design, simulation and manufacturing.',
   },
   aerospace: {
-    title: 'Aerospace CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Aerospace 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse aerospace 3D CAD models for aircraft and space engineering projects. Preview and download STEP, STL, IGES and more on Marathon OS.',
+      'Browse aerospace 3D CAD models for aircraft and space engineering projects. Preview in 3D and download native STEP, STL or IGES files.',
     h1: 'Aerospace CAD Models',
     intro:
       'Browse aerospace CAD models for aircraft structures, components and engineering workflows. Preview online and download files for analysis and manufacturing.',
   },
   robotics: {
-    title: 'Robotics CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Robotics 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse robotics 3D CAD models for mechanisms, assemblies and automation projects. Preview and download STEP, STL, IGES and more on Marathon OS.',
+      'Browse robotics 3D CAD models for mechanisms, assemblies and automation projects. Preview in 3D and download native STEP, STL or IGES files.',
     h1: 'Robotics CAD Models',
     intro:
       'Browse robotics CAD models for arms, grippers, frames and automation assemblies. Preview online and download files for prototyping and production.',
   },
   '3d-printing': {
-    title: '3D Printing CAD Models Library | Download STL and STEP Files | Marathon OS',
+    title: '3D Printing 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse 3D printing CAD models for prototypes and printable parts. Preview and download STL, STEP and mesh files on Marathon OS.',
+      'Browse 3D printing CAD models for prototypes and printable parts. Preview in 3D and download native STL or STEP files.',
     h1: '3D Printing CAD Models',
     intro:
       'Browse CAD models suited for 3D printing workflows. Preview online and download STL, STEP and mesh files for slicers and print-ready projects.',
   },
   architecture: {
-    title: 'Architecture CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Architecture 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse architecture 3D CAD models for building components and design documentation. Preview and download DWG, DXF, STEP and more on Marathon OS.',
+      'Browse architecture 3D CAD models for building components and design documentation. Preview online and download native DWG, DXF or STEP files.',
     h1: 'Architecture CAD Models',
     intro:
       'Browse architecture CAD models for building elements, fixtures and design documentation. Preview online and download files for BIM and CAD workflows.',
   },
   'industrial-design': {
-    title: 'Industrial Design CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Industrial Design 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse industrial design 3D CAD models for product concepts and manufacturing-ready parts. Preview and download STEP, STL and more on Marathon OS.',
+      'Browse industrial design 3D CAD models for product concepts and manufacturing-ready parts. Preview in 3D and download native STEP or STL files.',
     h1: 'Industrial Design CAD Models',
     intro:
       'Browse industrial design CAD models for consumer products, enclosures and production parts. Preview online and download files for design and manufacturing.',
   },
   medical: {
-    title: 'Medical CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Medical 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse medical 3D CAD models for devices, instruments and healthcare product design. Preview and download STEP, STL and more on Marathon OS.',
+      'Browse medical 3D CAD models for devices, instruments and healthcare product design. Preview in 3D and download native STEP or STL files.',
     h1: 'Medical CAD Models',
     intro:
       'Browse medical CAD models for devices, fixtures and healthcare product development. Preview online and download files for engineering review and prototyping.',
   },
   electrical: {
-    title: 'Electrical CAD Models Library | Download 3D CAD Files | Marathon OS',
+    title: 'Electrical 3D CAD Models to Download | Marathon OS',
     description:
-      'Browse electrical 3D CAD models for enclosures, connectors and electromechanical assemblies. Preview and download STEP, STL and more on Marathon OS.',
+      'Browse electrical 3D CAD models for enclosures, connectors and electromechanical assemblies. Preview in 3D and download native STEP or STL files.',
     h1: 'Electrical CAD Models',
     intro:
       'Browse electrical CAD models for enclosures, connectors and electromechanical components. Preview online and download files for product design and manufacturing.',

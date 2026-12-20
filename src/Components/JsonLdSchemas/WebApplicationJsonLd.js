@@ -7,12 +7,14 @@ export default function WebApplicationJsonLd({
   singlePrice,
   drawingPrice,
   ratingSummary = null,
+  pricingInfo = null,
 }) {
   const schema = buildWebApplicationJsonLd({
     currency,
     singlePrice,
     drawingPrice,
     ratingSummary,
+    pricingInfo,
   });
 
   return (

@@ -21,14 +21,6 @@
     <lastmod>2026-11-03</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://marathon-os.com/sitemaps/sitemap_lib_tag.xml</loc>
-    <lastmod>2026-11-03</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://marathon-os.com/sitemaps/sitemap_lib_2d_tag.xml</loc>
-    <lastmod>2026-11-03</lastmod>
-  </sitemap>
-  <sitemap>
     <loc>https://marathon-os.com/sitemaps/sitemap_lib_cluster.xml</loc>
     <lastmod>2026-11-03</lastmod>
   </sitemap>

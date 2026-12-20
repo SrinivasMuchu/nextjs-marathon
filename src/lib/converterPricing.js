@@ -63,6 +63,9 @@ export function getFreeConversionsPerUser(pricingInfo) {
   return Number.isFinite(perUser) && perUser >= 0 ? perUser : CONVERTER_FREE_CONVERSIONS_PER_USER;
 }
 
+/** Sentence used in pricing FAQs: the backend caps free files per account AND per browser device. */
+export const CONVERTER_FREE_LIMIT_NOTE = "Free conversions are counted per account and per device.";
+
 function plural(n, word) {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
@@ -372,3 +375,103 @@ export function getFeaturedConverterPack(packs) {
 }
 
 export { formatConverterPrice };
+
+/* ------------------------------------------------------------------ */
+/* Free-plan aware page copy                                           */
+/* ------------------------------------------------------------------ */
+// Page data (titles, meta, FAQs, badges, how-to text) is written for the default
+// plan: FIRST_N_FREE with N = 2. These helpers rewrite that wording to match the
+// plan the admin actually has active, so pages never contradict checkout.
+// With no pricing-info (or the default plan) text is returned unchanged.
+
+const FREE_PLAN_TEXT_RE = /first 2\b|from conversion 3\b/i;
+
+function capitalizeLike(match, replacement) {
+  const first = match.charAt(0);
+  if (first && first === first.toUpperCase() && first !== first.toLowerCase()) {
+    return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+  }
+  return replacement;
+}
+
+function toTitleCase(text) {
+  return text.replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bMb\b/g, "MB");
+}
+
+/** True when the active plan matches the wording the page data is written in. */
+export function isDefaultConverterFreePlan(pricingInfo) {
+  if (!pricingInfo) return true;
+  return !pricingInfo.conversion_free
+    && !isSizeLimitPlan(pricingInfo)
+    && getFreeConversionsPerUser(pricingInfo) === CONVERTER_FREE_CONVERSIONS_PER_USER;
+}
+
+function freePlanPhrases(pricingInfo) {
+  if (pricingInfo?.conversion_free) {
+    return { subject: "all conversions are free right now", badge: "all conversions free", after: "otherwise" };
+  }
+  if (isSizeLimitPlan(pricingInfo)) {
+    const mb = getFreeSizeLimitMb(pricingInfo);
+    return { subject: `files under ${mb} MB are free`, badge: `free under ${mb} MB`, after: "for larger files" };
+  }
+  if (getFreeConversionsPerUser(pricingInfo) === 0) {
+    return { subject: "converting is free and you pay only to download", badge: "pay per download", after: "when you download" };
+  }
+  return null;
+}
+
+/**
+ * Rewrite one string written for "first 2 free" so it matches the active free plan.
+ * @param {string} text
+ * @param {object|null} pricingInfo pricing-info from the backend (public or per-user)
+ */
+export function applyConverterFreePlanText(text, pricingInfo) {
+  if (typeof text !== "string" || isDefaultConverterFreePlan(pricingInfo) || !FREE_PLAN_TEXT_RE.test(text)) {
+    return text;
+  }
+  const phrases = freePlanPhrases(pricingInfo);
+
+  if (!phrases) {
+    // FIRST_N_FREE with a different N: swap the count.
+    const n = getFreeConversionsPerUser(pricingInfo);
+    let out = text
+      .replace(/\b([Ff]irst) 2\b/g, `$1 ${n}`)
+      .replace(/\b([Ff]rom conversion) 3\b/g, `$1 ${n + 1}`);
+    if (n === 1) {
+      out = out
+        .replace(/\b([Ff]irst) 1 (CAD file conversion|file conversion|conversion|file|download)s\b/g, "$1 1 $2")
+        .replace(/\b([Ff]irst) 1 (CAD file conversion|file conversion|conversion|file|download)( on Marathon OS)? are\b/g, "$1 1 $2$3 is")
+        .replace(/\bFirst 1 Free\b/g, "First File Free")
+        .replace(/\b([Ff]irst) 1 (?=[A-Za-z])/g, "$1 ");
+    }
+    return out;
+  }
+
+  return text
+    .replace(/\s*Free conversions are counted per account and per device\./g, "")
+    // "Your first 2 CAD file conversions are free" / "The first 2 conversions are free"
+    .replace(
+      /\b(?:[Yy]our|[Tt]he) first 2 (?:CAD file conversions|file conversions|conversions|files)(?: on Marathon OS)? are free\b/g,
+      (m) => capitalizeLike(m, phrases.subject),
+    )
+    // "First 2 Free" (titles) / "First 2 conversions free" / "first 2 files free" (badges, meta)
+    .replace(
+      /\b[Ff]irst 2 (?:(?:CAD )?(?:file )?(?:conversions|files|downloads|Files|Conversions) )?([Ff])ree\b/g,
+      (m, f) => (f === "F" ? toTitleCase(phrases.badge) : capitalizeLike(m, phrases.badge)),
+    )
+    .replace(/,? any size(?: up to 300 MB)?/g, "")
+    .replace(/\b(?:[Aa]fter that|[Ff]rom conversion 3 on)\b/g, (m) => capitalizeLike(m, phrases.after));
+}
+
+/** Apply applyConverterFreePlanText to every string inside plain objects / arrays (not React elements). */
+export function applyConverterFreePlanDeep(value, pricingInfo) {
+  if (isDefaultConverterFreePlan(pricingInfo)) return value;
+  if (typeof value === "string") return applyConverterFreePlanText(value, pricingInfo);
+  if (Array.isArray(value)) return value.map((item) => applyConverterFreePlanDeep(item, pricingInfo));
+  if (value && typeof value === "object" && !value.$$typeof && Object.getPrototypeOf(value) === Object.prototype) {
+    const out = {};
+    for (const [key, item] of Object.entries(value)) out[key] = applyConverterFreePlanDeep(item, pricingInfo);
+    return out;
+  }
+  return value;
+}

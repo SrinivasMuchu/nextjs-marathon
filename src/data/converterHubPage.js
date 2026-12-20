@@ -4,11 +4,12 @@ import { getConverterFreePlanBadge, getConverterFreePlanSummary } from '@/lib/co
 // Use getConverterHubBadges / getConverterHubFaqs with server pricing-info instead.
 export const CONVERTER_HUB_PAGE = {
   meta: {
-    title: 'Free Online CAD File Converter | STEP, STL, 3MF, IGES, OBJ, 3DM | Marathon OS',
+    // Written for the default plan; the page rewrites it via applyConverterFreePlanText.
+    title: 'Online CAD File Converter – First 2 Files Free | Marathon OS',
     description:
       'Convert CAD and 3D files online between STEP, STL, 3MF, IGES, OBJ, PLY, BREP, 3DM, DWG and DXF. Secure browser-based conversion with 300 MB uploads and auto-delete in 7 days.',
   },
-  h1: 'Free online 3D CAD file converter',
+  h1: 'Online 3D CAD file converter',
   // badges[0] (the free-plan offer) is filled in by getConverterHubBadges.
   badges: [null, '11 supported formats', 'No software installation'],
   intro:
@@ -40,7 +41,7 @@ export const CONVERTER_HUB_PAGE = {
     { from: 'OBJ', to: 'STL', href: '/tools/convert-obj-to-stl', description: 'Create a standard mesh for slicing and 3D-printing workflows.' },
     { from: 'OBJ', to: 'STEP', href: '/tools/convert-obj-to-step', description: 'Create a STEP-compatible representation from polygon geometry for CAD import and inspection.' },
     { from: '3DM', to: 'STEP', href: '/tools/convert-3dm-to-step', description: 'Move Rhino geometry into a STEP-based CAD or manufacturing handoff.' },
-    { from: 'STEP', to: '3DM', href: '/tools/convert-step-to-3dm', description: 'Prepare STEP geometry for Rhino and OpenNURBS workflows.' },
+    { from: 'STEP', to: '3DM', href: '/tools/convert-step-to-3dm', description: 'Convert STEP geometry to a Rhino 3DM mesh (not NURBS).' },
     { from: 'DXF', to: 'DWG', href: '/tools/convert-dxf-to-dwg', description: 'Move exchange drawings into a DWG-compatible editing workflow.' },
     { from: 'DWG', to: 'DXF', href: '/tools/convert-dwg-to-dxf', description: 'Create an exchange drawing for applications that accept DXF.' },
   ],

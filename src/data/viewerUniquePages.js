@@ -598,7 +598,7 @@ export const UNIQUE_VIEWER_PAGES = {
     trust: [
       'Free online viewer',
       '11 supported formats',
-      'Up to 300 MB',
+      'Up to 300 MB (DWG/DXF 150 MB)',
       'Auto-delete within 7 days',
       'No CAD software needed',
     ],
@@ -713,7 +713,7 @@ export const UNIQUE_VIEWER_PAGES = {
     workflowSteps: [
       {
         title: 'Upload a supported file',
-        description: 'Choose one file up to 300 MB. The viewer detects the supported format from its content and extension.',
+        description: 'Choose one file up to 300 MB (DWG/DXF up to 150 MB). The viewer detects the supported format from its content and extension.',
       },
       {
         title: 'Preview in 3D',
@@ -887,7 +887,7 @@ export const UNIQUE_VIEWER_PAGES = {
       },
       {
         question: 'What is the maximum file size?',
-        answer: 'You can upload one supported file up to 300 MB. Complexity can still affect loading and rendering time.',
+        answer: 'You can upload one supported file up to 300 MB (DWG/DXF up to 150 MB). Complexity can still affect loading and rendering time.',
       },
       {
         question: 'How are uploaded files handled?',

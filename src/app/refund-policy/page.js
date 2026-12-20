@@ -3,7 +3,7 @@ import { ASSET_PREFIX_URL } from '@/config';
 export const metadata = {
     title: "Refund Policy | Marathon OS",
     description:
-      "Read Marathon OS's refund policy to understand our terms for subscription cancellations, refunds, and dispute resolution for digital purchases.",
+      "Refund any Marathon OS purchase within 7 days, for any reason: CAD file conversions, credit packs, 2D drawing sets and library downloads.",
  
       openGraph: {url: "/refund-policy", images: [
         {

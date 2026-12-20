@@ -47,9 +47,8 @@ import {
 const SITE = "https://marathon-os.com";
 const CANONICAL = "/tools/convert-step-to-2d-drawing";
 
-/** Always re-read admin techdraw_upload_price — do not bake price into static HTML. */
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+/** Re-read admin techdraw_upload_price every 5 min (checkout always charges the live price). */
+export const revalidate = 300;
 
 export async function generateMetadata() {
   const prices = await fetchTechDrawPriceDisplay();

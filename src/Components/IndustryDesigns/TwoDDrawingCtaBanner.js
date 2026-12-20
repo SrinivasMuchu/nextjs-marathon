@@ -27,8 +27,8 @@ export default function TwoDDrawingCtaBanner({
   buttonLabel = "Generate my 2D drawing",
   secondaryButtonLabel = "View existing 2D drawings",
   priceSubtext = "per drawing set",
-  turnaround = "4 min",
-  turnaroundLabel = "avg. turnaround",
+  turnaround = "Minutes",
+  turnaroundLabel = "typical turnaround",
   checks = defaultChecks,
 }) {
   const [prices, setPrices] = useState(() => getTechDrawPriceDisplay());

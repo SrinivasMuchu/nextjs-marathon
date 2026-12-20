@@ -31,7 +31,7 @@ const FEATURES = [
 const STATS = [
   { value: "14k", label: "Tokens per drawing" },
   { value: "6", label: "Views analysed" },
-  { value: "~4 min", label: "End-to-end time" },
+  { value: "Minutes", label: "Typical end-to-end time" },
   { value: "100%", label: "Automated" },
 ];
 

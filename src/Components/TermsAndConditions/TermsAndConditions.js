@@ -260,7 +260,7 @@ These limitations apply regardless of the theory of liability—whether in contr
                     b. Any outstanding financial obligations of the User shall remain payable; and<br/>
                     c. All previously granted licenses to Buyers for purchased CAD Files shall survive termination in accordance with their original terms.<br/><br/>
                     <strong>12.3 Voluntary Termination by User.</strong><br/>
-                    Users may request closure of their Accounts at any time through the Platform interface or by written notice to Marathon-OS. Account closure does not entitle the User to any refund of fees or commissions previously paid.<br/><br/>
+                    Users may request closure of their Accounts at any time by written notice to Marathon-OS at invite@marathon-os.com. Account closure does not by itself entitle the User to a refund; refunds are governed by the Refund Policy.<br/><br/>
                     <strong>12.4 No Liability for Suspension.</strong><br/>
                     Marathon-OS shall not be liable for any losses, damages, or claims arising from the suspension or termination of a User Account in accordance with this Section.
                 </p>

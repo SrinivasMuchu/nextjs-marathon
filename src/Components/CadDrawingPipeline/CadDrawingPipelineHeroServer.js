@@ -9,7 +9,7 @@ export default function CadDrawingPipelineHeroServer({
 }) {
   const heroStats = [
     { value: "9 sheets", label: "Per drawing set", accent: true },
-    { value: "4 min", label: "Average processing time", accent: true },
+    { value: "Minutes", label: "Typical processing time", accent: true },
     { value: totalLabel, label: "Per drawing set incl. GST", accent: true },
     { value: "4 formats", label: "PDF · SVG · DXF · PNG", accent: true },
   ];

@@ -8,7 +8,7 @@ import { useContext } from "react";
 import { contextState } from "@/Components/CommonJsx/ContextProvider";
 import { markHomeUploadTarget } from "./useConsumeHomeFile";
 import { usePricing } from "@/Components/Pricing/PricingProvider";
-import { getSinglePriceLabelFromInfo } from "@/lib/converterPricing";
+import { applyConverterFreePlanText, getSinglePriceLabelFromInfo } from "@/lib/converterPricing";
 import HomePricing from "./HomePricing";
 import HomeFaq from "./HomeFaq";
 import {
@@ -341,6 +341,8 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
   const singlePrice =
     priceLabel || getSinglePriceLabelFromInfo(pricingInfo || initialConverterInfo);
   const totalLabel = drawingLabel || initialDrawingPrices?.totalLabel || "";
+  // Copy below is written for "first 2 free"; rewrite it to the admin's active plan.
+  const freeText = (text) => applyConverterFreePlanText(text, pricingInfo || initialConverterInfo);
 
   const insight = useMemo(() => {
     const key = kindOf(from, to);
@@ -443,7 +445,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
   }
 
   const fineText = mode === "convert"
-    ? `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file. Prices include tax.`
+    ? freeText(`First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file. Prices include tax.`)
     : mode === "draw"
       ? `${totalLabel ? `${totalLabel} per set, incl. tax · ` : ""}files up to 100 MB`
       : FINE[mode];
@@ -963,7 +965,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
         <div className={`${styles.wrap} ${styles.feature} ${styles.featureRev}`}>
           <div>
             <p className={styles.eyebrow}>STEP to 2D drawings</p>
-            <h2 className={styles.platformTitle} id="draw-title">From 3D model to shop drawing in 4 minutes</h2>
+            <h2 className={styles.platformTitle} id="draw-title">From 3D model to shop drawing in minutes</h2>
             <p className={styles.leadP}>Views, sections, dimensions and a title block.</p>
             <div className={styles.facts}>
               <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>{totalLabel ? `${totalLabel} a set` : "Per set"}</span>
@@ -1026,7 +1028,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
               <li key={step.title}>
                 <span className={styles.stepIcon}><StepIcon id={step.icon} /></span>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <p>{freeText(step.body)}</p>
               </li>
             ))}
           </ol>
@@ -1146,7 +1148,7 @@ function HomeHero({ initialDrawingPrices, initialConverterInfo }) {
           <div className={styles.finalCard}>
             <h2 id="cta-title">Your next CAD file is two clicks away</h2>
             <p>
-              First 2 files free, any size up to 300 MB. After that, {singlePrice ? `${singlePrice} or ` : ""}1 credit per file. No install. No subscription.
+              {freeText(`First 2 files free, any size up to 300 MB. After that, ${singlePrice ? `${singlePrice} or ` : ""}1 credit per file. No install. No subscription.`)}
             </p>
             <div className={styles.finalBtns}>
               <Link className={styles.finalLight} href="#converter">Convert a CAD file</Link>

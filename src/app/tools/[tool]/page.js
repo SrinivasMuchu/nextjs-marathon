@@ -9,6 +9,7 @@ import { getConverterPricingForRender } from '@/lib/converterPricingServer';
 import { getPublicRatingSummary } from '@/api/feedbackQuotesApi';
 import { IMAGEURLS } from '@/config';
 import { buildPageMetadata } from '@/lib/seo/pageMetadata';
+import { applyConverterFreePlanText } from '@/lib/converterPricing';
 import { converterTypes } from '@/common.helper';
 import {
   CAD_VIEWER_FORMAT_SLUGS,
@@ -111,8 +112,16 @@ export async function generateMetadata({ params }) {
     const fromUpper = from?.toUpperCase() ?? '';
     const toUpper = to?.toUpperCase() ?? '';
     const canonical = `/tools/convert-${conversion}`;
-    const title = pairMeta?.title || `Convert ${fromUpper} to ${toUpper} Online – First 2 Free | Marathon OS`;
-    const description = pairMeta?.description || `Convert ${fromUpper} files to ${getConverterMetaToPhrase(to)}. Secure uploads, files up to 300 MB, first 2 conversions free, and no software required.`;
+    // Cached public pricing-info (5 min): titles follow the admin's active free plan.
+    const { pricingInfo } = await getConverterPricingForRender();
+    const title = applyConverterFreePlanText(
+      pairMeta?.title || `Convert ${fromUpper} to ${toUpper} Online – First 2 Free | Marathon OS`,
+      pricingInfo,
+    );
+    const description = applyConverterFreePlanText(
+      pairMeta?.description || `Convert ${fromUpper} files to ${getConverterMetaToPhrase(to)}. Secure uploads, files up to 300 MB, first 2 conversions free, and no software required.`,
+      pricingInfo,
+    );
 
     return buildPageMetadata({
       title,
@@ -165,19 +174,26 @@ export default async function ToolPage({ params }) {
     const [from, to] = conversion.split('-to-');
     const fromUpper = from?.toUpperCase() ?? '';
     const toUpper = to?.toUpperCase() ?? '';
-    const softwareName = pairMeta?.title || `Free Online ${fromUpper} to ${toUpper} Converter`;
-    const softwareUrl = `${BASE_URL}/tools/convert-${conversion}`;
-    const softwareDescription = pairMeta?.description || uniquePage?.heroIntro;
-
     const [pricing, ratingSummary] = await Promise.all([
       getConverterPricingForRender(),
       // Family average (e.g. stl-to-step → mesh_to_solid) shared across sibling converters.
       getPublicRatingSummary({ route: conversion }),
     ]);
+    const pricingInfo = pricing.pricingInfo;
+    const softwareName = applyConverterFreePlanText(
+      pairMeta?.title || `${fromUpper} to ${toUpper} Converter`,
+      pricingInfo,
+    );
+    const softwareUrl = `${BASE_URL}/tools/convert-${conversion}`;
+    const softwareDescription = applyConverterFreePlanText(
+      pairMeta?.description || uniquePage?.heroIntro,
+      pricingInfo,
+    );
     const converterFaqs = withConverterFaqPrice(
       getConverterFaqQuestions(conversion),
       pricing.singlePriceLabel,
       pricing.packPriceLabel,
+      pricingInfo,
     );
 
     return (

@@ -6,6 +6,7 @@
 import { getUniquePairPage } from '@/data/converterPairUniquePages'
 import { THREE_MF_PAIR_FAQS } from '@/data/threeMfPairFaqs'
 import { getUniqueViewerPage } from '@/data/viewerUniquePages'
+import { applyConverterFreePlanText } from '@/lib/converterPricing'
 
 function parseConversionParams(conversionParams) {
   if (!conversionParams || typeof conversionParams !== 'string') return { from: '', to: '' };
@@ -80,7 +81,7 @@ const STEP_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to 3DM?',
@@ -131,7 +132,7 @@ const STEP_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to 3MF?',
@@ -194,7 +195,7 @@ const STEP_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to BREP?',
@@ -253,7 +254,7 @@ const STEP_TO_IGES_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to IGES converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to IGES?',
@@ -320,7 +321,7 @@ const STEP_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to OFF?',
@@ -371,7 +372,7 @@ const STEP_TO_PLY_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to PLY?',
@@ -426,7 +427,7 @@ const STEP_TO_STL_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to STL converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download, credits never expire and the quality report is free.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download, credits never expire and the quality report is free.',
   },
   {
     question: 'Can I convert STP to STL?',
@@ -497,7 +498,7 @@ const STL_TO_STEP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to STEP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STL to STP?',
@@ -592,7 +593,7 @@ const IGES_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to 3DM?',
@@ -647,7 +648,7 @@ const IGES_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to 3MF?',
@@ -710,7 +711,7 @@ const IGES_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to BREP?',
@@ -773,7 +774,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to OBJ converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to OBJ?',
@@ -844,7 +845,7 @@ const IGES_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to OFF?',
@@ -903,7 +904,7 @@ const IGES_TO_PLY_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to PLY?',
@@ -966,7 +967,7 @@ const IGES_TO_STEP_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to STEP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to STP?',
@@ -1025,7 +1026,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to STL converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to STL?',
@@ -1100,7 +1101,7 @@ const STL_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Which Rhino versions open the file?',
@@ -1147,7 +1148,7 @@ const STL_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Why convert STL to 3MF?',
@@ -1202,7 +1203,7 @@ const STL_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'What is a BREP file?',
@@ -1269,7 +1270,7 @@ const STL_TO_IGES_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to IGES converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'What is the difference between IGS and IGES?',
@@ -1328,7 +1329,7 @@ const STL_TO_OBJ_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to OBJ converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Does the converter change my mesh?',
@@ -1395,7 +1396,7 @@ const STL_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Is the OFF file ASCII?',
@@ -1446,7 +1447,7 @@ const STL_TO_PLY_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Is the PLY binary or ASCII?',
@@ -1500,16 +1501,24 @@ const STL_TO_PLY_FAQS = [
  * - {{singlePrice}} → "$X.XX" (standalone single download)
  * - {{packPrice}} → lowest credit-pack per-file label
  */
-export function withConverterFaqPrice(faqs, priceLabel, packPriceLabel = '') {
+/**
+ * Fill {{price}} / {{singlePrice}} / {{packPrice}} tokens and, when `pricingInfo` is
+ * given, rewrite the "first 2 free" wording to the admin's active free plan.
+ */
+export function withConverterFaqPrice(faqs, priceLabel, packPriceLabel = '', pricingInfo = null) {
   const paid = priceLabel ? `${priceLabel} or ` : '';
   const single = priceLabel || 'a one-time payment';
   const pack = packPriceLabel || 'a lower per-file rate';
   return (faqs || []).map((item) => ({
     ...item,
-    answer: String(item.answer || '')
-      .replaceAll('{{price}}', paid)
-      .replaceAll('{{singlePrice}}', single)
-      .replaceAll('{{packPrice}}', pack),
+    question: applyConverterFreePlanText(item.question, pricingInfo),
+    answer: applyConverterFreePlanText(
+      String(item.answer || '')
+        .replaceAll('{{price}}', paid)
+        .replaceAll('{{singlePrice}}', single)
+        .replaceAll('{{packPrice}}', pack),
+      pricingInfo,
+    ),
   }));
 }
 
@@ -1569,7 +1578,7 @@ export function getConverterFaqQuestions(conversionParams) {
     },
     {
       question: `Is the ${fromUpper} to ${toUpper} converter free?`,
-      answer: `Your first 2 CAD file conversions on Marathon OS are free, any size up to 300 MB. After that, each converted file needs a small fee or 1 credit, paid only when you download it.`,
+      answer: `Your first 2 CAD file conversions on Marathon OS are free, any size up to 300 MB. Free conversions are counted per account and per device. After that, each converted file needs a small fee or 1 credit, paid only when you download it.`,
     },
     {
       question: 'How is my data stored and secured?',
@@ -1600,7 +1609,7 @@ export const cadConverterFaqQuestions = [
   },
   {
     question: 'Is the converter free to use?',
-    answer: 'Your first 2 CAD file conversions are free, any size up to 300 MB. After that, each converted file needs a small fee or 1 credit, paid only when you download it.',
+    answer: 'Your first 2 CAD file conversions are free, any size up to 300 MB. Free conversions are counted per account and per device. After that, each converted file needs a small fee or 1 credit, paid only when you download it.',
   },
   {
     question: 'What is the maximum file size?',
@@ -1643,11 +1652,11 @@ export const cadViewerFaqQuestions = [
   {
     question: 'Is this CAD viewer free?',
     answer:
-      'Yes. You can preview CAD files online for free, with uploads up to 300 MB per file.',
+      'Yes. You can preview CAD files online for free, with uploads up to 300 MB per file (DWG/DXF up to 150 MB).',
   },
   {
     question: 'What is the max file size?',
-    answer: 'Up to 300 MB per upload.',
+    answer: 'Up to 300 MB per upload (DWG/DXF up to 150 MB).',
   },
   {
     question: 'Will my file stay private?',

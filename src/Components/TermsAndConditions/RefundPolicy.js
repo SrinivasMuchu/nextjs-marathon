@@ -8,37 +8,72 @@ function RefundPolicy() {
       <div className={styles.pageContent}>
         <div className={styles['privacy-policy']}>
           <h1>Refund Policy</h1>
+          <p><strong>Last updated: 20 December 2026</strong></p>
           <p>
-            At present, Marathon-OS does not charge for access to its tools or for
-            downloading CAD files via the marketplace. However, the hardware platform
-            offered as part of Marathon-OS is a paid service. Therefore, there are no
-            purchases eligible for refunds at this time.
-            <br />
-            Once monetization features are introduced, the refund policy will be updated
-            accordingly. The general principles will be:
+            This policy covers everything you can pay for on Marathon-OS. Payments are
+            processed by Razorpay on behalf of <strong>MARATHON TECHNOLOGIES PRIVATE LIMITED</strong>.
+            All prices shown at checkout include tax.
+          </p>
+
+          <h2>What you can pay for</h2>
+          <ul>
+            <li>
+              <strong>CAD file conversions:</strong> your first free conversions follow the
+              current free plan shown on the converter. After that, each converted file costs
+              one credit or a one-time payment, charged only when you click Download.
+              Re-downloading a file you have already unlocked is free.
+            </li>
+            <li>
+              <strong>Credit packs:</strong> bundles of conversion credits. Credits do not expire.
+            </li>
+            <li>
+              <strong>2D drawing sets (STEP to 2D drawing):</strong> paid per drawing set when
+              you download the DXF or FCStd files. PDF and SVG previews are free.
+            </li>
+            <li>
+              <strong>2D library drawings and CAD library designs:</strong> paid per download
+              where a price is shown on the design page.
+            </li>
+          </ul>
+
+          <h2>Refunds within 7 days, for any reason</h2>
+          <p>
+            You can ask for a refund of any purchase within <strong>7 days</strong> of paying.
+            You don&apos;t need to give a reason.
           </p>
           <ol>
             <li>
-              <strong>Digital Products:</strong> Due to the nature of digital downloads, all
-              purchases of CAD files or similar assets will be considered final and
-              non-refundable unless otherwise specified.
+              <strong>Single files and drawing sets:</strong> refunded in full.
             </li>
             <li>
-              <strong>Subscription Services (if any):</strong>
-              Any future subscription charges will be subject to clear cancellation terms,
-              and partial refunds may not be provided for unused periods unless required by
-              law.
+              <strong>Credit packs:</strong> refunded in full if none of the credits in the pack
+              have been used.
             </li>
             <li>
-              <strong>Creator Transactions:</strong>
-              Marathon-OS acts as an intermediary platform. Buyers are responsible for
-              verifying creator content and <strong>MARATHON TECHNOLOGIES PRIVATE LIMITED</strong>{' '}
-              does not guarantee refunds for disputes unless they involve clear violation of
-              platform policy.
+              <strong>Designs bought from creators:</strong> refunded in full, including our
+              platform fee.
             </li>
           </ol>
-          For any future refund-related concerns, please contact:{' '}
-          <a href="mailto:invite@marathon-os.com">invite@marathon-os.com</a>
+          <p>
+            After 7 days, purchases are final, except where the law requires otherwise.
+          </p>
+
+          <h2>Things we fix automatically</h2>
+          <p>
+            Failed conversions are never charged, because payment is taken only when you
+            download a finished file. If you pay by card for a drawing set you had already
+            unlocked with a credit, the credit is returned to your balance automatically.
+          </p>
+
+          <h2>How to ask for a refund</h2>
+          <p>
+            Email{' '}
+            <a href="mailto:invite@marathon-os.com">invite@marathon-os.com</a>{' '}
+            from the email address on your account. Include the Razorpay payment ID from your
+            receipt (or the date and amount) and the file or pack you bought. Approved refunds
+            go back to your original payment method through Razorpay. How long your bank
+            takes to show the refund varies.
+          </p>
         </div>
       </div>
       <Footer />

@@ -2504,6 +2504,13 @@ export const CONVERTER_PAIR_META_OVERRIDES = {
     description:
       'Convert STEP or STP to a plain-text OFF triangle mesh in millimetres for CGAL, libigl, Open3D and datasets. Up to 300 MB, first 2 files free.',
   },
+  // Backend (conversion.py _export_solid_mesh): MeshPart tessellation, 1 mm linear /
+  // 0.5 rad angular deflection by default, capped at 100,000 faces, watertight repair.
+  'step-to-obj': {
+    title: 'STEP to OBJ Converter – Mesh for Blender & Web | Marathon OS',
+    description:
+      'Convert STEP or STP to an OBJ triangle mesh in millimetres for Blender, game engines and web 3D, with watertight repair. Up to 300 MB, first 2 files free.',
+  },
   'step-to-ply': {
     title: 'STEP to PLY Converter – MeshLab & CloudCompare | Marathon OS',
     description:

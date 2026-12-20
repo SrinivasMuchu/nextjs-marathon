@@ -1,9 +1,10 @@
+import { LIBRARY_MODELS_LABEL, TWO_D_SETS_LABEL } from '@/data/publicStats';
 import { slugify } from '@/common.helper';
 
 export const TWO_D_LIBRARY_BASE = '/library/2d-technical-drawings';
 
 export const TWO_D_LIBRARY_TITLE =
-  '2D Technical Drawing Library | PDF, SVG, DXF CAD Drawings | Marathon OS';
+  '2D Technical Drawings | PDF, SVG & DXF | Marathon OS';
 
 export const TWO_D_LIBRARY_DESCRIPTION =
   'Browse 2D technical drawings generated from 3D CAD models. Download engineering drawing sets with orthographic views, section cuts, PDF, SVG and DXF files.';
@@ -31,7 +32,7 @@ export const TWO_D_LIBRARY_HUB_CARDS = [
     href: '/library/2d-technical-drawings?output_format=PDF',
     accent: 'purple',
     icon: 'pdf',
-    count: '1,240 PDF sets',
+    count: `${TWO_D_SETS_LABEL} PDF sets`,
   },
   {
     id: 'vector-dxf',
@@ -42,7 +43,7 @@ export const TWO_D_LIBRARY_HUB_CARDS = [
     href: '/library/2d-technical-drawings?output_format=DXF',
     accent: 'teal',
     icon: 'dxf',
-    count: '860 vector files',
+    count: `${TWO_D_SETS_LABEL} DXF & SVG sets`,
   },
   {
     id: 'source-3d',
@@ -53,7 +54,7 @@ export const TWO_D_LIBRARY_HUB_CARDS = [
     href: '/library',
     accent: 'orange',
     icon: 'cube',
-    count: '10,000+ parts',
+    count: `${LIBRARY_MODELS_LABEL} parts`,
   },
 ];
 

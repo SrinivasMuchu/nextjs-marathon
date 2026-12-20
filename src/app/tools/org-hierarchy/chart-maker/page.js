@@ -2,9 +2,9 @@ import { ASSET_PREFIX_URL } from '@/config';
 import { PRIVATE_PAGE_ROBOTS } from '@/lib/seo/privatePageMetadata';
 
 export const metadata = {
-  title: "Free Org Chart Creator | Best Online Organizational Chart Maker | Marathon OS",
+  title: "Free Online Org Chart Maker | Marathon OS",
   description:
-    "Create professional organizational charts effortlessly with our free Org Chart Creator. Customize and visualize team structures with an easy-to-use online chart maker. Try it now!",
+    "Create organizational charts online for free. Add people, set reporting lines and visualize your team structure with an easy chart maker.",
   ...PRIVATE_PAGE_ROBOTS,
   openGraph: {url: "/tools/org-hierarchy/chart-maker", images: [
       {
