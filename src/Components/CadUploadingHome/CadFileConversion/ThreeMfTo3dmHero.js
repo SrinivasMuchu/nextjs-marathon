@@ -108,9 +108,8 @@ function FaqBody({ item }) {
 
 export default function ThreeMfTo3dmHero() {
   const router = useRouter();
-  const { priceLabel, packPriceLabel } = useConverterPriceDisplay();
-  const priceSentence = `First 2 files free, any size up to 300 MB. After that, ${priceLabel ? `${priceLabel} or ` : ""}1 credit per file.`;
-  const faqs = withConverterFaqPrice(getConverterFaqQuestions("3mf-to-3dm"), priceLabel, packPriceLabel);
+  const { priceSentence } = useConverterPriceSentence();
+  const faqs = useConverterFaqs("3mf-to-3dm");
 
   return (
     <>
