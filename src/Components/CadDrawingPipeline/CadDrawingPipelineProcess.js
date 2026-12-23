@@ -29,7 +29,7 @@ export default function CadDrawingPipelineProcess() {
     <section className={styles.process} aria-labelledby="cad-pipeline-process-title">
       <p className={styles.processLabel}>Process</p>
       <h2 id="cad-pipeline-process-title" className={styles.processTitle}>
-        3 Steps. 4 Minutes. Done.
+        3 Steps. Usually Ready in Minutes.
       </h2>
       <p className={styles.processDesc}>
         No manual drafting. No waiting days for a draftsman. Upload and download.

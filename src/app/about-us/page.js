@@ -1,7 +1,7 @@
 export const metadata = {
   title: "About Us | Marathon OS",
   description:
-    "Discover the story behind Marathon OS — a platform built to streamline hardware lifecycle management for engineering and manufacturing teams.",
+    "Meet the team behind Marathon OS: online tools to convert, view and draw CAD files, a 3D and 2D CAD library, and CAD agency matching for engineers.",
   openGraph: {
     url: "/about-us",
     images: [

@@ -1,4 +1,5 @@
 import { buildAggregateRatingSchema } from "@/api/feedbackQuotesApi";
+import { getConverterFreePlanBadge } from "@/lib/converterPricing";
 
 const SITE = "https://marathon-os.com";
 const ORG_ID = `${SITE}/#organization`;
@@ -12,11 +13,13 @@ export function buildWebApplicationJsonLd({
   singlePrice,
   drawingPrice,
   ratingSummary = null,
+  pricingInfo = null,
 } = {}) {
   const offers = [
     {
       "@type": "Offer",
-      name: "First 2 file conversions",
+      // Follows the admin's active free plan (e.g. "First 2 conversions free").
+      name: getConverterFreePlanBadge(pricingInfo),
       price: "0",
       priceCurrency: currency,
     },

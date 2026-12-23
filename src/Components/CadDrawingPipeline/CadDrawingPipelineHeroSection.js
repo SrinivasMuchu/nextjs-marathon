@@ -2,6 +2,7 @@
 
 import useTechDrawPriceDisplay from "./useTechDrawPriceDisplay";
 import styles from "./CadDrawingPipeline.module.css";
+import { buildTechDrawFreeOfferText } from "@/data/cadDrawingPipelinePage";
 
 function TrustIcon({ type }) {
   const common = { viewBox: "0 0 24 24", fill: "none", "aria-hidden": true };
@@ -69,6 +70,7 @@ export default function CadDrawingPipelineHeroSection({
             block. Download it as PDF, DXF and SVG, plus an editable FreeCAD file. No CAD
             software or drafting skills needed.
           </p>
+          <p className={styles.heroLede}>{buildTechDrawFreeOfferText(priceLabel)}</p>
 
           <ul className={styles.heroTrust}>
             <li>

@@ -11,7 +11,7 @@ export const hireCadDesignerOnlineArticle = {
     badge: 'CAD Services · Guide',
     title: 'Hire a CAD Designer Online — Without the Guesswork',
     lead:
-      'Describe your project. Get matched with a vetted CAD expert. Receive production-ready files in 24 hours — in SolidWorks, Fusion 360, AutoCAD, Revit, and 15+ other tools.',
+      'Describe your project. Get matched with a vetted CAD expert. Compare quotes and timelines from CAD agencies that work in SolidWorks, Fusion 360, AutoCAD, Revit and other tools.',
     primaryCtaLabel: 'Describe Your Project',
     supportLine: 'No contracts. No vetting. No back-and-forth on Upwork.',
   },
@@ -19,7 +19,7 @@ export const hireCadDesignerOnlineArticle = {
     {
       type: 'quickAnswer',
       paragraphs: [
-        'Hiring a CAD designer online means submitting your project brief to a platform that matches you with a qualified engineer or drafter. The best services use pre-vetted designers, support common formats like STEP, DWG, and STL, and deliver production-ready files — not just concept sketches. Marathon OS CAD Services does exactly this, with a typical turnaround of 24 hours. Compare [online CAD design services](/resources/online-cad-design-services-how-they-work-and-when-to-use-one) with [Marathon OS CAD services](/cad-services), and preview a sample in the [3D CAD viewer](/tools/3d-cad-viewer).',
+        'Hiring a CAD designer online means submitting your project brief to a platform that matches you with a qualified engineer or drafter. The best services use pre-vetted designers, support common formats like STEP, DWG, and STL, and deliver production-ready files — not just concept sketches. Marathon OS CAD Services does exactly this: you share one brief, get a reply within 24 hours, and compare matched agencies before you choose. Compare [online CAD design services](/resources/online-cad-design-services-how-they-work-and-when-to-use-one) with [Marathon OS CAD services](/cad-services), and preview a sample in the [3D CAD viewer](/tools/3d-cad-viewer).',
       ],
     },
     {
@@ -114,7 +114,7 @@ export const hireCadDesignerOnlineArticle = {
       rows: [
         { label: 'Designer vetting', col2: 'Self-managed, rating-based', col3: 'Pre-screened, qualified team' },
         { label: 'Time to start', col2: 'Hours to days of searching', col3: 'Minutes — describe and submit' },
-        { label: 'Turnaround', col2: 'Varies by freelancer', col3: '24 hours standard' },
+        { label: 'Turnaround', col2: 'Varies by freelancer', col3: 'Agreed with the agency you choose' },
         { label: 'IP ownership', col2: 'Depends on contract', col3: 'Always yours' },
         { label: 'Revision rounds', col2: 'Freelancer-dependent', col3: 'Defined policy' },
         {
@@ -178,7 +178,7 @@ export const hireCadDesignerOnlineArticle = {
         },
         {
           title: 'Receive production-ready files',
-          body: 'Most projects are delivered within 24 hours. You receive native CAD files plus universal export formats. Revisions are covered.',
+          body: 'Timelines are set in each agency quotation, so you know the delivery date before you commit. You receive native CAD files plus universal export formats.',
         },
       ],
       stepCtaLabel: 'Start Your Project',
@@ -221,7 +221,7 @@ export const hireCadDesignerOnlineArticle = {
         },
         {
           q: 'How quickly can I get my CAD files?',
-          a: 'Most standard projects — single parts, simple assemblies, 2D drawings — are delivered within 24 hours. More complex multi-component assemblies may take 2–3 days. Rush delivery is available on request.',
+          a: 'It depends on scope. You get a reply to your brief within 24 hours, and each matched agency quotes its own timeline, so you can compare delivery dates before choosing. Request forms start at a 7-day timeline.',
         },
         {
           q: 'Will I own the files?',
@@ -240,7 +240,7 @@ export const hireCadDesignerOnlineArticle = {
   ],
   bottomCta: {
     title: 'Ready to Hire a CAD Designer?',
-    sub: 'Describe your project in 2 minutes. Get matched with a vetted expert. Receive production-ready files in 24 hours.',
+    sub: 'Describe your project in 2 minutes. Get matched with a vetted expert. Compare quotes before you commit.',
     primaryCtaLabel: 'Start Your CAD Project',
     learnMoreHref: '/cad-services',
     learnMoreLabel: 'Learn more about Marathon OS CAD Services →',

@@ -24,12 +24,12 @@ function CadDynamicHeading({ paramsText, conversionParams, heroTone }) {
     <div className={isDark ? heroStyles.heroDynamicBlock : styles['cad-landing-left-content']}>
       {isDark ? (
         <h1 className={heroStyles.title}>
-          Free Online {from ? from.toUpperCase() : ''} to {to ? to.toUpperCase() : ''}{' '}
+          Online {from ? from.toUpperCase() : ''} to {to ? to.toUpperCase() : ''}{' '}
           <span className={heroStyles.titleAccent}>Converter</span>
         </h1>
       ) : (
         <h1 className={styles['cad-landing-heading']}>
-          Free Online {from ? from.toUpperCase() : ''} to {to ? to.toUpperCase() : ''} Converter – Fast, Secure & Cloud-Based
+          Online {from ? from.toUpperCase() : ''} to {to ? to.toUpperCase() : ''} Converter – Fast, Secure & Cloud-Based
         </h1>
       )}
       <p className={isDark ? heroStyles.description : styles['cad-landing-description']}>

@@ -134,7 +134,7 @@ export default function StlTo3dmHero() {
               Convert STL to 3DM <span>online</span>
             </h1>
             <p className={`${home.lede} ${styles.lede}`}>
-              Upload an .stl and download a Rhino .3dm file with the mesh as one object, in millimetres. Rhino can also open STL directly, so convert when someone needs a .3dm.{" "}
+              Upload an .stl and download a Rhino 7 .3dm file with the mesh as one object. Rhino can also open STL directly, so convert when someone needs a .3dm.{" "}
               <span className={styles.price}>{priceSentence}</span>
             </p>
           </div>
@@ -194,7 +194,7 @@ export default function StlTo3dmHero() {
               </li>
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
-                Rhino 7 file in millimetres
+                Rhino 7 file format
               </li>
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg>
@@ -216,7 +216,7 @@ export default function StlTo3dmHero() {
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-              <dd>One Rhino 7 .3dm file holding the STL&apos;s triangles as a single mesh object, model units millimetres. Not NURBS.</dd>
+              <dd>One Rhino 7 .3dm file holding the STL&apos;s triangles as a single mesh object, with the coordinates unchanged. Not NURBS.</dd>
             </div>
             <div>
               <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -237,7 +237,7 @@ export default function StlTo3dmHero() {
             <h2 className={home.platformTitle} id="how-title">STL to 3DM in <span className={home.grad}>four steps</span></h2>
           </div>
           <div className={styles.answer}>
-            <p><b>To convert STL to 3DM,</b> sign in, upload the .stl above and download the .3dm. You get a Rhino 7 file with the same triangles as one mesh object, in millimetres. It holds a mesh, not NURBS surfaces: an STL has no NURBS to recover.</p>
+            <p><b>To convert STL to 3DM,</b> sign in, upload the .stl above and download the .3dm. You get a Rhino 7 file with the same triangles as one mesh object. It holds a mesh, not NURBS surfaces: an STL has no NURBS to recover.</p>
           </div>
           <ol className={styles.steps}>
             <li>
@@ -279,7 +279,7 @@ export default function StlTo3dmHero() {
               </h3>
               <ul>
                 <li>Every triangle of the mesh</li>
-                <li>Units: millimetres, stored in the file</li>
+                <li>The coordinates, unchanged (read as millimetres)</li>
                 <li>One mesh you can view, render or use in Grasshopper</li>
               </ul>
             </article>
@@ -297,7 +297,7 @@ export default function StlTo3dmHero() {
           </div>
           <p className={styles.honest}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg>
-            <span>Rhino opens .stl files directly as meshes. Convert here when someone needs a .3dm file, or you want the units stored in it.</span>
+            <span>Rhino opens .stl files directly as meshes. Convert here when someone needs a .3dm file and you don&apos;t have Rhino to save one.</span>
           </p>
         </div>
       </section>
@@ -312,11 +312,11 @@ export default function StlTo3dmHero() {
           <div className={styles.choose}>
             <div>
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span><b>What our 3DM is</b></span>
-              <p>A Rhino 7 file with your STL&apos;s triangles as one mesh object, in millimetres. Good for viewing, rendering, Grasshopper mesh tools and sending a mesh to a Rhino user.</p>
+              <p>A Rhino 7 file with your STL&apos;s triangles as one mesh object. Good for viewing, rendering, Grasshopper mesh tools and sending a mesh to a Rhino user.</p>
             </div>
             <div>
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>STL</span><b>Need editable faces?</b></span>
-              <p>An STL has no NURBS to recover. <Link href="/tools/convert-stl-to-step">STL to STEP</Link> rebuilds flat areas as single faces, which Rhino opens as polysurfaces.</p>
+              <p>An STL has no NURBS to recover. On clean meshes, <Link href="/tools/convert-stl-to-step">STL to STEP</Link> rebuilds flat areas as single faces, which Rhino opens as a polysurface.</p>
             </div>
             <div>
               <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span><b>No Rhino?</b></span>
@@ -372,7 +372,7 @@ export default function StlTo3dmHero() {
                 <tr>
                   <th scope="row">Units</th>
                   <td>Not stored</td>
-                  <td className={styles.hl}>Stored (ours is mm)</td>
+                  <td className={styles.hl}>A model setting; check it after opening</td>
                   <td>Not stored</td>
                 </tr>
                 <tr>
@@ -429,7 +429,7 @@ export default function StlTo3dmHero() {
           </div>
           <p className={styles.unitNote}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg>
-            <span>The file stores millimetres as its model units. If your STL was modelled in inches, scale the mesh by 25.4 in Rhino after opening it.</span>
+            <span>We write the STL&apos;s coordinates unchanged and treat them as millimetres. Check the model units in Rhino after opening. If your STL was modelled in inches, scale the mesh by 25.4.</span>
           </p>
         </div>
       </section>
@@ -448,7 +448,7 @@ export default function StlTo3dmHero() {
           </div>
           <p className={styles.reverseNote}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-            <span>Going the other way? You can also <Link href="/tools/convert-3dm-to-stl">turn 3DM files into STL</Link>. We use the 3DM&apos;s meshes, and tessellate NURBS objects that have none.</span>
+            <span>Going the other way? You can also <Link href="/tools/convert-3dm-to-stl">turn 3DM files into STL</Link>. We use the meshes stored in the 3DM. A NURBS object saved without a render mesh is sampled on a coarse grid, so save with render meshes for a smoother STL.</span>
           </p>
           <div className={styles.hub}>
             <div className={styles.hubCard}>
@@ -516,7 +516,7 @@ export default function StlTo3dmHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to 3DM questions</h2>
             <p>NURBS, Rhino versions, units, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (
@@ -533,7 +533,7 @@ export default function StlTo3dmHero() {
         <div className={home.wrap}>
           <div className={styles.cta}>
             <h2 id="cta-title">Convert your STL file to 3DM</h2>
-            <p>Your STL as a Rhino 7 .3dm mesh in millimetres. {priceSentence}</p>
+            <p>Your STL as one mesh object in a Rhino 7 .3dm. {priceSentence}</p>
             <div className={styles.ctaBtns}>
               <a className={styles.ctaLight} href="#cad-file-converter">Convert STL to 3DM</a>
               <Link className={styles.ctaOutline} href="/tools/3d-cad-file-converter">See all converters</Link>

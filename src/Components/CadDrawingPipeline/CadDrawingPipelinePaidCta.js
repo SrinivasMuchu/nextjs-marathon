@@ -55,10 +55,10 @@ export default function CadDrawingPipelinePaidCta({ initialPrices }) {
           <h3 className={styles.paidCtaProductTitle}>2D Technical Drawing Pipeline</h3>
           <p className={styles.paidCtaProductDesc}>
             Upload your 3D CAD file and receive a complete set of production-ready 2D engineering
-            drawings in under 4 minutes. No CAD expertise required.
+            drawings, usually ready in minutes. No CAD expertise required.
           </p>
           <p className={styles.paidCtaReadyBadge}>
-            <span aria-hidden>⏱</span> Ready in under 4 minutes
+            <span aria-hidden>⏱</span> Usually ready in minutes
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function CadDrawingPipelinePaidCta({ initialPrices }) {
             Generate my 2D drawing — {totalLabel}
           </button>
           <p className={styles.paidCtaFootnote}>
-            Secure upload · Results in &lt;4 min · No subscription required
+            Secure upload · Usually ready in minutes · No subscription required
           </p>
         </div>
       </div>

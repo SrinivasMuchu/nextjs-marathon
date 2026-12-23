@@ -11,7 +11,7 @@ const OUTPUTS = [
   { id: "STL", note: "binary · millimetres" },
   { id: "3MF", note: "one object per part · mm" },
   { id: "OBJ", note: "mesh for rendering" },
-  { id: "PLY", note: "binary mesh" },
+  { id: "PLY", note: "mesh for scan tools" },
   { id: "OFF", note: "plain-text mesh" },
   { id: "IGES", note: "exact · millimetres" },
   { id: "BREP", note: "exact · Open CASCADE" },
@@ -214,7 +214,7 @@ export default function StepToBrepHero() {
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-            <dd>One BREP file in Open CASCADE&apos;s native format: exact solids and surfaces, coordinates in millimetres. One shape, with no names or colours.</dd>
+            <dd>One BREP file in Open CASCADE&apos;s native format: exact solids and surfaces, written as Open CASCADE read your STEP, with no healing or sewing. One shape, with no names or colours.</dd>
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -279,7 +279,7 @@ export default function StepToBrepHero() {
               <li>Exact solids and surfaces</li>
               <li>Faces, edges and vertices: the full boundary representation</li>
               <li>Every solid in its assembled position</li>
-              <li>Coordinates in millimetres</li>
+              <li>The same faces Open CASCADE read from your STEP (nothing is healed or sewn)</li>
             </ul>
           </article>
           <article className={styles.lose}>
@@ -312,8 +312,8 @@ export default function StepToBrepHero() {
             <p>BREP stores the same boundary representation Open CASCADE builds when it reads your STEP: surfaces, edges and vertices, no triangles.</p>
           </div>
           <div>
-            <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>No units, millimetres inside</b></span>
-            <p>A BREP file has no unit field. Our STEP reader works in millimetres, so the coordinates are millimetres.</p>
+            <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>No unit field</b></span>
+            <p>A BREP file has no unit field. Open CASCADE normally converts STEP to millimetres when it reads it, so expect millimetre coordinates, and check one known dimension after loading.</p>
           </div>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>One shape</b></span>
@@ -347,7 +347,7 @@ export default function StepToBrepHero() {
             <tbody>
               <tr><th scope="row">Standard</th><td>ISO 10303</td><td className={styles.hl}>Open CASCADE&apos;s native format</td></tr>
               <tr><th scope="row">Geometry</th><td>Exact solids and surfaces</td><td className={styles.hl}>Exact solids and surfaces</td></tr>
-              <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Not stored (ours is mm)</td></tr>
+              <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Not stored</td></tr>
               <tr><th scope="row">Names, colours and assembly tree</th><td>Yes</td><td className={styles.hl}>No</td></tr>
               <tr><th scope="row">Opens in</th><td>Almost every CAD program</td><td className={styles.hl}>FreeCAD, CadQuery, gmsh, Salome and other OCCT tools</td></tr>
               <tr><th scope="row">Best for</th><td>Exchange between CAD programs</td><td className={styles.hl}>Scripts, meshing and OCCT pipelines</td></tr>
@@ -472,7 +472,7 @@ export default function StepToBrepHero() {
           <h2 className={home.platformTitle} id="faq-title">STEP to BREP questions</h2>
           <p>The format, units, CAD support, meshing, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (

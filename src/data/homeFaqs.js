@@ -3,14 +3,18 @@
  * Used by the visible FAQ and FAQPage JSON-LD so they cannot diverge.
  */
 import {
-  getFreeConversionsPerUser,
+  applyConverterFreePlanText,
+  CONVERTER_FREE_LIMIT_NOTE,
   getLowestPackPerFileLabelFromInfo,
   getSinglePriceLabelFromInfo,
 } from "@/lib/converterPricing";
 import { libraryModelsClaim } from "@/data/publicStats";
 
-export function freeAnswer({ freeCount, singleLabel, perFileLabel, drawingLabel }) {
-  const count = freeCount || 2;
+/**
+ * "Is Marathon OS free?" answer. Written for the default plan (first 2 free) and
+ * rewritten by applyConverterFreePlanText to the admin's active plan.
+ */
+export function freeAnswer({ pricingInfo = null, singleLabel, perFileLabel, drawingLabel }) {
   const after = singleLabel ? `${singleLabel} or 1 credit per file` : "1 credit per file";
   const pack = perFileLabel
     ? `credit packs bring it down to ${perFileLabel} per file and credits never expire`
@@ -18,7 +22,10 @@ export function freeAnswer({ freeCount, singleLabel, perFileLabel, drawingLabel 
   const drawing = drawingLabel
     ? `STEP to 2D drawing sets cost ${drawingLabel} each`
     : "STEP to 2D drawing sets are priced per set";
-  return `First ${count} file${count === 1 ? "" : "s"} free, any size up to 300 MB. After that, ${after}. Prices include tax, you pay only when you click Download, ${pack}. The 3D viewers are free, and ${drawing}.`;
+  return applyConverterFreePlanText(
+    `First 2 files free, any size up to 300 MB. ${CONVERTER_FREE_LIMIT_NOTE} After that, ${after}. Prices include tax, you pay only when you click Download, ${pack}. The 3D viewers are free, and ${drawing}.`,
+    pricingInfo,
+  );
 }
 
 export function drawingAnswer(drawingLabel) {
@@ -33,7 +40,6 @@ export function drawingAnswer(drawingLabel) {
 export function buildHomeFaqItems({ converterInfo = null, drawingLabel = "" } = {}) {
   const singleLabel = converterInfo ? getSinglePriceLabelFromInfo(converterInfo) : "";
   const perFileLabel = converterInfo ? getLowestPackPerFileLabelFromInfo(converterInfo) : "";
-  const freeCount = converterInfo ? getFreeConversionsPerUser(converterInfo) : 2;
 
   return [
     {
@@ -43,7 +49,7 @@ export function buildHomeFaqItems({ converterInfo = null, drawingLabel = "" } = 
     },
     {
       question: "Is Marathon OS free?",
-      answer: freeAnswer({ freeCount, singleLabel, perFileLabel, drawingLabel }),
+      answer: freeAnswer({ pricingInfo: converterInfo, singleLabel, perFileLabel, drawingLabel }),
     },
     {
       question: "Which CAD file formats can I convert?",

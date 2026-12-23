@@ -1,8 +1,11 @@
-import IndustryCadViewer from '@/Components/IndustryDesigns/IndustryCadViewer';
+import dynamic from 'next/dynamic';
+
+// three.js viewer: only needed with ?fileId, so keep it out of the listing page bundle.
+const IndustryCadViewer = dynamic(() => import('@/Components/IndustryDesigns/IndustryCadViewer'));
 import Library from '@/Components/Library/Library';
-import { ASSET_PREFIX_URL, BASE_URL } from '@/config';
+import { ASSET_PREFIX_URL } from '@/config';
 import React from 'react';
-import axios from 'axios';
+import { fetchLibraryCategories } from '@/lib/libraryFetch';
 import { permanentRedirect } from 'next/navigation';
 import {
   resolveCategorySlugToName,
@@ -31,8 +34,8 @@ export async function generateMetadata({ params, searchParams }) {
     };
   }
 
-  const categoriesRes = await axios.get(`${BASE_URL}/v1/cad/get-categories`, { cache: 'no-store' }).catch(() => ({ data: {} }));
-  const categories = categoriesRes.data?.data || [];
+  // Throws on a backend error instead of rendering the page with the wrong title.
+  const categories = await fetchLibraryCategories();
   const categoryName = resolveCategorySlugToName(industry_design, categories);
   const tagSlug = normalizeLibraryTagSlug(library_design);
   if (!tagSlug) {
@@ -50,7 +53,7 @@ export async function generateMetadata({ params, searchParams }) {
 
   const pageNum = parseInt(searchParams?.page, 10) || 1;
   const title = categoryName && tagLabel
-    ? `${tagLabel} in ${categoryName} CAD Models | STEP, STL, IGES | Marathon OS${pageNum > 1 ? ` - Page ${pageNum}` : ''}`
+    ? `${tagLabel} in ${categoryName} 3D CAD Models | Marathon OS${pageNum > 1 ? ` - Page ${pageNum}` : ''}`
     : [categoryName, tagLabel].filter(Boolean).join(' – ') + ' – Library | Marathon OS';
 
   const path = getLibraryPath({ categoryName: categoryName || undefined, tagName: tagSlug || undefined });
@@ -90,8 +93,8 @@ export default async function LibraryTwoSegmentPage({ params, searchParams }) {
     return <IndustryCadViewer designId={params} type="library" />;
   }
 
-  const categoriesRes = await axios.get(`${BASE_URL}/v1/cad/get-categories`, { cache: 'no-store' }).catch(() => ({ data: {} }));
-  const categories = categoriesRes.data?.data || [];
+  // Throws on a backend error instead of rendering the page with the wrong title.
+  const categories = await fetchLibraryCategories();
   const categoryName = resolveCategorySlugToName(industry_design, categories);
   const tagSlug = normalizeLibraryTagSlug(library_design);
   if (!tagSlug) {

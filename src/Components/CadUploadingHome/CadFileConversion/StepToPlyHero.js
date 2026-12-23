@@ -11,7 +11,7 @@ const OUTPUTS = [
   { id: "STL", note: "binary · millimetres" },
   { id: "3MF", note: "one object per part · mm" },
   { id: "OBJ", note: "mesh for rendering" },
-  { id: "PLY", note: "binary mesh" },
+  { id: "PLY", note: "mesh for scan tools" },
   { id: "OFF", note: "plain-text mesh" },
   { id: "IGES", note: "exact · millimetres" },
   { id: "BREP", note: "exact · Open CASCADE" },
@@ -102,7 +102,7 @@ function StepViz() {
       <text x="118" y="172" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="17" fontWeight="800" fill="#fff">STEP</text>
       <text x="118" y="190" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="13" fontWeight="500" fill="#E3D5FF">exact B-rep · true circle</text>
       <text x="442" y="172" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="17" fontWeight="800" fill="#fff">PLY</text>
-      <text x="442" y="190" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="13" fontWeight="500" fill="#E3D5FF">triangle mesh · binary</text>
+      <text x="442" y="190" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontSize="13" fontWeight="500" fill="#E3D5FF">triangle mesh · no colours</text>
     </svg>
   );
 }
@@ -129,7 +129,7 @@ export default function StepToPlyHero() {
             Convert STEP or STP to PLY <span>online</span>
           </h1>
           <p className={`${home.lede} ${styles.lede}`}>
-            Upload a .step or .stp file and download one binary PLY mesh in millimetres, ready for MeshLab, CloudCompare or Open3D.{" "}
+            Upload a .step or .stp file and download one PLY triangle mesh in millimetres, ready for MeshLab, CloudCompare or Open3D.{" "}
             <span className={styles.price}>{priceSentence}</span>
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function StepToPlyHero() {
             <h2>STEP to PLY converter</h2>
             <span className={`${home.secure} ${styles.hideNarrow}`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
-              Binary .ply
+              Mesh · no colours
             </span>
           </div>
           <div className={styles.route}>
@@ -170,7 +170,7 @@ export default function StepToPlyHero() {
                     <option key={option.id} value={option.id}>{option.id}</option>
                   ))}
                 </select>
-                <small>binary mesh</small>
+                <small>triangle mesh · mm</small>
               </div>
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function StepToPlyHero() {
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
-              Binary PLY in millimetres
+              PLY in millimetres
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg>
@@ -211,7 +211,7 @@ export default function StepToPlyHero() {
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-            <dd>One binary PLY file (little-endian): a single triangle mesh in millimetres, meshed at a 0.15 mm chord tolerance. No colours.</dd>
+            <dd>One PLY file: a single triangle mesh in millimetres, meshed at a 0.15 mm chord tolerance. No colours.</dd>
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -232,7 +232,7 @@ export default function StepToPlyHero() {
           <h2 className={home.platformTitle} id="how-title">STEP to PLY in <span className={home.grad}>four steps</span></h2>
         </div>
         <div className={styles.answer}>
-          <p><b>To convert STEP or STP to PLY,</b> sign in, upload your .step or .stp file above and download the .ply. You get one binary triangle mesh in millimetres that MeshLab, CloudCompare, Open3D and Blender open. STP to PLY works the same way.</p>
+          <p><b>To convert STEP or STP to PLY,</b> sign in, upload your .step or .stp file above and download the .ply. You get one triangle mesh in millimetres that MeshLab, CloudCompare, Open3D and Blender open. STP to PLY works the same way.</p>
         </div>
         <ol className={styles.steps}>
           <li>
@@ -243,12 +243,12 @@ export default function StepToPlyHero() {
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg></span>
             <h3>Convert</h3>
-            <p>Every face is meshed into triangles at a 0.15 mm chord tolerance.</p>
+            <p>Each face is meshed into triangles at a 0.15 mm chord tolerance.</p>
           </li>
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span>
             <h3>Download</h3>
-            <p>We email you when the PLY is ready. Download one binary .ply.</p>
+            <p>We email you when the PLY is ready. Download one .ply file.</p>
           </li>
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span>
@@ -276,7 +276,7 @@ export default function StepToPlyHero() {
               <li>The outer shape of every solid</li>
               <li>Every part in its assembled position</li>
               <li>Coordinates in millimetres</li>
-              <li>Vertices and triangle faces, in compact binary</li>
+              <li>Vertex positions and triangle faces</li>
             </ul>
           </article>
           <article className={styles.lose}>
@@ -311,7 +311,7 @@ export default function StepToPlyHero() {
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 82.4,19.5 94.2,24 104.5,31.1 112.8,40.5 118.6,51.6 121.6,63.7 121.6,76.3 118.6,88.4 112.8,99.5 104.5,108.9 94.2,116 82.4,120.5 70,122 57.6,120.5 45.8,116 35.5,108.9 27.2,99.5 21.4,88.4 18.4,76.3 18.4,63.7 21.4,51.6 27.2,40.5 35.5,31.1 45.8,24 57.6,19.5" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 26 segments<small>a hole on a NIST test part at our setting</small></figcaption>
+              <figcaption>About 26 segments<small>medium tolerance</small></figcaption>
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 75.1,18.3 80.1,19 85.1,20.2 89.9,22 94.5,24.1 98.9,26.8 103,29.8 106.8,33.2 110.2,37 113.2,41.1 115.9,45.5 118,50.1 119.8,54.9 121,59.9 121.7,64.9 122,70 121.7,75.1 121,80.1 119.8,85.1 118,89.9 115.9,94.5 113.2,98.9 110.2,103 106.8,106.8 103,110.2 98.9,113.2 94.5,115.9 89.9,118 85.1,119.8 80.1,121 75.1,121.7 70,122 64.9,121.7 59.9,121 54.9,119.8 50.1,118 45.5,115.9 41.1,113.2 37,110.2 33.2,106.8 29.8,103 26.8,98.9 24.1,94.5 22,89.9 20.2,85.1 19,80.1 18.3,75.1 18,70 18.3,64.9 19,59.9 20.2,54.9 22,50.1 24.1,45.5 26.8,41.1 29.8,37 33.2,33.2 37,29.8 41.1,26.8 45.5,24.1 50.1,22 54.9,20.2 59.9,19 64.9,18.3" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -319,8 +319,8 @@ export default function StepToPlyHero() {
             </figure>
           </div>
           <div>
-            <h3>One setting for every file</h3>
-            <p>We mesh every STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, the same setting we use for STL. There are no quality presets. A part that won&apos;t mesh at that setting is re-meshed slightly coarser.</p>
+            <h3>One setting, no presets</h3>
+            <p>We mesh the STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, the same setting we use for STL. There are no quality presets. If any face won&apos;t mesh at that setting, the whole model is meshed again slightly coarser, and zero-area triangles are dropped before the PLY is written. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles.</p>
             <div className={styles.terms}>
               <div className={styles.term}>
                 <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A72 72 0 0 1 110 62" fill="none" stroke="#6A2BE0" strokeWidth="2.2" /><line x1="10" y1="62" x2="110" y2="62" stroke="#2B4C9B" strokeWidth="2.2" /><line x1="60" y1="62" x2="60" y2="43" stroke="#1E7A3B" strokeWidth="1.8" strokeDasharray="3 2" /><path d="M56 47 L60 42 L64 47" fill="none" stroke="#1E7A3B" strokeWidth="1.6" /><circle cx="10" cy="62" r="2.6" fill="#2B4C9B" /><circle cx="110" cy="62" r="2.6" fill="#2B4C9B" /></svg>
@@ -339,8 +339,8 @@ export default function StepToPlyHero() {
             <span>Load the PLY and your scan in CloudCompare, align them and compute cloud-to-mesh distances.</span>
           </div>
           <div>
-            <b>Need ASCII PLY?</b>
-            <span>Open the binary PLY in MeshLab and export it with Binary encoding turned off.</span>
+            <b>Need binary or ASCII?</b>
+            <span>There&apos;s no encoding option here. MeshLab can export the file again as binary or ASCII: use the Binary encoding box.</span>
           </div>
           <div>
             <b>Need points, not a mesh?</b>
@@ -372,7 +372,7 @@ export default function StepToPlyHero() {
               <tr><th scope="row">Geometry</th><td>Exact surfaces and solids</td><td className={styles.hl}>Vertices and faces</td><td>Triangles only</td></tr>
               <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Not stored (ours is mm)</td><td>Not stored</td></tr>
               <tr><th scope="row">Colour</th><td>Colours</td><td className={styles.hl}>Per-vertex colour possible (ours has none)</td><td>None</td></tr>
-              <tr><th scope="row">Storage</th><td>Text</td><td className={styles.hl}>Binary or ASCII (ours is binary)</td><td>Binary or ASCII</td></tr>
+              <tr><th scope="row">Storage</th><td>Text</td><td className={styles.hl}>Binary or ASCII</td><td>Binary or ASCII</td></tr>
               <tr><th scope="row">Best for</th><td>Design, CNC and suppliers</td><td className={styles.hl}>Scans, point clouds and research</td><td>3D printing</td></tr>
             </tbody>
           </table>
@@ -413,7 +413,7 @@ export default function StepToPlyHero() {
         </div>
         <p className={styles.unitNote}>
           <InfoIcon />
-          <span>Our PLY is binary little-endian, with vertex positions and triangles and no colours or normals. Coordinates are in millimetres.</span>
+          <span>Our PLY holds vertex positions and triangles, with no colours. Coordinates are in millimetres, and every part of an assembly sits in its assembled position in one mesh.</span>
         </p>
       </div>
     </section>
@@ -432,7 +432,7 @@ export default function StepToPlyHero() {
         </div>
         <p className={styles.reverseNote}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-          <span>Going the other way? We also convert in <Link href="/tools/convert-ply-to-step">the reverse direction (PLY → STEP)</Link>. It rebuilds a STEP file from the mesh, with flat areas merged into single faces. Curved areas may stay faceted, and there&apos;s no feature tree.</span>
+          <span>Going the other way? We also convert in <Link href="/tools/convert-ply-to-step">the reverse direction (PLY → STEP)</Link>. It rebuilds a STEP file from the mesh, turning flat areas into single faces where it can. Curved areas may stay faceted, and there&apos;s no feature tree.</span>
         </p>
         <div className={styles.hub}>
           <div className={styles.hubCard}>
@@ -500,7 +500,7 @@ export default function StepToPlyHero() {
           <h2 className={home.platformTitle} id="faq-title">STEP to PLY questions</h2>
           <p>Binary or ASCII, scans, units, mesh quality, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (
@@ -526,7 +526,7 @@ export default function StepToPlyHero() {
       <div className={home.wrap}>
         <div className={styles.cta}>
           <h2 id="cta-title">Convert your STEP file to PLY</h2>
-          <p>One binary PLY mesh in millimetres, ready for MeshLab, CloudCompare and Open3D. {priceSentence}</p>
+          <p>One PLY mesh in millimetres, ready for MeshLab, CloudCompare and Open3D. {priceSentence}</p>
           <div className={styles.ctaBtns}>
             <a className={styles.ctaLight} href="#cad-file-converter">Convert STEP to PLY</a>
             <Link className={styles.ctaOutline} href="/tools/3d-cad-file-converter">See all converters</Link>

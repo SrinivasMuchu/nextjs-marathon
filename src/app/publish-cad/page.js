@@ -1,9 +1,9 @@
 import { ASSET_PREFIX_URL } from '@/config';
 
 export const metadata = {
-  title: "Upload Your CAD Designs | Inspire, Share, and Collaborate | Marathon-OS",
+  title: "Publish & Sell Your CAD Designs | Marathon OS",
   description:
-    "Easily upload and share your CAD designs. Showcase your work, connect with like-minded professionals, and get regular updates on how your designs are performing. Be a part of the growing community of engineers and makers on Marathon-OS.",
+    "Upload your CAD designs to the Marathon OS library. Each upload is reviewed before going live; set a price and keep 90% of every sale.",
   openGraph: {
     url: "/publish-cad",
     images: [

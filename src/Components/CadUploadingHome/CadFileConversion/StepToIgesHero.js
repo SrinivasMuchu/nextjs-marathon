@@ -11,7 +11,7 @@ const OUTPUTS = [
   { id: "STL", note: "binary · millimetres" },
   { id: "3MF", note: "one object per part · mm" },
   { id: "OBJ", note: "mesh for rendering" },
-  { id: "PLY", note: "binary mesh" },
+  { id: "PLY", note: "mesh for scan tools" },
   { id: "OFF", note: "plain-text mesh" },
   { id: "IGES", note: "exact · millimetres" },
   { id: "BREP", note: "exact · Open CASCADE" },
@@ -207,7 +207,7 @@ export default function StepToIgesHero() {
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt>
-            <dd>One IGES file with exact curves and surfaces in millimetres. Closed solids can come out as IGES B-rep solids; if they don&apos;t pass our read-back check, you get trimmed surfaces.</dd>
+            <dd>One IGES file with exact curves and surfaces in millimetres. Closed solids can come out as IGES B-rep solids; if that file would lose a face or solid, you get trimmed surfaces.</dd>
           </div>
           <div>
             <dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt>
@@ -272,7 +272,7 @@ export default function StepToIgesHero() {
               <li>Exact curves and surfaces</li>
               <li>Dimensions in millimetres, with the unit stored</li>
               <li>Every part in its assembled position</li>
-              <li>Closed solids as IGES B-rep solids, when they pass our read-back check</li>
+              <li>Closed solids as IGES B-rep solids, when the written file checks out with its solids and faces</li>
             </ul>
           </article>
           <article className={styles.lose}>
@@ -301,11 +301,11 @@ export default function StepToIgesHero() {
         <div className={styles.choose}>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>IGES</span><b>Solids (B-rep mode)</b></span>
-            <p>Closed solids can be written as IGES type 186 solids, after a read-back check that the solids survive. Programs that read B-rep IGES open them as solids.</p>
+            <p>Closed solids can be written as IGES type 186 solids (B-rep faces 510/514), but only if that file keeps every face and solid of your model. Programs that read B-rep IGES open them as solids.</p>
           </div>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>IGES</span><b>Trimmed surfaces</b></span>
-            <p>If the STEP holds surfaces, or the read-back would lose a face or solid, you get type 144 trimmed surfaces. Knit or sew them into a solid in your CAD program.</p>
+            <p>We check the written IGES for its solids (type 186) and faces. If the STEP holds surfaces, or that check fails, you get type 144 trimmed surfaces. Knit or sew them into a solid in your CAD program.</p>
           </div>
           <div>
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>STEP</span><b>Prefer STEP when you can</b></span>
@@ -314,7 +314,7 @@ export default function StepToIgesHero() {
         </div>
         <p className={styles.unitNote}>
           <InfoIcon />
-          <span>Both paths write millimetres and keep the geometry exact. We don&apos;t sew or heal faces before writing, so the IGES has the same faces as your STEP. Open the file in the receiving program to see whether it arrived as solids or surfaces.</span>
+          <span>Both paths write millimetres and keep the geometry exact. We don&apos;t sew or heal faces before writing, so faces arrive as they are in your STEP. Open the file in the receiving program to see whether it arrived as solids or surfaces.</span>
         </p>
       </div>
     </section>
@@ -463,7 +463,7 @@ export default function StepToIgesHero() {
           <h2 className={home.platformTitle} id="faq-title">STEP to IGES questions</h2>
           <p>Solids or surfaces, units, suppliers, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (

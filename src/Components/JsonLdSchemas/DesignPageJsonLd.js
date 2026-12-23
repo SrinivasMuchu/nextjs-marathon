@@ -12,7 +12,10 @@ function ProductStructuredData({
   const productName = designData?.page_title || "CAD Design";
   const description = designData?.page_description || "3D CAD design file available for download";
   const mpn = designData?._id || "";
-  const brandName = "Marathon";
+  // Designs are uploaded by creators; name them rather than claiming Marathon made it.
+  const creatorName = String(designData?.fullname || designData?.username || "").trim();
+  const isPaid = Number(designData?.price) > 0;
+  const isDownloadable = designData?.is_downloadable !== false;
   
   // Generate image URLs from the carousel views
   const imageUrls = [
@@ -24,19 +27,11 @@ function ProductStructuredData({
     `${DESIGN_GLB_PREFIX_URL}${designData._id}/sprite_60_30.webp`
   ];
 
-  // Generate download URL based on type
-  const downloadUrl = type 
-    ? `/library/${design}/${designData._id}.${designData.file_type || 'step'}`
-    : `/industry/${design.industry}/${design.part}/${design.design}/${designData._id}.${designData.file_type || 'step'}`;
-
-  // Generate STEP file URL
-  const stepFileUrl = type
-    ? `/library/${design}/${designData._id}.${designData.file_type || 'step'}`
-    : `/industry/${design.industry}/${design.part}/${design.design}/${designData._id}.${designData.file_type || 'step'}`;
-
+  // One indexable URL per design: industry design pages are canonicalised to /library/<route>.
+  // The file itself has no public URL (download needs sign-in), so offers point at the page.
   const pageUrl = type
     ? `${SITE_URL}/library/${design?.industry_design || design}`
-    : `${SITE_URL}/industry/${design.industry}/${design.part}/${design.design_id}`;
+    : `${SITE_URL}/library/${design.design}`;
 
   const imageObjects = buildImageObjectSchemas(imageUrls, productName).map((img, index) => ({
     ...img,
@@ -148,45 +143,38 @@ function ProductStructuredData({
         "image": imageUrls,
         "primaryImageOfPage": { "@id": "#primary-image" },
         "mpn": mpn,
-        "brand": {
-          "@type": "Brand",
-          "name": brandName
-        },
+        ...(creatorName && { "brand": { "@type": "Brand", "name": creatorName } }),
         "additionalProperty": additionalProperties,
         "subjectOf": { "@id": "#cadModel" },
-        "offers": {
-          "@type": "Offer",
-          "price": designData?.is_downloadable === false
-            ? undefined
-            : (Number(designData?.price) > 0
-              ? Number(designData.price).toFixed(2)
-              : "0.00"),
-          "priceCurrency": designData?.currency || "USD",
-          "availability": designData?.is_downloadable === false
-            ? "https://schema.org/PreOrder"
-            : "https://schema.org/InStock",
-          "url": downloadUrl
-        }
+        // No Offer when the file can't be downloaded (a price-less Offer is invalid).
+        ...(isDownloadable && {
+          "offers": {
+            "@type": "Offer",
+            "price": isPaid ? Number(designData.price).toFixed(2) : "0.00",
+            "priceCurrency": designData?.currency || "USD",
+            "availability": "https://schema.org/InStock",
+            "url": pageUrl
+          }
+        })
       },
       {
         "@type": "3DModel",
         "@id": "#cadModel",
         "name": `${productName} – ${normalizedFileType.toUpperCase()} file`,
         "thumbnailUrl": imageUrls[0],
-        "encoding": {
-          "@type": "MediaObject",
-          "contentUrl": stepFileUrl,
-          "encodingFormat": `model/${normalizedFileType}`
-        },
+        "encodingFormat": `model/${normalizedFileType}`,
         "additionalProperty": additionalProperties,
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "#product" }
+        // Use is governed by the site Terms (non-transferable licence, no redistribution).
+        "license": `${SITE_URL}/terms-and-conditions`,
+        ...(creatorName && { "creator": { "@type": "Person", "name": creatorName } })
       },
       {
         "@type": "WebPage",
         "@id": pageUrl,
         "url": pageUrl,
-        "name": `${productName} – free ${normalizedFileType.toUpperCase()} download`,
+        "name": isDownloadable && !isPaid
+          ? `${productName} – free ${normalizedFileType.toUpperCase()} download`
+          : `${productName} – ${normalizedFileType.toUpperCase()} CAD model`,
         "primaryImageOfPage": { "@id": "#primary-image" },
         "about": { "@id": "#product" }
       },

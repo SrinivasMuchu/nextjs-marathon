@@ -1,6 +1,9 @@
 import LibraryTagsPage from '@/Components/Library/LibraryTagsPage';
 import { ASSET_PREFIX_URL } from '@/config';
 
+// Rebuild hourly; without this the page would be frozen at build-time content.
+export const revalidate = 3600;
+
 const BASE_URL = 'https://marathon-os.com';
 const CANONICAL_PATH = '/library/tags';
 

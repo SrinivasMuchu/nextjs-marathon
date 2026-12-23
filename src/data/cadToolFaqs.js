@@ -6,6 +6,7 @@
 import { getUniquePairPage } from '@/data/converterPairUniquePages'
 import { THREE_MF_PAIR_FAQS } from '@/data/threeMfPairFaqs'
 import { getUniqueViewerPage } from '@/data/viewerUniquePages'
+import { applyConverterFreePlanText } from '@/lib/converterPricing'
 
 function parseConversionParams(conversionParams) {
   if (!conversionParams || typeof conversionParams !== 'string') return { from: '', to: '' };
@@ -80,7 +81,7 @@ const STEP_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to 3DM?',
@@ -92,7 +93,7 @@ const STEP_TO_3DM_FAQS = [
   },
   {
     question: 'What units does the 3DM use?',
-    answer: "Millimetres, stored as the file's model units.",
+    answer: "Coordinates are written in millimetres. The converter doesn't set the file's unit setting itself, so if the part opens at the wrong size in Rhino, set the document's model units to millimetres.",
   },
   {
     question: 'Can I edit the mesh in Rhino?',
@@ -104,11 +105,11 @@ const STEP_TO_3DM_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every file is meshed at the same setting: a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets, and a part that won't mesh at that setting is re-meshed slightly coarser. Need a finer mesh? Export from your CAD program at a smaller deviation.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again slightly coarser; if that mesher fails, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles. The quality report names the setting that ran. Need a finer mesh? Export from your CAD program at a smaller deviation.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
+    answer: 'Yes. Your conversion comes with a free quality report (PDF) with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
   },
   {
     question: 'Which STEP versions are supported?',
@@ -119,12 +120,8 @@ const STEP_TO_3DM_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to 3DM conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
@@ -135,7 +132,7 @@ const STEP_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to 3MF?',
@@ -143,11 +140,11 @@ const STEP_TO_3MF_FAQS = [
   },
   {
     question: 'Will each part be a separate object?',
-    answer: 'Yes. Each solid in the STEP becomes its own object in the 3MF, in its assembled position, so you can arrange or assign filaments per part. Loose surfaces in the STEP come through as a separate object.',
+    answer: 'Yes. Each solid in the STEP becomes its own object in the 3MF, in its assembled position, so you can arrange or assign filaments per part. Large, mostly flat-faced STEP files come through as one uncoloured object instead. Solids are written; loose surfaces may be left out.',
   },
   {
     question: 'Will colours carry over?',
-    answer: "They can. When the STEP has colours, each part can take its STEP colour as a 3MF display colour, one colour per part, and parts coloured face by face take their first face's colour. Check them in your slicer before you print. If our part-by-part writer can't process the file, you get one uncoloured object named after the file.",
+    answer: "They can. When the STEP has colours, each part can take its STEP colour as a 3MF display colour, one colour per part, and parts coloured face by face take their first face's colour. Check them in your slicer before you print. If the STEP is large and mostly flat-faced, or our part-by-part writer can't process the file, you get one uncoloured object named after the file.",
   },
   {
     question: 'Does the 3MF keep units?',
@@ -167,11 +164,11 @@ const STEP_TO_3MF_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every file is meshed at the same setting: a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets, and a part that won't mesh at that setting is re-meshed slightly coarser. Need a finer mesh? Export from your CAD program at a smaller deviation.",
+    answer: "Each part is meshed at a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets, and a part that won't mesh at that setting is re-meshed slightly coarser. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles. The quality report names the setting that ran. Need a finer mesh? Export from your CAD program at a smaller deviation.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: "Yes. Every conversion comes with a free quality report with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether each object is watertight and the number of bodies. If your STEP holds loose surfaces, also check the object list in your slicer: they come through as a separate object that isn't a solid.",
+    answer: "Yes. Your conversion comes with a free quality report (PDF) with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh as a whole is watertight and the number of bodies. If your STEP holds loose surfaces, also check the object list in your slicer: they may be left out.",
   },
   {
     question: 'Which STEP versions are supported?',
@@ -182,12 +179,8 @@ const STEP_TO_3MF_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to 3MF conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
@@ -202,7 +195,7 @@ const STEP_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to BREP?',
@@ -214,11 +207,11 @@ const STEP_TO_BREP_FAQS = [
   },
   {
     question: 'What units does the BREP use?',
-    answer: 'BREP has no unit field. Our STEP reader works in millimetres, so the coordinates are millimetres.',
+    answer: 'BREP has no unit field. Open CASCADE normally converts STEP to millimetres when it reads it, so expect millimetre coordinates, and check one known dimension after loading.',
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including the number of solids and faces, whether the solids are closed and whether the volume matches the STEP.',
+    answer: 'Yes. Your conversion comes with a free quality report (PDF) with 11 checks, including whether the source and output B-rep are valid, the number of solids, a face count match, a bounding-box match with the STEP and whether surface types are preserved. Nothing is healed or sewn, so the report shows the shape as Open CASCADE read it.',
   },
   {
     question: 'Can SolidWorks or Fusion open a BREP file?',
@@ -249,12 +242,8 @@ const STEP_TO_BREP_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to BREP conversion take?',
-    answer: 'It depends on the part. Large assemblies can take a while, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
@@ -265,7 +254,7 @@ const STEP_TO_IGES_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to IGES converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to IGES?',
@@ -277,7 +266,7 @@ const STEP_TO_IGES_FAQS = [
   },
   {
     question: 'Will the IGES open as a solid?',
-    answer: 'It can. Closed solids are written in IGES B-rep mode (entity type 186) when they pass our read-back check, and programs that read that mode open them as solids. If the check would lose a solid or too many faces, or the STEP holds surfaces, you get trimmed surfaces (type 144) to knit in your CAD program. Open the file to see which you got.',
+    answer: 'It can. Closed solids are written in IGES B-rep mode (entity type 186), and programs that read that mode open them as solids. We check the written file for its solids (type 186) and faces. If that check fails, or the STEP holds surfaces, you get trimmed surfaces (type 144) to knit in your CAD program. Open the file to see which you got.',
   },
   {
     question: 'Does STEP to IGES lose geometry?',
@@ -285,11 +274,11 @@ const STEP_TO_IGES_FAQS = [
   },
   {
     question: 'What units does the IGES use?',
-    answer: 'Millimetres, stored in the file.',
+    answer: 'Millimetres. The IGES header is written with the unit set to MM.',
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including the number of solids and faces, whether the solids are closed and whether the volume matches the STEP.',
+    answer: 'Yes. Your conversion comes with a free quality report (PDF) with 11 checks, including whether the source and output B-rep are valid, the number of solids, a face count match, a bounding-box match with the STEP and whether surface types are preserved.',
   },
   {
     question: 'Should I send a supplier STEP or IGES?',
@@ -304,6 +293,10 @@ const STEP_TO_IGES_FAQS = [
     answer: 'Yes. Our IGES to STEP conversion keeps the geometry exact.',
   },
   {
+    question: 'Are faces healed or sewn before the IGES is written?',
+    answer: 'No. Faces are written as they are in your STEP, without sewing or repair. If the STEP has gaps between faces, close them in your CAD program after import.',
+  },
+  {
     question: 'Which STEP versions are supported?',
     answer: 'STEP files from any CAD program that writes AP203, AP214 or AP242, as .step or .stp, up to 300 MB.',
   },
@@ -312,12 +305,8 @@ const STEP_TO_IGES_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to IGES conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
@@ -332,7 +321,7 @@ const STEP_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to OFF?',
@@ -352,11 +341,11 @@ const STEP_TO_OFF_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every file is meshed at the same setting: a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets, and a part that won't mesh at that setting is re-meshed slightly coarser. Need a finer mesh? Export from your CAD program at a smaller deviation.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again slightly coarser, and zero-area triangles are dropped. Most STEP files are meshed without a triangle limit; if that mesher fails, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
+    answer: 'Yes. Your conversion comes with a free quality report (PDF) with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
   },
   {
     question: 'Will the assembly stay in separate parts?',
@@ -371,31 +360,27 @@ const STEP_TO_OFF_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to OFF conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
 const STEP_TO_PLY_FAQS = [
   {
     question: 'How do I convert a STEP file to PLY?',
-    answer: 'Upload your .step or .stp file to the converter at the top of this page and download one binary PLY mesh in millimetres. You can also open the STEP in FreeCAD, which is free, and export PLY there. Marathon OS is the paid route if you only have the STEP: first 2 files free, then {{price}}1 credit per file.',
+    answer: 'Upload your .step or .stp file to the converter at the top of this page and download one PLY triangle mesh in millimetres. You can also open the STEP in FreeCAD, which is free, and export PLY there. Marathon OS is the paid route if you only have the STEP: first 2 files free, then {{price}}1 credit per file.',
   },
   {
     question: 'Is the Marathon OS STEP to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STP to PLY?',
     answer: 'Yes. .stp is the short extension for STEP; both convert the same way.',
   },
   {
-    question: 'Is the PLY binary or ASCII?',
-    answer: 'Binary, little-endian: the compact form MeshLab, CloudCompare and Open3D read. If you need ASCII, open it in MeshLab and export with Binary encoding turned off.',
+    question: 'Can I choose binary or ASCII PLY?',
+    answer: "Not in the converter: there's no encoding option. MeshLab, CloudCompare and Open3D read both. If you need one in particular, open the file in MeshLab and export it again with the Binary encoding box set the way you want.",
   },
   {
     question: 'Does the PLY include colours?',
@@ -411,11 +396,11 @@ const STEP_TO_PLY_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every file is meshed at the same setting: a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets, and a part that won't mesh at that setting is re-meshed slightly coarser. Need a finer mesh? Export from your CAD program at a smaller deviation.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP to STL converter. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again slightly coarser; if that mesher fails, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles. The quality report names the setting that ran. For a scan comparison, a finer export from your CAD program gives smaller deviations.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
+    answer: 'Yes. Your conversion comes with a free quality report (PDF) with 12 checks, including the mesh setting used, the triangle count, a bounding-box match with the STEP, the surface-area ratio, missing area, whether the mesh is watertight and the number of bodies.',
   },
   {
     question: 'Will the assembly stay in separate parts?',
@@ -430,12 +415,8 @@ const STEP_TO_PLY_FAQS = [
     answer: 'To upload your own file, sign in with Google or an emailed code. The sample file works without signing in.',
   },
   {
-    question: 'How long does a STEP to PLY conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes, and we email you when the file is ready.',
-  },
-  {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design. See the Privacy Policy.",
   },
 ];
 
@@ -446,7 +427,7 @@ const STEP_TO_STL_FAQS = [
   },
   {
     question: 'Is the Marathon OS STEP to STL converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download, credits never expire and the quality report is free.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download, credits never expire and the quality report is free.',
   },
   {
     question: 'Can I convert STP to STL?',
@@ -454,11 +435,11 @@ const STEP_TO_STL_FAQS = [
   },
   {
     question: 'Why do round holes come out faceted when I convert STEP to STL?',
-    answer: 'STL stores only flat triangles, so every curve becomes a chain of short straight edges. Our converter uses a 0.15 mm chord tolerance; on three public NIST test parts, holes came out with about 25-28 segments and at most 0.087 mm from the STEP. For smoother holes, export from CAD with a 0.01-0.03 mm deviation and a 5-10° angle.',
+    answer: 'STL stores only flat triangles, so every curve becomes a chain of short straight edges. Our converter uses a 0.15 mm chord tolerance and about 29° between triangles, so small holes get fewer segments than large ones. For smoother holes, export from CAD with a 0.01-0.03 mm deviation and a 5-10° angle.',
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: 'Every file is meshed at the same setting: a 0.15 mm chord tolerance and about 29° between neighbouring triangles. There are no quality presets. Need a finer mesh for resin prints or small holes? Export the STL from your CAD program with the settings in the export guide on this page.',
+    answer: 'A 0.15 mm chord tolerance and about 29° between neighbouring triangles, with no quality presets. If any face won\'t mesh, the whole model is meshed again at the next coarser setting: 0.2 and then 0.25 mm at the same angle, then 0.5 and 1.0 mm at a wider angle. If the mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles. The quality report names the setting that ran. Need a finer mesh for resin prints or small holes? Export the STL from your CAD program with the settings in the export guide on this page.',
   },
   {
     question: 'Does converting STEP to STL lose quality?',
@@ -493,10 +474,6 @@ const STEP_TO_STL_FAQS = [
     answer: 'Binary, the compact form every slicer reads. A binary STL is four to five times smaller than the same mesh written as ASCII.',
   },
   {
-    question: 'How long does a STEP to STL conversion take?',
-    answer: 'It depends on the part. Large assemblies can take several minutes. We email you when the file is ready.',
-  },
-  {
     question: 'Should I use 3MF instead of STL?',
     answer: '3MF stores units, colours and multiple named objects, and PrusaSlicer, Bambu Studio, OrcaSlicer and Cura all read it. Convert STEP to 3MF when your slicer supports it. STL is still the safest choice when a print service or older software asks for a mesh.',
   },
@@ -506,7 +483,7 @@ const STEP_TO_STL_FAQS = [
   },
   {
     question: 'Are my STEP files private?',
-    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically after 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design.",
+    answer: "Uploads and downloads use HTTPS. Uploaded and converted files are deleted automatically within 7 days, and converted files aren't added to the public CAD library unless you publish them. You keep ownership of your design.",
   },
 ];
 
@@ -521,7 +498,7 @@ const STL_TO_STEP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to STEP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert STL to STP?',
@@ -534,6 +511,22 @@ const STL_TO_STEP_FAQS = [
   {
     question: 'Is this an AI STL to STEP converter?',
     answer: 'It doesn\'t use generative AI. The rebuild fits planes, cylinders and cones to the mesh with geometry algorithms, so it never invents detail the STL doesn\'t have.',
+  },
+  {
+    question: 'Is STL to STEP the same as mesh to solid or mesh to B-rep?',
+    answer: 'Yes. A STEP solid is a boundary representation (B-rep): faces bounded by edges that close into a volume. Converting STL to STEP is how you turn a mesh into a solid that CAD programs can cut, drill and combine. A plain mesh-to-solid conversion keeps one face per triangle; this one also merges flat areas and fits holes and chamfers on clean meshes.',
+  },
+  {
+    question: 'How accurate is the STEP compared with the STL?',
+    answer: 'The free quality report measures it. It compares the STEP surface with the original mesh and gives the mean and maximum deviation in millimetres, and it says whether the result is a closed solid. The STEP cannot be more accurate than the STL it came from: a coarse mesh gives a coarse solid.',
+  },
+  {
+    question: 'Can I convert OBJ, 3MF or PLY to STEP?',
+    answer: 'Yes. Use the OBJ to STEP, 3MF to STEP, PLY to STEP or OFF to STEP converter. They work the same way as this page, with the same pricing.',
+  },
+  {
+    question: 'Can I convert an STL from Printables, Thingiverse or MakerWorld?',
+    answer: 'Yes. Those models are almost always in millimetres, so keep the default units. Check the model\'s licence before you modify or sell a part based on it; converting the file does not change the licence.',
   },
   {
     question: 'Do I need an account?',
@@ -553,7 +546,7 @@ const STL_TO_STEP_FAQS = [
   },
   {
     question: 'Can I convert a 3D scan or a sculpted model?',
-    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as up to about 35,000 flat faces, a solid if the mesh is watertight. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
+    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to tens of thousands of faces), usually a solid if the mesh is watertight. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
   },
   {
     question: 'How long does an STL to STEP conversion take?',
@@ -561,7 +554,19 @@ const STL_TO_STEP_FAQS = [
   },
   {
     question: 'Why is the STEP file bigger than the STL?',
-    answer: 'A STEP is usually 3 to 6 times the size of the STL, because it stores every face with its edges and vertices. Faceted results are at the larger end.',
+    answer: 'It depends on the result. A rebuilt part with large flat and round faces can be small. A faceted result is usually much larger than the STL, because STEP stores every face with its edges and vertices.',
+  },
+  {
+    question: 'Which is better, STL or STEP?',
+    answer: 'Neither; they do different jobs. STL is the file slicers and 3D printers need. STEP is the file CAD programs, suppliers and CAM software expect. Keep the STL for printing and use the STEP when you need to edit, measure or send the part to someone working in CAD.',
+  },
+  {
+    question: 'What should I check after converting?',
+    answer: 'Open the quality report first: it shows whether the STEP is a closed solid and how far it deviates from the mesh. Then open the STEP in your CAD program, measure a feature you know the size of to confirm the units, and look at a hole to see whether it came back as one cylindrical face.',
+  },
+  {
+    question: 'My conversion failed. What should I do?',
+    answer: 'You are only charged when you download a file, so a failed conversion costs nothing. The most common causes are a mesh with holes or overlapping triangles, or a very dense mesh. Repair or simplify the STL in a mesh editor and try again, or contact us with the file name.',
   },
   {
     question: 'Which programs can open the STEP file?',
@@ -588,7 +593,7 @@ const IGES_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to 3DM?',
@@ -600,7 +605,7 @@ const IGES_TO_3DM_FAQS = [
   },
   {
     question: 'What units does the 3DM use?',
-    answer: "Millimetres, stored as the file's model units. We read the unit stored in the IGES, so an inch file comes out at the right size.",
+    answer: 'The coordinates are millimetres. When Rhino opens the file, check the model units. If they are not millimetres, change them without scaling the geometry.',
   },
   {
     question: 'Can I edit the mesh in Rhino?',
@@ -612,11 +617,11 @@ const IGES_TO_3DM_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every IGES is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000, unless that would open the mesh or change its size. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
+    answer: 'Yes. Your 3DM comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
   },
   {
     question: 'Which IGES files can I upload?',
@@ -643,7 +648,7 @@ const IGES_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to 3MF?',
@@ -659,7 +664,7 @@ const IGES_TO_3MF_FAQS = [
   },
   {
     question: 'Does the 3MF keep units?',
-    answer: 'Yes. The 3MF stores millimetres, so slicers open it at the right size. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'Yes. The 3MF declares millimetres, so slicers open it at the right size.',
   },
   {
     question: 'Should I use 3MF or STL?',
@@ -671,11 +676,11 @@ const IGES_TO_3MF_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every part is meshed at a 0.15 mm chord tolerance and about 29° between neighbouring triangles. A part that won't mesh at that setting is re-meshed slightly coarser. There are no quality presets.",
+    answer: "Every part is meshed at a 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our other IGES mesh outputs. A part whose faces won't mesh at that setting is meshed again coarser, up to 1.0 mm. If the part-by-part writer fails, the single-object fallback uses our 1.0 mm setting. There are no quality presets.",
   },
   {
     question: 'Do I get a quality report?',
-    answer: "Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, a bounding-box match with the IGES and how much of the surface the mesh covers. If your IGES holds loose surfaces, also check the object list in your slicer: they come through as objects that aren't solids.",
+    answer: "Yes. Your 3MF comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, a bounding-box match with the IGES and how much of the surface the mesh covers. If your IGES holds loose surfaces, also check the object list in your slicer: they come through as objects that aren't solids.",
   },
   {
     question: 'Which IGES files can I upload?',
@@ -706,7 +711,7 @@ const IGES_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to BREP?',
@@ -722,7 +727,7 @@ const IGES_TO_BREP_FAQS = [
   },
   {
     question: 'What units does the BREP use?',
-    answer: 'BREP has no unit field. The coordinates are millimetres. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'BREP has no unit field. The coordinates are millimetres, so set millimetres in the tool that loads it.',
   },
   {
     question: 'Can SolidWorks or Fusion open a BREP file?',
@@ -738,7 +743,7 @@ const IGES_TO_BREP_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including a valid B-rep, the number of solids, a face count match with the IGES, a bounding-box match and whether surface types are preserved.',
+    answer: 'Yes. Your BREP comes with a free PDF quality report with 11 checks, including a valid B-rep, the number of solids, a face count match with the IGES, a bounding-box match and whether surface types are preserved.',
   },
   {
     question: 'Can I convert BREP back to IGES?',
@@ -769,7 +774,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to OBJ converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to OBJ?',
@@ -781,7 +786,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'Does the OBJ include materials or colours?',
-    answer: "No. You get one .obj file with no .mtl material file, so IGES colours don't carry over. Assign materials in your 3D tool after import. If you need separate parts, IGES to 3MF writes one object per solid and can carry a display colour for each.",
+    answer: "No. You get one .obj file with geometry only and no materials, so IGES colours don't carry over. Assign materials in your 3D tool after import. If you need separate parts, IGES to 3MF writes one object per solid and can carry a display colour for each.",
   },
   {
     question: 'Will the assembly stay in separate parts?',
@@ -789,7 +794,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every IGES is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000, unless that would open the mesh or change its size. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -797,7 +802,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'How do I reduce the triangle count for games or the web?',
-    answer: "Meshes over 100,000 triangles are already reduced to about 100,000. To go lower, decimate after import, for example with Blender's Decimate modifier.",
+    answer: "There is no triangle cap on the main mesher, so a large curved part can be dense. To go lower, decimate after import, for example with Blender's Decimate modifier.",
   },
   {
     question: 'What if my IGES is only surfaces?',
@@ -805,7 +810,7 @@ const IGES_TO_OBJ_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
+    answer: 'Yes. Your OBJ comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
   },
   {
     question: 'Can I convert OBJ back to IGES?',
@@ -840,7 +845,7 @@ const IGES_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to OFF?',
@@ -856,11 +861,11 @@ const IGES_TO_OFF_FAQS = [
   },
   {
     question: 'What units is the OFF in?',
-    answer: 'Millimetres. OFF has no unit field, so normalise or scale the mesh in your own code if you need a different scale. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'Millimetres. OFF has no unit field, so normalise or scale the mesh in your own code if you need a different scale.',
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every IGES is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000, unless that would open the mesh or change its size. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -872,7 +877,7 @@ const IGES_TO_OFF_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
+    answer: 'Yes. Your OFF comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
   },
   {
     question: 'Which IGES files can I upload?',
@@ -895,11 +900,11 @@ const IGES_TO_OFF_FAQS = [
 const IGES_TO_PLY_FAQS = [
   {
     question: 'How do I convert an IGES file to PLY?',
-    answer: "Upload your .iges or .igs file to the converter at the top of this page and download one binary PLY mesh in millimetres. FreeCAD, which is free, can also open an IGES and export a mesh. Marathon OS is the paid route if you don't have CAD at hand: first 2 files free, then {{price}}1 credit per file.",
+    answer: "Upload your .iges or .igs file to the converter at the top of this page and download one PLY triangle mesh in millimetres. FreeCAD, which is free, can also open an IGES and export a mesh. Marathon OS is the paid route if you don't have CAD at hand: first 2 files free, then {{price}}1 credit per file.",
   },
   {
     question: 'Is the Marathon OS IGES to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to PLY?',
@@ -907,7 +912,7 @@ const IGES_TO_PLY_FAQS = [
   },
   {
     question: 'Is the PLY binary or ASCII?',
-    answer: 'Binary, little-endian: the compact form MeshLab, CloudCompare and Open3D read. If you need ASCII, open it in MeshLab and export with Binary encoding turned off.',
+    answer: 'We use our mesh library\'s default PLY encoding, so check the header line if your code needs one form. MeshLab, CloudCompare and Open3D read both binary and ASCII PLY. If you need ASCII, open it in MeshLab and export with Binary encoding turned off.',
   },
   {
     question: 'Does the PLY include colours?',
@@ -919,11 +924,11 @@ const IGES_TO_PLY_FAQS = [
   },
   {
     question: 'What units is the PLY in?',
-    answer: 'Millimetres. PLY has no unit field, so set the unit or scale in the program you open it in if it expects metres. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'Millimetres. PLY has no unit field, so set the unit or scale in the program you open it in if it expects metres.',
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every IGES is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000, unless that would open the mesh or change its size. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -935,7 +940,7 @@ const IGES_TO_PLY_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
+    answer: 'Yes. Your PLY comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
   },
   {
     question: 'Which IGES files can I upload?',
@@ -958,11 +963,11 @@ const IGES_TO_PLY_FAQS = [
 const IGES_TO_STEP_FAQS = [
   {
     question: 'How do I convert an IGES file to STEP?',
-    answer: "Upload your .iges or .igs file to the converter at the top of this page and download one STEP file with the exact geometry in millimetres. FreeCAD, which is free, can also open an IGES and export STEP. Marathon OS is the paid route if you don't have CAD at hand: first 2 files free, then {{price}}1 credit per file.",
+    answer: "Upload your .iges or .igs file to the converter at the top of this page and download one AP214 STEP file in millimetres, with your IGES faces copied as they are. FreeCAD, which is free, can also open an IGES and export STEP. Marathon OS is the paid route if you don't have CAD at hand: first 2 files free, then {{price}}1 credit per file.",
   },
   {
     question: 'Is the Marathon OS IGES to STEP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to STP?',
@@ -974,15 +979,15 @@ const IGES_TO_STEP_FAQS = [
   },
   {
     question: 'Does IGES to STEP lose geometry?',
-    answer: "No. Curves and surfaces stay exact; nothing is meshed. What doesn't carry over is the information around the geometry: part names, colours, layers and any assembly structure.",
+    answer: "Usually not. Nothing is meshed, and faces are copied as they are. An invalid face may be repaired or replaced with a simpler face, which can change its shape. What doesn't carry over is the information around the geometry: part names, colours, layers and any assembly structure.",
   },
   {
     question: 'What units does the STEP use?',
-    answer: 'Millimetres. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'Millimetres. STEP records its unit, so CAD programs open the file at the right size. If the IGES was drawn in inches, check one known dimension after import.',
   },
   {
     question: 'Why convert IGES to STEP?',
-    answer: 'STEP is the current ISO standard for exchanging exact 3D models, and most CAD programs, suppliers and CAM tools read it. IGES is older, and many IGES files hold only surfaces. Converting gives you the same geometry in the format people ask for.',
+    answer: 'STEP is the current ISO standard for exchanging exact 3D models, and most CAD programs, suppliers and CAM tools read it. IGES is older, and many IGES files hold only surfaces. Converting gives you the geometry in the format people ask for.',
   },
   {
     question: 'Can I convert an assembly?',
@@ -990,7 +995,7 @@ const IGES_TO_STEP_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including a valid B-rep, the number of solids, a face count match with the IGES, a bounding-box match and whether surface types are preserved.',
+    answer: 'Yes. Your STEP comes with a free PDF quality report with 11 checks, including a valid B-rep, the number of solids, a face count match with the IGES, a bounding-box match and whether surface types are preserved.',
   },
   {
     question: 'Can I convert STEP back to IGES?',
@@ -1021,7 +1026,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'Is the Marathon OS IGES to STL converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Can I convert IGS to STL?',
@@ -1029,7 +1034,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'Will the STL be watertight?',
-    answer: "We work to make it watertight: we weld the edges, close small gaps and, on smaller files, mesh a part again finer when it stays open. The quality report says whether each solid came out watertight. An IGES of loose surfaces can leave gaps we can't close.",
+    answer: "For a valid closed solid, normally yes: neighbouring faces share their edge points, so the mesh closes. The quality report checks whether the mesh came out watertight. An IGES of loose surfaces can leave gaps we can't close.",
   },
   {
     question: 'Is the STL binary or ASCII?',
@@ -1037,11 +1042,11 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'What units is the STL in?',
-    answer: 'Millimetres. STL has no unit field, and most slicers read STL as millimetres, so the part comes in at the right size. We read the unit stored in the IGES, so an inch file comes out at the right size.',
+    answer: 'Millimetres. STL has no unit field, and most slicers read STL as millimetres, so the part comes in at the right size.',
   },
   {
     question: 'What mesh settings does the converter use?',
-    answer: "Every IGES is meshed at a 1.0 mm chord tolerance and about 29° between neighbouring triangles. On files under 20,000 faces and 200 solids, a part that doesn't come out closed is meshed again finer, down to 0.1 mm. Meshes over 100,000 triangles are reduced to about 100,000, unless that would open the mesh or change its size. There are no quality presets.",
+    answer: "A 0.15 mm chord tolerance and about 29° between neighbouring triangles, the same as our STEP converters. There are no quality presets. If any face won't mesh at that setting, the whole model is meshed again coarser (0.2, 0.25, 0.5 and then 1.0 mm). If that mesher fails outright, a fallback mesher runs from 1.0 mm and its mesh is usually reduced to about 100,000 triangles. The quality report names the setting that ran.",
   },
   {
     question: 'Can I get a finer mesh?',
@@ -1057,7 +1062,7 @@ const IGES_TO_STL_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
+    answer: 'Yes. Your STL comes with a free PDF quality report with 12 checks, including whether the mesh is watertight, degenerate triangles, mesh uniformity, a bounding-box match with the IGES and how much of the surface the mesh covers. For a surface-only IGES, the solid and watertight checks are marked not applicable.',
   },
   {
     question: 'Can I convert an STL back to IGES?',
@@ -1084,7 +1089,7 @@ const IGES_TO_STL_FAQS = [
 const STL_TO_3DM_FAQS = [
   {
     question: 'How do I convert an STL file to 3DM?',
-    answer: 'Upload the .stl file to the converter at the top of this page and download a Rhino 7 .3dm with the mesh as one object, in millimetres. If you have Rhino, you can also import the STL there and save a .3dm. Marathon OS is the paid route: first 2 files free, then {{price}}1 credit per file.',
+    answer: 'Upload the .stl file to the converter at the top of this page and download a Rhino 7 .3dm with the mesh as one object. If you have Rhino, you can also import the STL there and save a .3dm. Marathon OS is the paid route: first 2 files free, then {{price}}1 credit per file.',
   },
   {
     question: 'Will the 3DM have NURBS surfaces?',
@@ -1096,7 +1101,7 @@ const STL_TO_3DM_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to 3DM converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Which Rhino versions open the file?',
@@ -1104,7 +1109,7 @@ const STL_TO_3DM_FAQS = [
   },
   {
     question: 'What units does the 3DM use?',
-    answer: 'Millimetres, stored in the file. We read the STL as millimetres, because STL has no unit field. If your STL was modelled in inches, the part opens 25.4 times too small: scale it by 25.4 in Rhino.',
+    answer: 'We read the STL as millimetres, because STL has no unit field, and write its coordinates unchanged. Check the model units in Rhino after opening. If your STL was modelled in inches, the part opens 25.4 times too small: scale it by 25.4 in Rhino.',
   },
   {
     question: 'Does the converter change my mesh?',
@@ -1116,11 +1121,11 @@ const STL_TO_3DM_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the STL.',
+    answer: 'Yes. The conversion comes with a free quality report (PDF). It checks whether the mesh is watertight, looks for non-manifold edges and degenerate triangles, and reports its bounding box. The checks run on the mesh read from your STL, not on the 3DM file itself.',
   },
   {
     question: 'Which STL files can I upload?',
-    answer: 'Binary or ASCII .stl files up to 300 MB, from any CAD program, slicer, 3D scanner or model site.',
+    answer: 'Binary or ASCII .stl files up to 300 MB. This route has no triangle limit and does not reduce the mesh, so a dense STL gives an equally dense Rhino mesh.',
   },
   {
     question: 'Do I need an account?',
@@ -1143,7 +1148,7 @@ const STL_TO_3MF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to 3MF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Why convert STL to 3MF?',
@@ -1159,7 +1164,7 @@ const STL_TO_3MF_FAQS = [
   },
   {
     question: 'Will separate parts become separate objects?',
-    answer: 'No. An STL is one list of triangles, so you get one object. Bambu Studio, PrusaSlicer and OrcaSlicer can split it into parts. For one object per part, convert from the original CAD file instead, for example STEP to 3MF.',
+    answer: 'No. An STL is one list of triangles, so you get one object. Bambu Studio, PrusaSlicer and OrcaSlicer can split it into parts. For one object per part, with names and colours, convert from the original CAD file instead, for example STEP to 3MF.',
   },
   {
     question: 'Will colours carry over?',
@@ -1167,11 +1172,11 @@ const STL_TO_3MF_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the STL.',
+    answer: 'Yes. The conversion comes with a free quality report (PDF). It checks whether the mesh is watertight, looks for non-manifold edges and degenerate triangles, and compares the size with the STL. A mesh that is not watertight may slice badly, so check this first.',
   },
   {
     question: 'Can I convert 3MF back to STL?',
-    answer: 'Yes. Our 3MF to STL conversion merges every object into one STL, scaled to millimetres.',
+    answer: 'Yes. Our 3MF to STL conversion merges every printable object into one STL, scaled to millimetres. Colours are dropped.',
   },
   {
     question: 'Which STL files can I upload?',
@@ -1198,7 +1203,7 @@ const STL_TO_BREP_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to BREP converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'What is a BREP file?',
@@ -1210,7 +1215,7 @@ const STL_TO_BREP_FAQS = [
   },
   {
     question: 'Why does the BREP open as surfaces instead of a solid?',
-    answer: "Two reasons: the STL isn't watertight, or the mesh went through the faceted fallback (every mesh over 1 million triangles, and any mesh the rebuild can't fit), which currently writes surfaces. Repair the mesh, or reduce it below 1 million triangles, and convert again.",
+    answer: "Usually because the STL isn't watertight. An open mesh can't enclose a volume, and we don't fill large openings. A closed mesh is usually written as a solid, whether it was rebuilt or faceted, but not always. Repair the holes in a mesh editor and convert again. The free quality report's Closed solid check shows which you got.",
   },
   {
     question: 'Why are the holes still faceted?',
@@ -1218,15 +1223,15 @@ const STL_TO_BREP_FAQS = [
   },
   {
     question: 'Do you repair the mesh first?',
-    answer: 'Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are.',
+    answer: 'Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes (simple loops of up to 48 edges) are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are.',
   },
   {
     question: 'Is this an AI STL to BREP converter?',
-    answer: "It doesn't use generative AI. The rebuild fits planes, cylinders and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the STL doesn't have.",
+    answer: "It doesn't use generative AI. The rebuild fits planes, cylinders, cones and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the STL doesn't have.",
   },
   {
     question: 'Can I convert a 3D scan or a sculpted model?',
-    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
+    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles, or with one body over 400,000, skip the rebuild and come back faceted, one flat face per triangle; a very dense mesh may be reduced first. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
   },
   {
     question: 'Can SolidWorks or Fusion open a BREP file?',
@@ -1265,7 +1270,7 @@ const STL_TO_IGES_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to IGES converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'What is the difference between IGS and IGES?',
@@ -1277,7 +1282,7 @@ const STL_TO_IGES_FAQS = [
   },
   {
     question: 'Will the IGES open as a solid?',
-    answer: "It can. When the rebuild gives a closed solid that passes our read-back check, it's written in IGES B-rep mode (type 186), which CAD programs open as a solid. If the STL isn't watertight, or the mesh went through the faceted fallback (every mesh over 1 million triangles, and any mesh the rebuild can't fit), you get trimmed surfaces to knit in your CAD program.",
+    answer: "It can. A closed mesh usually becomes a closed solid, whether it was rebuilt or faceted. When that solid passes our read-back check, it's written in IGES B-rep mode (type 186), which CAD programs open as a solid. If the STL isn't watertight, or the read-back check fails, you get trimmed surfaces to knit in your CAD program.",
   },
   {
     question: 'Why are the holes still faceted?',
@@ -1285,15 +1290,15 @@ const STL_TO_IGES_FAQS = [
   },
   {
     question: 'Do you repair the mesh first?',
-    answer: 'Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are.',
+    answer: 'Meshes up to 800,000 triangles are cleaned before the rebuild: degenerate and duplicate triangles are removed, triangles are oriented consistently and small pinholes (simple loops of up to 48 edges) are closed. Large openings are left alone, because filling them would invent a wall. Bigger meshes go in as they are.',
   },
   {
     question: 'Is this an AI STL to IGES converter?',
-    answer: "It doesn't use generative AI. The rebuild fits planes, cylinders and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the STL doesn't have.",
+    answer: "It doesn't use generative AI. The rebuild fits planes, cylinders, cones and free-form surfaces to the mesh with geometry algorithms, so it never invents detail the STL doesn't have.",
   },
   {
     question: 'Can I convert a 3D scan or a sculpted model?',
-    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
+    answer: 'Yes, but scans and organic shapes have few flat or round areas to fit, so they come back made of many small faces. Meshes over 1 million triangles, or with one body over 400,000, skip the rebuild and come back faceted, one flat face per triangle; a very dense mesh may be reduced first. For engineering use of a scan, having a designer rebuild the part usually gives a better result.',
   },
   {
     question: 'Should I send a supplier STEP or IGES?',
@@ -1324,7 +1329,7 @@ const STL_TO_OBJ_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to OBJ converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Does the converter change my mesh?',
@@ -1340,7 +1345,7 @@ const STL_TO_OBJ_FAQS = [
   },
   {
     question: 'Does the OBJ include materials or colours?',
-    answer: 'No. You get one .obj file with no .mtl material file. Assign materials in your 3D tool after import.',
+    answer: 'No. STL has no standard colour or material data, and you download one .obj file with none. Assign materials in your 3D tool after import.',
   },
   {
     question: 'Will separate bodies stay separate?',
@@ -1356,11 +1361,11 @@ const STL_TO_OBJ_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the STL.',
+    answer: 'Yes. The conversion comes with a free quality report (PDF). It checks whether the STL and the OBJ are watertight, looks for non-manifold edges and degenerate triangles, and compares the size with the STL.',
   },
   {
     question: 'Can I convert OBJ back to STL?',
-    answer: 'Yes. Our OBJ to STL conversion splits polygons into triangles; nothing else changes.',
+    answer: 'Yes. Our OBJ to STL conversion splits polygons into triangles. Groups, materials and UVs are dropped, because STL has no place for them.',
   },
   {
     question: 'Which STL files can I upload?',
@@ -1391,7 +1396,7 @@ const STL_TO_OFF_FAQS = [
   },
   {
     question: 'Is the Marathon OS STL to OFF converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Is the OFF file ASCII?',
@@ -1411,15 +1416,15 @@ const STL_TO_OFF_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the STL.',
+    answer: 'Yes. The conversion comes with a free quality report (PDF). It checks whether the STL and the OFF are watertight, looks for non-manifold edges and degenerate triangles, and compares the size with the STL. That tells you before training or a boolean step whether the mesh is closed.',
   },
   {
     question: 'Can I convert OFF back to STL?',
-    answer: 'Yes. Our OFF to STL conversion splits faces into triangles; nothing else changes.',
+    answer: 'Yes. Our OFF to STL conversion splits faces into triangles. Any colours in the OFF are dropped.',
   },
   {
     question: 'Which STL files can I upload?',
-    answer: 'Binary or ASCII .stl files up to 300 MB, from any CAD program, slicer, 3D scanner or model site.',
+    answer: 'Binary or ASCII .stl files up to 300 MB. This route has no triangle limit and does not reduce the mesh, so a dense STL gives an equally dense OFF.',
   },
   {
     question: 'Do I need an account?',
@@ -1438,15 +1443,15 @@ const STL_TO_OFF_FAQS = [
 const STL_TO_PLY_FAQS = [
   {
     question: 'How do I convert an STL file to PLY?',
-    answer: "Upload the .stl file to the converter at the top of this page and download one binary PLY. MeshLab, which is free, also opens STL and exports PLY. Marathon OS is the paid route if you'd rather not install anything: first 2 files free, then {{price}}1 credit per file.",
+    answer: "Upload the .stl file to the converter at the top of this page and download one PLY mesh. MeshLab, which is free, also opens STL and exports PLY. Marathon OS is the paid route if you'd rather not install anything: first 2 files free, then {{price}}1 credit per file.",
   },
   {
     question: 'Is the Marathon OS STL to PLY converter free?',
-    answer: 'First 2 files free, any size up to 300 MB. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
+    answer: 'First 2 files free, any size up to 300 MB. Free conversions are counted per account and per device. After that, {{price}}1 credit per file. Credit packs bring it down to {{packPrice}} per file. Prices include tax, you pay only when you click Download and credits never expire.',
   },
   {
     question: 'Is the PLY binary or ASCII?',
-    answer: 'Binary, little-endian: the compact form MeshLab, CloudCompare and Open3D read. If you need ASCII, open it in MeshLab and export with Binary encoding turned off.',
+    answer: 'MeshLab, CloudCompare, Open3D and Blender read both forms. If a tool needs one encoding, open the PLY in MeshLab and export it with Binary encoding turned on or off.',
   },
   {
     question: 'Does the converter change my mesh?',
@@ -1454,7 +1459,7 @@ const STL_TO_PLY_FAQS = [
   },
   {
     question: 'Does the PLY include colours?',
-    answer: 'No. The PLY has no colours.',
+    answer: 'No. STL has no standard colour data, so the PLY has no vertex colours. CloudCompare and MeshLab can colour it later, for example by distance to a scan.',
   },
   {
     question: 'What units is the PLY in?',
@@ -1466,7 +1471,7 @@ const STL_TO_PLY_FAQS = [
   },
   {
     question: 'Do I get a quality report?',
-    answer: 'Yes. Every conversion comes with a free quality report with 11 checks, including whether the source and the output are watertight, manifold edges, degenerate triangles and a bounding-box match with the STL.',
+    answer: 'Yes. The conversion comes with a free quality report (PDF). It checks whether the STL and the PLY are watertight, looks for non-manifold edges and degenerate triangles, and compares the size with the STL.',
   },
   {
     question: 'Can I convert PLY back to STL?',
@@ -1496,16 +1501,24 @@ const STL_TO_PLY_FAQS = [
  * - {{singlePrice}} → "$X.XX" (standalone single download)
  * - {{packPrice}} → lowest credit-pack per-file label
  */
-export function withConverterFaqPrice(faqs, priceLabel, packPriceLabel = '') {
+/**
+ * Fill {{price}} / {{singlePrice}} / {{packPrice}} tokens and, when `pricingInfo` is
+ * given, rewrite the "first 2 free" wording to the admin's active free plan.
+ */
+export function withConverterFaqPrice(faqs, priceLabel, packPriceLabel = '', pricingInfo = null) {
   const paid = priceLabel ? `${priceLabel} or ` : '';
   const single = priceLabel || 'a one-time payment';
   const pack = packPriceLabel || 'a lower per-file rate';
   return (faqs || []).map((item) => ({
     ...item,
-    answer: String(item.answer || '')
-      .replaceAll('{{price}}', paid)
-      .replaceAll('{{singlePrice}}', single)
-      .replaceAll('{{packPrice}}', pack),
+    question: applyConverterFreePlanText(item.question, pricingInfo),
+    answer: applyConverterFreePlanText(
+      String(item.answer || '')
+        .replaceAll('{{price}}', paid)
+        .replaceAll('{{singlePrice}}', single)
+        .replaceAll('{{packPrice}}', pack),
+      pricingInfo,
+    ),
   }));
 }
 
@@ -1565,7 +1578,7 @@ export function getConverterFaqQuestions(conversionParams) {
     },
     {
       question: `Is the ${fromUpper} to ${toUpper} converter free?`,
-      answer: `Your first 2 CAD file conversions on Marathon OS are free, any size up to 300 MB. After that, each converted file needs a small fee or 1 credit, paid only when you download it.`,
+      answer: `Your first 2 CAD file conversions on Marathon OS are free, any size up to 300 MB. Free conversions are counted per account and per device. After that, each converted file needs a small fee or 1 credit, paid only when you download it.`,
     },
     {
       question: 'How is my data stored and secured?',
@@ -1596,7 +1609,7 @@ export const cadConverterFaqQuestions = [
   },
   {
     question: 'Is the converter free to use?',
-    answer: 'Your first 2 CAD file conversions are free, any size up to 300 MB. After that, each converted file needs a small fee or 1 credit, paid only when you download it.',
+    answer: 'Your first 2 CAD file conversions are free, any size up to 300 MB. Free conversions are counted per account and per device. After that, each converted file needs a small fee or 1 credit, paid only when you download it.',
   },
   {
     question: 'What is the maximum file size?',
@@ -1639,11 +1652,11 @@ export const cadViewerFaqQuestions = [
   {
     question: 'Is this CAD viewer free?',
     answer:
-      'Yes. You can preview CAD files online for free, with uploads up to 300 MB per file.',
+      'Yes. You can preview CAD files online for free, with uploads up to 300 MB per file (DWG/DXF up to 150 MB).',
   },
   {
     question: 'What is the max file size?',
-    answer: 'Up to 300 MB per upload.',
+    answer: 'Up to 300 MB per upload (DWG/DXF up to 150 MB).',
   },
   {
     question: 'Will my file stay private?',

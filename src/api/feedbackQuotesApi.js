@@ -31,8 +31,9 @@ export async function getPublicRatingSummary({ route, family } = {}) {
     const res = await fetch(
       `${BASE_URL}${FEEDBACK_API_BASE}/rating-summary${qs ? `?${qs}` : ""}`,
       {
-        // Always re-read so JSON-LD is not stuck empty after a failed build-time fetch.
-        cache: "no-store",
+        // Re-read every 10 min: short enough that an empty build-time result is
+        // replaced quickly, without forcing the page to render on every request.
+        next: { revalidate: 600 },
         signal: AbortSignal.timeout(8000),
       },
     );

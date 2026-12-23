@@ -19,12 +19,12 @@ function CadOutsourcingBanner() {
           <h2 className={styles.title}>
             Can&apos;t find the file you need?
             <br />
-            <span className={styles.titleAccent}>We&apos;ll build it in 24 hours.</span>
+            <span className={styles.titleAccent}>We&apos;ll match you with a CAD agency.</span>
           </h2>
 
           <p className={styles.description}>
-            Send your requirements — we match you with a vetted CAD specialist and deliver
-            production‑ready files. No hiring, no overhead.
+            Send your requirements once — we match you with relevant CAD agencies from our
+            network of 1,000+ partners. Compare quotes, then choose. No commitment.
           </p>
         </div>
 

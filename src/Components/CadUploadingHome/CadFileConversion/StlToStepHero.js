@@ -198,8 +198,8 @@ export default function StlToStepHero() {
         <div className={home.wrap}>
           <h2 id="glance-title" className={home.srOnly}>STL to STEP converter at a glance</h2>
           <dl className={styles.glanceList}>
-            <div><dt>Converts</dt><dd>STL (binary or ASCII) to STEP and STP. Over 8,000 STL files converted to STEP so far.</dd></div>
-            <div><dt>You get</dt><dd>One STEP file (AP214, millimetres). When the rebuild succeeds it&apos;s a solid; meshes over 1 million triangles come back as flat faces, still a solid if the mesh is watertight.</dd></div>
+            <div><dt>Converts</dt><dd>STL (binary or ASCII) to STEP and STP.</dd></div>
+            <div><dt>You get</dt><dd>One STEP file (AP214, millimetres). When the rebuild succeeds it&apos;s a solid; meshes over 1 million triangles come back as flat faces, usually a solid if the mesh is watertight (the report says which).</dd></div>
             <div><dt>File size</dt><dd>Up to 300 MB. We email you when the STEP is ready.</dd></div>
             <div><dt>Price</dt><dd>{priceSentence}</dd></div>
           </dl>
@@ -280,8 +280,38 @@ export default function StlToStepHero() {
           </div>
           <p className={styles.honest}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg>
-            <span>Sculpts and scans have few flat or round areas to fit, and meshes over 1 million triangles skip the rebuild and come back as up to about 35,000 flat faces (a solid if the mesh is watertight). After download, open the STEP and look at a hole: a rebuilt hole is one cylindrical face; a faceted one is many strips.</span>
+            <span>Sculpts and scans have few flat or round areas to fit, and meshes over 1 million triangles skip the rebuild and come back as flat faces (very dense meshes are reduced first, to tens of thousands of faces), usually a solid if the mesh is watertight. After download, open the STEP and look at a hole: a rebuilt hole is one cylindrical face; a faceted one is many strips.</span>
           </p>
+        </div>
+      </section>
+
+      <section className={styles.how} id="quality-report" aria-labelledby="qr-title">
+        <div className={home.wrap}>
+          <div className={home.sh}>
+            <p className={home.eyebrow}>Check the result</p>
+            <h2 className={home.platformTitle} id="qr-title">A free quality report with your STEP</h2>
+            <p>Each conversion comes with a quality report (PDF), so you know what you got before you open CAD: whether the mesh was watertight, whether the STEP is a closed solid, and how far its surface sits from the original STL. The report is free, and so are re-downloads.</p>
+          </div>
+          <div className={styles.keepLose}>
+            <article className={styles.keep}>
+              <h3>What the report checks</h3>
+              <ul>
+                <li>The STL: watertight, zero-area triangles removed, even triangle sizes</li>
+                <li>Units: flags a part that looks too small or too large for the units you chose</li>
+                <li>The STEP: closed solid, bounded faces, size against the source</li>
+                <li>Accuracy: mean and maximum deviation from the mesh in millimetres, plus any missing or stray surface</li>
+              </ul>
+            </article>
+            <article className={styles.keep}>
+              <h3>STLs that convert best</h3>
+              <ul>
+                <li>Watertight, with no holes, gaps or overlapping triangles</li>
+                <li>Mechanical parts with flat faces, holes and chamfers</li>
+                <li>Holes exported with plenty of segments, so a cylinder fits</li>
+                <li>Under about 1 million triangles, so the full rebuild runs</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -302,6 +332,29 @@ export default function StlToStepHero() {
               <tr><td>1000× too small</td><td>Millimetres</td><td><code>Metres</code></td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className={styles.how} id="who-uses" aria-labelledby="who-title">
+        <div className={home.wrap}>
+          <div className={home.sh}>
+            <p className={home.eyebrow}>Who converts STL to STEP</p>
+            <h2 className={home.platformTitle} id="who-title">Common reasons to turn a mesh into a solid</h2>
+          </div>
+          <div className={styles.leadCards}>
+            <div>
+              <b>3D printing makers</b>
+              <span>Modify a model from Printables, Thingiverse or MakerWorld in CAD: add a mounting hole, split it in two or thicken a wall.</span>
+            </div>
+            <div>
+              <b>Product designers</b>
+              <span>Bring an existing printed part into a CAD assembly to design a mating part around it and check clearances.</span>
+            </div>
+            <div>
+              <b>Engineers and machine shops</b>
+              <span>Send a supplier or CAM program the STEP it asks for, measure and quote a part, or rough-machine large flat faces. Precision holes and curves still need a rebuilt model.</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -354,8 +407,8 @@ export default function StlToStepHero() {
                 </button>
               ))}
             </div>
-            {cadTab === 0 ? (
-              <div className={styles.appPanel}>
+            {(
+              <div className={styles.appPanel} role="tabpanel" hidden={cadTab !== 0}>
                 <h3 className={home.srOnly}>Open the STEP in SolidWorks</h3>
                 <ol>
                   <li><span>Go to <strong>File → Open</strong> and set the file type to STEP (*.step, *.stp).</span></li>
@@ -364,9 +417,9 @@ export default function StlToStepHero() {
                 </ol>
                 <p className={styles.tip}>No STEP yet? <a href="#cad-file-converter">Convert the STL above</a>.</p>
               </div>
-            ) : null}
-            {cadTab === 1 ? (
-              <div className={styles.appPanel}>
+            )}
+            {(
+              <div className={styles.appPanel} role="tabpanel" hidden={cadTab !== 1}>
                 <h3 className={home.srOnly}>Open the STEP in Fusion</h3>
                 <ol>
                   <li><span>Go to <strong>File → Open → Open from my computer</strong>, or upload the file in the Data Panel.</span></li>
@@ -375,9 +428,9 @@ export default function StlToStepHero() {
                 </ol>
                 <p className={styles.tip}>No STEP yet? <a href="#cad-file-converter">Convert the STL above</a>.</p>
               </div>
-            ) : null}
-            {cadTab === 2 ? (
-              <div className={styles.appPanel}>
+            )}
+            {(
+              <div className={styles.appPanel} role="tabpanel" hidden={cadTab !== 2}>
                 <h3 className={home.srOnly}>Open the STEP in Onshape</h3>
                 <ol>
                   <li><span>On the Documents page, choose <strong>Create → Import files</strong> and select the .step.</span></li>
@@ -386,9 +439,9 @@ export default function StlToStepHero() {
                 </ol>
                 <p className={styles.tip}>No STEP yet? <a href="#cad-file-converter">Convert the STL above</a>.</p>
               </div>
-            ) : null}
-            {cadTab === 3 ? (
-              <div className={styles.appPanel}>
+            )}
+            {(
+              <div className={styles.appPanel} role="tabpanel" hidden={cadTab !== 3}>
                 <h3 className={home.srOnly}>Open the STEP in Inventor</h3>
                 <ol>
                   <li><span>Go to <strong>File → Open</strong> and choose STEP files as the file type.</span></li>
@@ -396,9 +449,9 @@ export default function StlToStepHero() {
                 </ol>
                 <p className={styles.tip}>No STEP yet? <a href="#cad-file-converter">Convert the STL above</a>.</p>
               </div>
-            ) : null}
-            {cadTab === 4 ? (
-              <div className={styles.appPanel}>
+            )}
+            {(
+              <div className={styles.appPanel} role="tabpanel" hidden={cadTab !== 4}>
                 <h3 className={home.srOnly}>Open the STEP in FreeCAD</h3>
                 <ol>
                   <li><span>Open the STL and switch to the <strong>Part</strong> workbench.</span></li>
@@ -409,7 +462,7 @@ export default function StlToStepHero() {
                 </ol>
                 <p className={styles.tip}>FreeCAD is free and can convert an STL itself. Refine shape merges flat faces, but holes stay faceted. Ours fits holes as cylinders on clean meshes: {priceSentence}</p>
               </div>
-            ) : null}
+            )}
           </div>
         </div>
       </section>
@@ -468,7 +521,7 @@ export default function StlToStepHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to STEP questions</h2>
             <p>Editability, units, scans, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 5 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

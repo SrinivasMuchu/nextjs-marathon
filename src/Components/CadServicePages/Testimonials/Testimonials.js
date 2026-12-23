@@ -91,7 +91,7 @@ function Testimonials() {
       <div className={styles.header}>
         <div className={styles.rating}>
           <span className={styles.ratingStars}>★★★★★</span>
-          <span>Rated 4.9/5 across 500+ delivered projects</span>
+          <span>What clients say about Marathon CAD services</span>
         </div>
         <h2 className={styles.title}>What our clients actually say</h2>
         <p className={styles.sub}>

@@ -12,7 +12,8 @@ async function getFeaturedDrawings() {
     const queryString = new URLSearchParams(params).toString();
     const [response, pricing] = await Promise.all([
       fetch(`${BASE_URL}/v1/cad/get-category-design?${queryString}`, {
-        cache: "no-store",
+        next: { revalidate: 600 },
+        signal: AbortSignal.timeout(5000),
       }),
       fetchTwoDLibraryListPriceDisplay(),
     ]);

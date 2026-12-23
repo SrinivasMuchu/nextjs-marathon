@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import { fetchTechDrawPriceDisplay } from "@/api/cadDrawingPipelineApi";
 import { getPublicRatingSummary } from "@/api/feedbackQuotesApi";
-import { BASE_URL } from "@/config";
+import { getConverterPricingForRender } from "@/lib/converterPricingServer";
 import { buildHomeFaqItems } from "@/data/homeFaqs";
 import FaqPageJsonLd from "@/Components/JsonLdSchemas/FaqPageJsonLd";
 import WebApplicationJsonLd from "@/Components/JsonLdSchemas/WebApplicationJsonLd";
@@ -11,26 +10,12 @@ import {
 } from "@/lib/converterPricing";
 import HomeHero from "./HomeHero";
 
-async function loadConverterPricing(uuid) {
-  if (!uuid || !BASE_URL) return null;
-  try {
-    const res = await fetch(`${BASE_URL}/v1/cad/converter/pricing-info`, {
-      headers: { Accept: "application/json", "user-uuid": uuid },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.meta?.success ? data.data : null;
-  } catch {
-    return null;
-  }
-}
-
 export default async function HomeLandingNew() {
-  const uuid = cookies().get("uuid")?.value || "";
-  const [drawingPrices, converterInfo, ratingSummary] = await Promise.all([
+  // Public (visitor-neutral) pricing so the home page can be cached and Googlebot
+  // sees real prices. PricingProvider refetches the visitor's own counts in the browser.
+  const [drawingPrices, { pricingInfo: converterInfo }, ratingSummary] = await Promise.all([
     fetchTechDrawPriceDisplay(),
-    loadConverterPricing(uuid),
+    getConverterPricingForRender(),
     // Site-wide honest average of every public feedback rating (lows included).
     getPublicRatingSummary(),
   ]);
@@ -54,6 +39,7 @@ export default async function HomeLandingNew() {
         singlePrice={singlePrice}
         drawingPrice={drawingPrices?.total}
         ratingSummary={ratingSummary}
+        pricingInfo={converterInfo}
       />
       <FaqPageJsonLd faqSchemaData={faqSchemaData} />
       <HomeHero initialDrawingPrices={drawingPrices} initialConverterInfo={converterInfo} />

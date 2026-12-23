@@ -76,7 +76,7 @@ function IndustryDesign({ design, designData, type }) {
                 },
                 {
                   label: `${designData.response.page_title}`,
-                  href: `/industry/${design.industry}/${design.part}/${design.design_id}`,
+                  href: `/industry/${design.industry}/${design.part}/${design.design}`,
                 },
               ]
             : libraryProductBreadcrumbs({

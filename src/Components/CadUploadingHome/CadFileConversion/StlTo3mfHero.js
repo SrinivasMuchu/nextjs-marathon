@@ -419,7 +419,7 @@ export default function StlTo3mfHero() {
           </div>
           <p className={styles.reverseNote}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-            <span>Going the other way? You can also <Link href="/tools/convert-3mf-to-stl">turn 3MF files into STL</Link>. Every object is merged into one STL, scaled to millimetres.</span>
+            <span>Going the other way? You can also <Link href="/tools/convert-3mf-to-stl">turn 3MF files into STL</Link>. Every printable object is merged into one STL, scaled to millimetres; colours are dropped.</span>
           </p>
           <div className={styles.hub}>
             <div className={styles.hubCard}>
@@ -487,7 +487,7 @@ export default function StlTo3mfHero() {
             <h2 className={home.platformTitle} id="faq-title">STL to 3MF questions</h2>
             <p>Units, parts, colours, slicers, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 13 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

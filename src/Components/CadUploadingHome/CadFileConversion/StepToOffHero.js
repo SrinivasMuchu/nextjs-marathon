@@ -11,7 +11,7 @@ const OUTPUTS = [
   { id: "STL", note: "binary · millimetres" },
   { id: "3MF", note: "one object per part · mm" },
   { id: "OBJ", note: "mesh for rendering" },
-  { id: "PLY", note: "binary mesh" },
+  { id: "PLY", note: "mesh for scan tools" },
   { id: "OFF", note: "plain-text mesh" },
   { id: "IGES", note: "exact · millimetres" },
   { id: "BREP", note: "exact · Open CASCADE" },
@@ -243,7 +243,7 @@ export default function StepToOffHero() {
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8M3 16l9-8 9 8" /></svg></span>
             <h3>Convert</h3>
-            <p>Every face is meshed into triangles at a 0.15 mm chord tolerance.</p>
+            <p>Each face is meshed into triangles at a 0.15 mm chord tolerance.</p>
           </li>
           <li>
             <span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span>
@@ -311,7 +311,7 @@ export default function StepToOffHero() {
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 82.4,19.5 94.2,24 104.5,31.1 112.8,40.5 118.6,51.6 121.6,63.7 121.6,76.3 118.6,88.4 112.8,99.5 104.5,108.9 94.2,116 82.4,120.5 70,122 57.6,120.5 45.8,116 35.5,108.9 27.2,99.5 21.4,88.4 18.4,76.3 18.4,63.7 21.4,51.6 27.2,40.5 35.5,31.1 45.8,24 57.6,19.5" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
-              <figcaption>About 26 segments<small>a hole on a NIST test part at our setting</small></figcaption>
+              <figcaption>About 26 segments<small>medium tolerance</small></figcaption>
             </figure>
             <figure>
               <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#CDB8FA" strokeWidth="1.6" strokeDasharray="3 4" /><polygon points="70,18 75.1,18.3 80.1,19 85.1,20.2 89.9,22 94.5,24.1 98.9,26.8 103,29.8 106.8,33.2 110.2,37 113.2,41.1 115.9,45.5 118,50.1 119.8,54.9 121,59.9 121.7,64.9 122,70 121.7,75.1 121,80.1 119.8,85.1 118,89.9 115.9,94.5 113.2,98.9 110.2,103 106.8,106.8 103,110.2 98.9,113.2 94.5,115.9 89.9,118 85.1,119.8 80.1,121 75.1,121.7 70,122 64.9,121.7 59.9,121 54.9,119.8 50.1,118 45.5,115.9 41.1,113.2 37,110.2 33.2,106.8 29.8,103 26.8,98.9 24.1,94.5 22,89.9 20.2,85.1 19,80.1 18.3,75.1 18,70 18.3,64.9 19,59.9 20.2,54.9 22,50.1 24.1,45.5 26.8,41.1 29.8,37 33.2,33.2 37,29.8 41.1,26.8 45.5,24.1 50.1,22 54.9,20.2 59.9,19 64.9,18.3" fill="#F1EAFE" fillOpacity="0.55" stroke="#6A2BE0" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -319,8 +319,8 @@ export default function StepToOffHero() {
             </figure>
           </div>
           <div>
-            <h3>One setting for every file</h3>
-            <p>We mesh every STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, the same setting we use for STL. There are no quality presets. A part that won&apos;t mesh at that setting is re-meshed slightly coarser.</p>
+            <h3>One setting, no presets</h3>
+            <p>We mesh the STEP at a <b>0.15 mm chord tolerance</b> and about <b>29°</b> between neighbouring triangles, the same setting we use for STL. There are no quality presets. If any face won&apos;t mesh at that setting, the whole model is meshed again slightly coarser, and zero-area triangles are dropped before the OFF is written. Large, mostly flat-faced STEP files (2,000 faces or more, almost all flat) go through a faster reader instead: flat faces are kept as they are, curved faces are meshed at about 1.0 mm, and the mesh can be reduced to about 100,000 triangles.</p>
             <div className={styles.terms}>
               <div className={styles.term}>
                 <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A72 72 0 0 1 110 62" fill="none" stroke="#6A2BE0" strokeWidth="2.2" /><line x1="10" y1="62" x2="110" y2="62" stroke="#2B4C9B" strokeWidth="2.2" /><line x1="60" y1="62" x2="60" y2="43" stroke="#1E7A3B" strokeWidth="1.8" strokeDasharray="3 2" /><path d="M56 47 L60 42 L64 47" fill="none" stroke="#1E7A3B" strokeWidth="1.6" /><circle cx="10" cy="62" r="2.6" fill="#2B4C9B" /><circle cx="110" cy="62" r="2.6" fill="#2B4C9B" /></svg>
@@ -344,7 +344,7 @@ export default function StepToOffHero() {
           </div>
           <div>
             <b>Big meshes</b>
-            <span>OFF is text, so it&apos;s larger than binary formats. For very large parts, <Link href="/tools/convert-step-to-ply">STEP to PLY</Link> is more compact.</span>
+            <span>Most STEP files are meshed without a triangle limit, and OFF is text, so large assemblies make large files. For a more compact file, <Link href="/tools/convert-step-to-stl">STEP to STL</Link> writes binary.</span>
           </div>
         </div>
       </div>
@@ -390,7 +390,7 @@ export default function StepToOffHero() {
           </Link>
           <Link href="/tools/convert-step-to-ply" aria-label="STEP to PLY for scan tools">
             <span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Choose PLY when</b></span>
-            <p>You want a compact binary mesh for scan and point-cloud tools.</p>
+            <p>The mesh is going into scan and point-cloud tools such as MeshLab or CloudCompare.</p>
             <span className={styles.more}>STEP to PLY for scan tools <MoreArrow /></span>
           </Link>
         </div>
@@ -432,7 +432,7 @@ export default function StepToOffHero() {
         </div>
         <p className={styles.reverseNote}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4" /></svg>
-          <span>Going the other way? You can also <Link href="/tools/convert-off-to-step">convert OFF back to STEP</Link>. It rebuilds a STEP file from the mesh, with flat areas merged into single faces. Curved areas may stay faceted, and there&apos;s no feature tree.</span>
+          <span>Going the other way? You can also <Link href="/tools/convert-off-to-step">convert OFF back to STEP</Link>. It rebuilds a STEP file from the mesh, turning flat areas into single faces where it can. Curved areas may stay faceted, and there&apos;s no feature tree.</span>
         </p>
         <div className={styles.hub}>
           <div className={styles.hubCard}>
@@ -500,7 +500,7 @@ export default function StepToOffHero() {
           <h2 className={home.platformTitle} id="faq-title">STEP to OFF questions</h2>
           <p>The format, datasets, units, mesh quality, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (

@@ -174,7 +174,7 @@ export default function ThreeMfToPlyHero() {
           <h2 id="glance-title" className={home.srOnly}>3MF to PLY converter at a glance</h2>
           <dl className={styles.glanceList}>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Converts</dt><dd>3MF from any slicer or CAD program to PLY.</dd></div>
-            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One binary PLY file (little-endian) in millimetres, with every object of the 3MF in its place as one mesh. No colours.</dd></div>
+            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One binary PLY file in millimetres, with every printable object of the 3MF in its place as one mesh. No vertex colours.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt><dd>Up to 300 MB. We email you when the file is ready.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Price</dt><dd>{priceSentence}</dd></div>
           </dl>
@@ -187,10 +187,10 @@ export default function ThreeMfToPlyHero() {
             <p className={home.eyebrow}>How to convert 3MF to PLY</p>
             <h2 className={home.platformTitle} id="how-title">3MF to PLY in <span className={home.grad}>four steps</span></h2>
           </div>
-          <div className={styles.answer}><p><b>To convert 3MF to PLY,</b> sign in, upload the .3mf above and download the .ply. Every object in the build comes across in its place as one binary mesh in millimetres, which MeshLab, CloudCompare, Open3D and Blender open.</p></div>
+          <div className={styles.answer}><p><b>To convert 3MF to PLY,</b> sign in, upload the .3mf above and download the .ply. Every printable object in the build comes across in its place as one binary mesh in millimetres, which MeshLab, CloudCompare, Open3D and Blender open.</p></div>
           <ol className={styles.steps}>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf file up to 300 MB onto the converter.</p></li>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Every object is read in its place, converted to millimetres and written as one binary PLY.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop the .3mf of the model you printed or want to analyse, up to 300 MB.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Printable objects are read in place, scaled to millimetres and written as one binary PLY.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><h3>Download</h3><p>We email you when the PLY is ready. Download one binary .ply.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span><h3>Check</h3><p>Open it in MeshLab or CloudCompare and measure one known dimension.</p></li>
           </ol>
@@ -205,7 +205,7 @@ export default function ThreeMfToPlyHero() {
             <p>3MF stores meshes plus units, objects and colours. PLY stores vertices and faces.</p>
           </div>
           <div className={styles.keepLose}>
-            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the PLY keeps</h3><ul><li>Every triangle of every object</li><li>Each object&apos;s position</li><li>The size, converted to millimetres</li></ul></article>
+            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the PLY keeps</h3><ul><li>Every triangle of every printable object</li><li>Each object&apos;s position</li><li>The size, converted to millimetres</li></ul></article>
             <article className={styles.lose}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>What it leaves behind</h3><ul><li>Separate objects: they&apos;re merged into one mesh</li><li>Object names, colours and painted regions</li><li>The unit label (PLY has no unit field)</li></ul></article>
           </div>
           
@@ -216,15 +216,15 @@ export default function ThreeMfToPlyHero() {
         <div className={home.wrap}>
           <div className={home.sh}>
             <p className={home.eyebrow}>What we read from your 3MF</p>
-            <h2 className={home.platformTitle} id="rs-title">Every object, in one mesh</h2>
+            <h2 className={home.platformTitle} id="rs-title">A reference mesh for scan tools</h2>
             <p>3MF holds more than geometry. Here&apos;s what comes across and what stays behind.</p>
           </div>
           <div className={styles.choose}>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Every object, in place</b></span><p>Every object in the build comes across in its position, merged into one mesh.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Units converted</b></span><p>3MF stores its unit. We convert it to millimetres, so an inch 3MF comes out at the right size.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>Geometry only</b></span><p>Object names, colours, painted regions, print settings and plates stay in the 3MF.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>One mesh to align</b></span><p>Printable objects are merged into one mesh in their project positions. For a scan comparison, keep only the part you scanned: delete the rest in the slicer first.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Millimetres in the file</b></span><p>The 3MF unit is converted to millimetres. Open3D scripts that work in metres need a 0.001 scale.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>PLY</span><b>No vertex colours</b></span><p>PLY can carry per-vertex colour, but colours are dropped during conversion, so the PLY has none.</p></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. Slicer projects can hold modifier meshes and support blockers; we read every mesh, so those come through as geometry too.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. Objects set not to print, modifiers, negative parts and support blockers or enforcers are left out of the PLY.</span></p>
           <div className={styles.fixes}><div><b>Compare a print with the model</b><span>Scan the print, load both in CloudCompare, align them and compute cloud-to-mesh distances.</span></div><div><b>Need ASCII PLY?</b><span>Open the binary PLY in MeshLab and export it with Binary encoding turned off.</span></div><div><b>Need points, not a mesh?</b><span>Sample points on the mesh in CloudCompare or MeshLab.</span></div></div>
         </div>
       </section>
@@ -268,7 +268,7 @@ export default function ThreeMfToPlyHero() {
             <div><b>PCL</b><span className={styles.yes}>Reads PLY</span></div>
             <div><b>trimesh</b><span className={styles.yes}>Reads PLY</span></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Our PLY is binary little-endian, with no colours. Coordinates are in millimetres.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Our PLY is binary, with no colours. Coordinates are in millimetres.</span></p>
         </div>
       </section>
 
@@ -316,7 +316,7 @@ export default function ThreeMfToPlyHero() {
             <h2 className={home.platformTitle} id="faq-title">3MF to PLY questions</h2>
             <p>Binary or ASCII, objects, units, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 14 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

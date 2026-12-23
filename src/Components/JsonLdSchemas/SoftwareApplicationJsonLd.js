@@ -32,11 +32,17 @@ function SoftwareApplicationJsonLd({
     operatingSystem: 'Web',
     url,
     ...(description ? { description } : {}),
-    offers: offers || {
-      '@type': 'Offer',
-      price,
-      priceCurrency,
-    },
+    // offers === null means "price unknown" (e.g. pricing API failed): omit the Offer
+    // rather than tell Google the tool costs 0.
+    ...(offers === null
+      ? {}
+      : {
+          offers: offers || {
+            '@type': 'Offer',
+            price,
+            priceCurrency,
+          },
+        }),
     ...(rating ? { aggregateRating: rating } : {}),
   };
 

@@ -279,7 +279,7 @@ export default function IgesToBrepHero() {
               <li>Exact curves and surfaces</li>
               <li>B-rep solids as solids, trimmed surfaces as surfaces</li>
               <li>Every part in its assembled position</li>
-              <li>Coordinates in millimetres, with inch files scaled</li>
+              <li>Coordinates in millimetres</li>
             </ul>
           </article>
           <article className={styles.lose}>
@@ -471,7 +471,7 @@ export default function IgesToBrepHero() {
           <h2 className={home.platformTitle} id="faq-title">IGES to BREP questions</h2>
           <p>The format, solids or surfaces, units, meshing, pricing and your files.</p>
           <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-          <small className={styles.faqUpdated}>Last updated 6 November 2026</small>
+          <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
         </div>
         <div className={styles.faqList}>
           {faqs.map((item, index) => (

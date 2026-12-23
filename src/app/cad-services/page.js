@@ -8,7 +8,7 @@ const SITE = 'https://marathon-os.com';
 const CANONICAL_PATH = '/cad-services';
 const TITLE = 'Find the Right CAD Agency for Your Project | Marathon OS';
 const DESCRIPTION =
-  'Share your CAD requirement once. Marathon matches you with relevant CAD agencies from a network of 1,000+ partners, helps you compare options and keeps sensitive project details controlled until you choose.';
+  'Share your CAD requirement once. Marathon matches you with relevant agencies from a network of 1,000+ partners so you can compare quotes before you choose.';
 
 export const metadata = buildPageMetadata({
   title: TITLE,

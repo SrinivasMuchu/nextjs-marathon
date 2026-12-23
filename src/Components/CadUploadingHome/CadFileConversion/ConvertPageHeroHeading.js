@@ -23,7 +23,7 @@ function ConvertPageHeroHeading({ conversionParams }) {
   return (
     <div className={heroStyles.heroDynamicBlock}>
       <h1 className={heroStyles.title}>
-        Free Online {fromUpper} to {toUpper}{' '}
+        Online {fromUpper} to {toUpper}{' '}
         <span className={heroStyles.titleAccent}>Converter</span>
       </h1>
       <p className={heroStyles.description}>

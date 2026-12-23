@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
-import CubeLoader from "./CubeLoader";
 import { useConverterLoadingOverlay } from "@/lib/converterLoadingOverlay";
+
+// This host is mounted on every page (ContextWrapper), so load CubeLoader (lottie +
+// animation JSON) only when the overlay actually opens, not in every page's bundle.
+const CubeLoader = dynamic(() => import("./CubeLoader"), { ssr: false });
 
 const overlayShellStyle = {
   position: "fixed",

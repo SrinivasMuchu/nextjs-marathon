@@ -174,7 +174,7 @@ export default function ThreeMfTo3dmHero() {
           <h2 id="glance-title" className={home.srOnly}>3MF to 3DM converter at a glance</h2>
           <dl className={styles.glanceList}>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Converts</dt><dd>3MF from any slicer or CAD program to 3DM.</dd></div>
-            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One Rhino 7 .3dm file holding every object of the 3MF, in place, as a single mesh object, model units millimetres. Not NURBS.</dd></div>
+            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One Rhino 7 .3dm file holding every printable object of the 3MF, in place, as a single mesh object, with coordinates in millimetres. Not NURBS.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt><dd>Up to 300 MB. We email you when the file is ready.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Price</dt><dd>{priceSentence}</dd></div>
           </dl>
@@ -187,10 +187,10 @@ export default function ThreeMfTo3dmHero() {
             <p className={home.eyebrow}>How to convert 3MF to 3DM</p>
             <h2 className={home.platformTitle} id="how-title">3MF to 3DM in <span className={home.grad}>four steps</span></h2>
           </div>
-          <div className={styles.answer}><p><b>To convert 3MF to 3DM,</b> sign in, upload the .3mf above and download the .3dm. You get a Rhino 7 file with every object of the 3MF in its place as one mesh object, in millimetres. It holds a mesh, not NURBS surfaces: a 3MF has no NURBS to recover.</p></div>
+          <div className={styles.answer}><p><b>To convert 3MF to 3DM,</b> sign in, upload the .3mf above and download the .3dm. You get a Rhino 7 file with every printable object of the 3MF in its place as one mesh object, in millimetres. It holds a mesh, not NURBS surfaces: a 3MF has no NURBS to recover.</p></div>
           <ol className={styles.steps}>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf file up to 300 MB onto the converter.</p></li>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Every object is read in its place, converted to millimetres and written as one Rhino mesh.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf up to 300 MB from your slicer or a model site.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Printable objects are read in place, scaled to millimetres and written as one Rhino mesh.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><h3>Download</h3><p>We email you when the 3DM is ready. Download one .3dm file.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span><h3>Open</h3><p>Open it in Rhino 7 or 8. The model arrives as one mesh object.</p></li>
           </ol>
@@ -205,7 +205,7 @@ export default function ThreeMfTo3dmHero() {
             <p>3MF stores meshes plus units, objects and colours. Our 3DM stores the mesh in Rhino&apos;s own format.</p>
           </div>
           <div className={styles.keepLose}>
-            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the 3DM keeps</h3><ul><li>Every triangle of every object</li><li>Each object&apos;s position</li><li>Units: millimetres, stored in the file</li><li>One mesh you can view, render or use in Grasshopper</li></ul></article>
+            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the 3DM keeps</h3><ul><li>Every triangle of every printable object</li><li>Each object&apos;s position</li><li>Sizes, in millimetres</li><li>One mesh you can view, render or use in Grasshopper</li></ul></article>
             <article className={styles.lose}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>What it leaves behind</h3><ul><li>Separate objects: they&apos;re merged into one mesh</li><li>Object names, colours and materials</li><li>NURBS surfaces: a 3MF never had them</li></ul></article>
           </div>
           <p className={styles.honest}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Need faces you can edit in Rhino? <Link href="/tools/convert-3mf-to-step">3MF to STEP</Link> rebuilds flat areas as single faces, which Rhino opens as polysurfaces.</span></p>
@@ -220,11 +220,11 @@ export default function ThreeMfTo3dmHero() {
             <p>Our 3DM keeps the 3MF&apos;s triangles. Here&apos;s when that&apos;s what you want.</p>
           </div>
           <div className={styles.choose}>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span><b>What our 3DM is</b></span><p>A Rhino 7 file with every object of your 3MF as one mesh object, in millimetres. Good for viewing, rendering, Grasshopper mesh tools and sending a mesh to a Rhino user.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Units converted</b></span><p>3MF stores its unit. We convert it to millimetres, so the model opens at the right size.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span><b>What our 3DM is</b></span><p>A Rhino 7 file with every printable object of your 3MF as one mesh object, in millimetres. Good for viewing, rendering, Grasshopper mesh tools and sending a mesh to a Rhino user.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Units converted</b></span><p>3MF stores its unit, and we scale the mesh to millimetres. Open it in a millimetre document so it keeps its size.</p></div>
             <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span><b>No Rhino?</b></span><p>The free <Link href="/tools/3dm-file-viewer">3DM viewer</Link> opens the converted file in your browser.</p></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. Object names, colours and print settings stay in the 3MF.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>We don&apos;t repair, smooth or reduce the mesh. Objects set not to print, modifiers, negative parts and support blockers or enforcers are left out; names, colours and print settings stay in the 3MF.</span></p>
           <div className={styles.fixes}><div><b>For viewing and renders</b><span>The mesh displays and renders in Rhino as it is; curved areas show their facets up close.</span></div><div><b>For Grasshopper</b><span>Mesh components work on the file directly; there&apos;s no NURBS to rebuild.</span></div><div><b>For editing</b><span>Mesh tools can move, cut and join it. MeshToNURB turns each triangle into a flat surface, which isn&apos;t a smooth NURBS model.</span></div></div>
         </div>
       </section>
@@ -242,7 +242,7 @@ export default function ThreeMfTo3dmHero() {
               <thead><tr><th scope="col" /><th scope="col"><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span></th><th scope="col" className={styles.hl}><span className={`${styles.badge} ${styles.badgeMesh}`}>3DM</span></th><th scope="col"><span className={`${styles.badge} ${styles.badgeMesh}`}>OBJ</span></th></tr></thead>
               <tbody>
                 <tr><th scope="row">Geometry</th><td>Triangle meshes</td><td className={styles.hl}>Mesh (ours). Files saved by Rhino can also hold NURBS</td><td>Polygon mesh</td></tr>
-                <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Stored (ours is mm)</td><td>Not stored</td></tr>
+                <tr><th scope="row">Units</th><td>Stored</td><td className={styles.hl}>Can be stored (our coordinates are mm)</td><td>Not stored</td></tr>
                 <tr><th scope="row">Opens in</th><td>Modern slicers</td><td className={styles.hl}>Rhino 7 and 8, rhino3dm</td><td>Almost every 3D program</td></tr>
                 <tr><th scope="row">Best for</th><td>3D printing projects</td><td className={styles.hl}>Handing a mesh to a Rhino user</td><td>Rendering and games</td></tr>
               </tbody>
@@ -267,7 +267,7 @@ export default function ThreeMfTo3dmHero() {
             <div><b>rhino3dm.js (web)</b><span className={styles.yes}>Reads it</span></div>
             <div><b>Rhino 6 and earlier</b><span className={styles.no}>Can&apos;t open v7 files</span></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>The file stores millimetres as its model units. If your Rhino template uses another unit, Rhino asks how to handle the difference when you import it.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Coordinates are in millimetres. Import the file into a document set to millimetres, or scale it after import, so it keeps its real size.</span></p>
         </div>
       </section>
 
@@ -315,7 +315,7 @@ export default function ThreeMfTo3dmHero() {
             <h2 className={home.platformTitle} id="faq-title">3MF to 3DM questions</h2>
             <p>NURBS, Rhino versions, objects, units, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 14 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

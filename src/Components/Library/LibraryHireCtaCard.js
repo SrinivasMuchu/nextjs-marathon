@@ -28,8 +28,8 @@ function LibraryHireCtaCard() {
 
       <div className={styles.stats}>
         <div className={styles.stat}>
-          <span className={styles.statValue}>500+</span>
-          <span className={styles.statLabel}>Projects Done</span>
+          <span className={styles.statValue}>1,000+</span>
+          <span className={styles.statLabel}>CAD Agencies</span>
         </div>
         <div className={styles.stat}>
           <span className={styles.statValue}>24 hr</span>

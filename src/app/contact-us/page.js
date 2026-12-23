@@ -3,7 +3,7 @@ import { ASSET_PREFIX_URL } from "@/config";
 export const metadata = {
     title: "Contact us | Marathon OS",
     description:
-      "Have questions or need support? Contact the Marathon OS team for assistance with our hardware lifecycle management platform.",
+      "Questions about CAD conversion, credits, 2D drawings, the CAD library or CAD services? Contact the Marathon OS team and we will get back to you.",
       openGraph: {url: "/contact-us", images: [
         {
           url: `${ASSET_PREFIX_URL}logo-1.png`,

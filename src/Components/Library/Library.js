@@ -109,7 +109,7 @@ async function Library({ searchParams, pageConfig = null, clusterName = '' }) {
     two_dims: searchParams?.two_dims,
   });
   const outputApi = libraryOutputToApiFilters(outputType);
-  const fileFormat = pageConfig?.apiValue || (!outputType && (searchParams?.file_format || '')) || outputApi.file_format || '';
+  const fileFormat = pageConfig?.apiQuery || pageConfig?.apiValue || (!outputType && (searchParams?.file_format || '')) || outputApi.file_format || '';
   const urlFileFormat = pageConfig?.apiValue || (!outputType && (searchParams?.file_format || '')) || '';
   const twoDimsParam = outputApi.two_dims || '';
   const clusterId = (searchParams?.cluster_id || '').trim();
@@ -170,6 +170,21 @@ async function Library({ searchParams, pageConfig = null, clusterName = '' }) {
 
   const designs = data?.data?.designDetails || [];
   const pagination = data?.data?.pagination || {};
+
+  // Soft-404 guard: a category / format / tag / cluster page the backend confirms is
+  // empty would otherwise return 200 with no content. Only path-level pages; user
+  // search and sort filters are already noindex, and the hub is never 404'd.
+  const isPathListing = Boolean(category || tags || pageConfig?.apiValue || clusterId);
+  const hasUserFilters = Boolean(searchQuery || recency || freePaid || outputType);
+  if (
+    isPathListing &&
+    !hasUserFilters &&
+    data?.meta?.success === true &&
+    Number(pagination?.totalItems) === 0 &&
+    designs.length === 0
+  ) {
+    notFound();
+  }
   const totalPages = Math.max(1, Number(pagination?.totalPages) || 1);
   // URL page (searchParams) may exceed range; API may clamp — still 404 per SEO policy.
   if (page > totalPages) {

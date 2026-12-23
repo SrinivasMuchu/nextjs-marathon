@@ -31,7 +31,7 @@ function buildFaqItems(priceLabel) {
     ),
   },
   {
-    question: "What does the pipeline actually do in 4 minutes?",
+    question: "What does the pipeline actually do?",
     answer: (
       <p>
         After uploading, our system: (1) <strong>renders 6 standard views</strong> of your model
@@ -62,7 +62,7 @@ function buildFaqItems(priceLabel) {
       <p>
         A professional draftsperson typically charges <strong>$50–$150/hour</strong> and a
         multi-sheet drawing set can take 4–8 hours, costing $200–$1,200. Our pipeline delivers an
-        equivalent first draft in 4 minutes for {label} — a <strong>50–300× cost reduction</strong>. Use
+        equivalent first draft, usually ready in minutes, for {label} — a <strong>50–300× cost reduction</strong>. Use
         the time saved to focus on design iteration and engineering decisions rather than manual
         drafting.
       </p>
@@ -106,8 +106,8 @@ function buildFaqItems(priceLabel) {
     answer: (
       <p>
         Your uploaded CAD files are processed in an isolated environment and are{" "}
-        <strong>not shared, trained on, or retained</strong> after processing. Files are
-        automatically deleted within 7 days of processing. We do not use your proprietary
+        <strong>not shared or trained on</strong>. Download access ends 7 days after
+        processing. We do not use your proprietary
         geometry for any purpose other than generating your requested drawings.
       </p>
     ),

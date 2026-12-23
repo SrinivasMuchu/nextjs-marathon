@@ -20,7 +20,7 @@ export async function generateMetadata({ params, searchParams }) {
   const tagLabel = formatLibraryFacetLabel(tagSlug);
   const page = parseInt(searchParams?.page) || 1;
 
-  const title = `${tagLabel} CAD Models | STEP, STL, IGES Downloads | Marathon OS${page > 1 ? ` - Page ${page}` : ''}`;
+  const title = `${tagLabel} 3D CAD Models | Marathon OS${page > 1 ? ` - Page ${page}` : ''}`;
   const description = tagListingDescription(tagLabel);
 
   const path = getLibraryPath({ tagName: tagSlug });

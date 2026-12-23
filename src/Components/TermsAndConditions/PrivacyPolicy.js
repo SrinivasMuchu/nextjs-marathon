@@ -13,7 +13,7 @@ function PrivacyPolicy() {
            {/* <HomeTopNav /> */}
             <div className={styles['privacy-policy']}>
                 <h1>Marathon-OS Privacy Policy</h1>
-                <p><strong>Last updated: [Date]</strong></p>
+                <p><strong>Last updated: 24 November 2026</strong></p>
 
                 <h2>1. Introduction</h2>
                 <p>

@@ -68,6 +68,12 @@ import ToolsPageBanner from '@/Components/CadServicesBanners/ToolsPageBanner'
 import { getConverterFaqQuestions, withConverterFaqPrice } from '@/data/cadToolFaqs'
 import { getConverterPairContent } from '@/data/converterPairContent'
 import { getConverterPricingForRender } from '@/lib/converterPricingServer'
+import {
+  applyConverterFreePlanDeep,
+  applyConverterFreePlanText,
+  getConverterFreePlanSummary,
+  isDefaultConverterFreePlan,
+} from '@/lib/converterPricing'
 import { fetchTechDrawPriceDisplay } from '@/api/cadDrawingPipelineApi'
 import { IMAGEURLS } from '@/config'
 import heroStyles from '../CadHomeDesign/CadViewerHero.module.css'
@@ -267,7 +273,14 @@ function FormatBadge({ format, tone = 'purple' }) {
 }
 
 async function ConvertPairPage({ conversionParams }) {
-  const content = getConverterPairContent(conversionParams)
+  const [pricing, drawingPrices] = await Promise.all([
+    getConverterPricingForRender(),
+    fetchTechDrawPriceDisplay(),
+  ])
+  const pricingInfo = pricing.pricingInfo
+  // Page data is written for "first 2 free"; rewrite it to the admin's active free plan.
+  const freeText = (text) => applyConverterFreePlanText(text, pricingInfo)
+  const content = applyConverterFreePlanDeep(getConverterPairContent(conversionParams), pricingInfo)
   const {
     from,
     to,
@@ -279,19 +292,18 @@ async function ConvertPairPage({ conversionParams }) {
     behavior,
     uniquePage,
   } = content
-  const [pricing, drawingPrices] = await Promise.all([
-    getConverterPricingForRender(),
-    fetchTechDrawPriceDisplay(),
-  ])
   const faqs = withConverterFaqPrice(
     getConverterFaqQuestions(conversionParams),
     pricing.singlePriceLabel,
     pricing.packPriceLabel,
+    pricingInfo,
   )
   const singleLabel = pricing.singlePriceLabel || ''
   const packLabel = pricing.packPriceLabel || ''
   const drawingLabel = drawingPrices?.totalLabel || ''
-  const priceGlance = singleLabel
+  const priceGlance = !isDefaultConverterFreePlan(pricingInfo)
+    ? getConverterFreePlanSummary(pricingInfo)
+    : singleLabel
     ? `First 2 conversions free, any size up to 300 MB. Then ${singleLabel} each${packLabel ? `, or from ${packLabel} with credit packs` : ', or less with credit packs'}`
     : 'First 2 conversions free, any size up to 300 MB. Then pay per download or use credit packs'
   const formatGlance = [
@@ -477,7 +489,7 @@ async function ConvertPairPage({ conversionParams }) {
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <div className={styles.heroBadges}>
-              {(uniquePage?.badges || [`First 2 conversions free`, `${fromUpper} → ${toUpper}`, 'No software installation']).map((badge) => (
+              {(uniquePage?.badges || [freeText('First 2 conversions free'), `${fromUpper} → ${toUpper}`, 'No software installation']).map((badge) => (
                 <span key={badge} className={badge.startsWith('Free') ? styles.freeBadge : undefined}>
                   {badge}
                 </span>
@@ -558,7 +570,7 @@ async function ConvertPairPage({ conversionParams }) {
             <p className={styles.eyebrow}>{uniquePage?.workflowEyebrow || 'Step by step'}</p>
             <h2 id="pair-workflow-heading">{uniquePage?.workflowHeading || 'How to convert STEP to STL'}</h2>
             <p className={styles.stepHowIntro}>
-              To convert STEP to STL online, upload your .step or .stp file above, then click <strong>Convert STEP to STL</strong> and download the .stl file. Your first 2 conversions are free. STP to STL works exactly the same way, because .stp is just the short extension for STEP.
+              To convert STEP to STL online, upload your .step or .stp file above, then click <strong>Convert STEP to STL</strong> and download the .stl file. {freeText('Your first 2 conversions are free.')} STP to STL works exactly the same way, because .stp is just the short extension for STEP.
             </p>
             <div className={styles.stepHowGrid}>
               {workflowSteps.map(([title, description], index) => (

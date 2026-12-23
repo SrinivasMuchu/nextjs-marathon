@@ -18,7 +18,7 @@ export default function CadDrawingPipelineFinalCta({ initialPrices }) {
         Stop Waiting for Drawings.
       </h2>
       <p className={styles.finalCtaDesc}>
-        Upload your CAD file now. Get a complete drawing set in 4 minutes for {totalLabel} (incl. GST).
+        Upload your CAD file now. Get a complete drawing set, usually ready in minutes, for {totalLabel} (incl. GST).
       </p>
       <button type="button" className={styles.finalCtaButton} onClick={scrollToUpload}>
         <span aria-hidden>⚡</span>

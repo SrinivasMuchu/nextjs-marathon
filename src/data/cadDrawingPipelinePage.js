@@ -2,12 +2,26 @@ export const PIPELINE_PAGE_TITLE =
   'STEP to 2D Drawing Converter – 3D to 2D PDF & DXF Online | Marathon OS';
 
 export const PIPELINE_PAGE_DESCRIPTION =
-  'Convert STEP and STP 3D models to 2D technical drawings online. Get dimensioned views and sections as PDF, DXF, SVG and FCStd in minutes.';
+  'Turn STEP files into dimensioned 2D technical drawings online, with views and sections as PDF, DXF, SVG and FCStd.';
 
 /** Meta/description with live admin drawing price when available. */
 export function buildPipelinePageDescription(priceLabel = '') {
-  const priceBit = priceLabel ? ` ${priceLabel} per set.` : '';
-  return `${PIPELINE_PAGE_DESCRIPTION}${priceBit}`;
+  if (priceLabel === 'Free') return `${PIPELINE_PAGE_DESCRIPTION} Free right now.`;
+  const priceBit = priceLabel ? `, then ${priceLabel} per set` : '';
+  return `${PIPELINE_PAGE_DESCRIPTION} First set free${priceBit}.`;
+}
+
+/**
+ * Free-offer line for the STEP to 2D page. Matches the backend
+ * (cadTechDrawPipeline/techDrawDownloadPayment.helper.js): the first drawing set is
+ * free for a verified email (one per email), the admin can make every set free
+ * (price label "Free"), and only the DXF and FreeCAD files are paid
+ * (techDrawSignedOutput.helper.js isPaidOutputPath).
+ */
+export function buildTechDrawFreeOfferText(priceLabel = '') {
+  if (priceLabel === 'Free') return 'Drawing sets are free right now.';
+  const after = priceLabel ? ` After that, ${priceLabel} per set.` : '';
+  return `Your first drawing set is free with a verified email.${after} PDF, SVG and PNG previews are always free; the price unlocks the DXF and FreeCAD files.`;
 }
 
 export const PIPELINE_H1 = '3D CAD to 2D Technical Drawing Generator';

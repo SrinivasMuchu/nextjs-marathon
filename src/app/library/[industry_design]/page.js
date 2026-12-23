@@ -1,13 +1,13 @@
 import IndustryDesign from '@/Components/IndustryDesigns/IndustryDesign';
 import Library from '@/Components/Library/Library';
-import { ASSET_PREFIX_URL, BASE_URL } from '@/config';
+import { ASSET_PREFIX_URL } from '@/config';
 import { notFound } from 'next/navigation';
 import { resolveCategorySlugToName, getLibraryPath, getLibraryCanonicalAndRobots } from '@/common.helper';
 import { buildLibraryDetailMetadata, buildPageMetadata } from '@/lib/seo/pageMetadata';
 import { formatLibraryFacetLabel } from '@/lib/seo/libraryLabels';
 import { categoryListingDescription } from '@/lib/seo/listingCopy';
 import { LIBRARY_CATEGORY_PAGES } from '@/data/libraryPage';
-import axios from 'axios';
+import { fetchLibraryCategories, fetchLibraryDesign } from '@/lib/libraryFetch';
 
 export const revalidate = 60;
 
@@ -20,44 +20,31 @@ export async function generateMetadata({ params, searchParams }) {
   const segment = params?.industry_design;
 
   if (isDesignRoute(segment)) {
-    // Has Mongo ID → design route → only try design API
-    try {
-      const designRes = await fetch(
-        `${BASE_URL}/v1/cad/get-industry-part-design?industry_design_route=${segment}`,
-        { cache: 'no-store' }
-      );
-
-      if (designRes.ok) {
-        const json = await designRes.json();
-        const designWrapper = json?.data;
-        const design = designWrapper?.response;
-
-        if (design) {
-          const productName = design.page_title || design.part_name || '3D CAD Model';
-          const { title, description } = buildLibraryDetailMetadata(
-            productName,
-            design.file_type,
-            {
-              categoryLabels: design.category_labels,
-              tagLabels: design.tag_labels,
-              route: segment,
-            }
-          );
-
-          return buildPageMetadata({
-            title,
-            description,
-            canonicalPath: `/library/${segment}`,
-          });
-        }
+    // Has Mongo ID → design route. Only a real "not found" is a 404; other errors throw.
+    const designWrapper = await fetchLibraryDesign(segment);
+    if (!designWrapper) notFound();
+    const design = designWrapper.response;
+    const productName = design.page_title || design.part_name || '3D CAD Model';
+    const { title, description } = buildLibraryDetailMetadata(
+      productName,
+      design.file_type,
+      {
+        categoryLabels: design.category_labels,
+        tagLabels: design.tag_labels,
+        route: segment,
+        pageDescription: design.page_description,
       }
-    } catch (_) {}
-    notFound();
+    );
+
+    return buildPageMetadata({
+      title,
+      description,
+      canonicalPath: `/library/${segment}`,
+    });
   }
 
-  // No Mongo ID → category slug → resolve via categories
-  const categoriesRes = await axios.get(`${BASE_URL}/v1/cad/get-categories`, { cache: 'no-store' }).catch(() => ({ data: {} }));
-  const categories = categoriesRes.data?.data || [];
+  // No Mongo ID → category slug → resolve via categories (throws if they can't be loaded)
+  const categories = await fetchLibraryCategories();
   const categoryName = resolveCategorySlugToName(segment, categories);
   if (!categoryName) notFound();
 
@@ -66,7 +53,7 @@ export async function generateMetadata({ params, searchParams }) {
   const categoryLabel = formatLibraryFacetLabel(categoryName);
   const title =
     (pageConfig?.title ||
-      `${categoryLabel} CAD Models | STEP, STL, IGES Downloads | Marathon OS`) +
+      `${categoryLabel} 3D CAD Models to Preview & Download | Marathon OS`) +
     (page > 1 ? ` - Page ${page}` : '');
   const description =
     pageConfig?.description ||
@@ -101,23 +88,14 @@ export default async function LibrarySegmentPage({ params, searchParams }) {
   const segment = params?.industry_design;
 
   if (isDesignRoute(segment)) {
-    // Has Mongo ID → design route → only try design API
-    try {
-      const response = await fetch(`${BASE_URL}/v1/cad/get-industry-part-design?industry_design_route=${segment}`, { cache: 'no-store' });
-      if (response.ok) {
-        const data = await response.json();
-        if (data?.data) {
-          const normalizedData = { ...data.data, report: data.data.report };
-          return <IndustryDesign design={segment} designData={normalizedData} type="library" />;
-        }
-      }
-    } catch (_) {}
-    notFound();
+    // Has Mongo ID → design route. Only a real "not found" is a 404; other errors throw.
+    const designData = await fetchLibraryDesign(segment);
+    if (!designData) notFound();
+    return <IndustryDesign design={segment} designData={designData} type="library" />;
   }
 
-  // No Mongo ID → category slug → resolve via categories
-  const categoriesRes = await axios.get(`${BASE_URL}/v1/cad/get-categories`, { cache: 'no-store' }).catch(() => ({ data: {} }));
-  const categories = categoriesRes.data?.data || [];
+  // No Mongo ID → category slug → resolve via categories (throws if they can't be loaded)
+  const categories = await fetchLibraryCategories();
   const categoryName = resolveCategorySlugToName(segment, categories);
   if (!categoryName) notFound();
 

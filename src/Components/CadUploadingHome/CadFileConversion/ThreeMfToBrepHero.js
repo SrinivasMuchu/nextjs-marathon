@@ -178,7 +178,7 @@ export default function ThreeMfToBrepHero() {
           <h2 id="glance-title" className={home.srOnly}>3MF to BREP converter at a glance</h2>
           <dl className={styles.glanceList}>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Converts</dt><dd>3MF from any slicer or CAD program to BREP.</dd></div>
-            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One BREP file in millimetres, rebuilt from the mesh: flat areas as single faces, curved areas fitted where the mesh allows. Meshes over 1 million triangles come back as a faceted surface model.</dd></div>
+            <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg>You get</dt><dd>One BREP file rebuilt from the mesh: flat areas as single faces; cylinders, cones and free-form areas fitted where the mesh allows. BREP has no unit field; coordinates are millimetres. Over 1 million triangles, or 400,000 in one body, you get a faceted model.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg>File size</dt><dd>Up to 300 MB. We email you when the file is ready.</dd></div>
             <div><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>Price</dt><dd>{priceSentence}</dd></div>
           </dl>
@@ -191,10 +191,10 @@ export default function ThreeMfToBrepHero() {
             <p className={home.eyebrow}>How to convert 3MF to BREP</p>
             <h2 className={home.platformTitle} id="how-title">3MF to BREP in <span className={home.grad}>four steps</span></h2>
           </div>
-          <div className={styles.answer}><p><b>To convert 3MF to BREP,</b> sign in, upload the .3mf above and download the BREP file. We read the unit stored in the 3MF, rebuild the mesh with flat areas merged into single faces and fit cylinders and free-form surfaces where the mesh allows, so FreeCAD, CadQuery and gmsh get faces instead of a triangle soup. Curved areas may stay faceted, and there&apos;s no feature tree.</p></div>
+          <div className={styles.answer}><p><b>To convert 3MF to BREP,</b> sign in, upload the .3mf above and download the BREP file. The printable objects are scaled to millimetres and rebuilt, so FreeCAD, CadQuery and gmsh get faces instead of a triangle soup: flat areas as single faces, and cylinders, cones and free-form areas where the mesh allows. Curved areas may stay faceted, and there&apos;s no feature tree.</p></div>
           <ol className={styles.steps}>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf file up to 300 MB onto the converter.</p></li>
-            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Flat areas are merged into single faces, and curved areas are fitted where the mesh allows.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg></span><h3>Upload</h3><p>Sign in, then drop a .3mf up to 300 MB. The unit stored in the 3MF is read for you.</p></li>
+            <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M9 19h8.5a3.5 3.5 0 000-7h-11a3.5 3.5 0 010-7H15" /></svg></span><h3>Convert</h3><p>Small holes are closed, flat areas merged, and cylinders, cones and free-form areas fitted.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></svg></span><h3>Download</h3><p>We email you when the BREP is ready. Download one BREP file.</p></li>
             <li><span className={styles.stepIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 14l4-4" /><path d="M3.3 19a10 10 0 1117.4 0" /></svg></span><h3>Load</h3><p>Open it in FreeCAD, CadQuery or gmsh and check the shape.</p></li>
           </ol>
@@ -209,10 +209,10 @@ export default function ThreeMfToBrepHero() {
             <p>3MF stores triangles. BREP stores faces, edges and vertices.</p>
           </div>
           <div className={styles.keepLose}>
-            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the BREP keeps</h3><ul><li>The shape of every object, in its place</li><li>Units, converted to millimetres</li><li>Flat areas, as single faces</li><li>Curved areas, fitted as cylinders or free-form faces where the mesh allows</li></ul></article>
-            <article className={styles.lose}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>What it leaves behind</h3><ul><li>Object names, colours and print settings</li><li>Feature history, which a 3MF never had</li><li>Curved detail on rough or very large meshes, which stays faceted</li></ul></article>
+            <article className={styles.keep}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12l5 5L20 6" /></svg></span>What the BREP keeps</h3><ul><li>The shape of every printable object, in its place</li><li>Sizes, in millimetres</li><li>Flat areas, as single faces</li><li>Curved areas, fitted as cylinders, cones or free-form faces where the mesh allows</li></ul></article>
+            <article className={styles.lose}><h3><span className={styles.mark} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>What it leaves behind</h3><ul><li>Object names, colours and print settings</li><li>Modifiers, negative parts, support blockers and support enforcers from slicer projects</li><li>Feature history, which a 3MF never had</li><li>The unit label: BREP stores bare numbers</li></ul></article>
           </div>
-          <p className={styles.honest}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Need exact, editable geometry? <Link href="/cad-services">Hire a CAD designer</Link> to model the part from the mesh.</span></p>
+          <p className={styles.honest}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Need a clean model with exact dimensions for your pipeline? <Link href="/cad-services">Hire a CAD designer</Link> to model the part from the mesh.</span></p>
         </div>
       </section>
 
@@ -221,14 +221,14 @@ export default function ThreeMfToBrepHero() {
           <div className={home.sh}>
             <p className={home.eyebrow}>What the rebuild does</p>
             <h2 className={home.platformTitle} id="rs-title">From triangles to faces</h2>
-            <p>A 3MF holds triangles, like an STL. The rebuild merges flat areas and fits curves where the mesh allows.</p>
+            <p>A 3MF holds triangles. The rebuild gives Open CASCADE real faces to work with, which helps when you mesh in gmsh or run boolean operations in CadQuery.</p>
           </div>
           <div className={styles.choose}>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Flat areas</b></span><p>Neighbouring triangles on one flat area become a single face, so a flat side comes back as one face, not dozens of triangles.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>Curved areas</b></span><p>Cylinders and free-form surfaces are fitted where the mesh is clean enough. Elsewhere, curved areas stay faceted.</p></div>
-            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Large meshes</b></span><p>Meshes over 1 million triangles skip the rebuild and come back as a faceted surface model, up to about 35,000 faces.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Flat areas</b></span><p>Neighbouring triangles on one flat area become a single face, so gmsh meshes a flat side as one surface and a CadQuery face selector can pick it.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeCad}`}>BREP</span><b>Curved areas</b></span><p>Cylinders, cones and free-form surfaces are fitted where the mesh is clean enough. Spheres and tori aren&apos;t, and some curved areas stay faceted.</p></div>
+            <div><span className={styles.chooseTop}><span className={`${styles.badge} ${styles.badgeMesh}`}>3MF</span><b>Large meshes</b></span><p>Over 1 million triangles, or 400,000 in one body, the fitting is skipped. You get a faceted shape, one planar face per triangle, and very dense meshes are simplified first.</p></div>
           </div>
-          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Every object in the 3MF is rebuilt in its place, in millimetres. There&apos;s no feature tree: you edit the geometry directly. After download, look at a hole: a fitted hole is one cylindrical face; a faceted one is many strips.</span></p>
+          <p className={styles.unitNote}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.5" /></svg><span>Every printable object is rebuilt in its place, in one BREP file. A 3MF with several objects can load as several solids or shells in one shape, so loop over them in your script. There&apos;s no feature tree.</span></p>
           
         </div>
       </section>
@@ -319,7 +319,7 @@ export default function ThreeMfToBrepHero() {
             <h2 className={home.platformTitle} id="faq-title">3MF to BREP questions</h2>
             <p>The rebuild, units, solids or surfaces, pricing and your files.</p>
             <Link className={styles.ghostBtn} href="/contact-us">Contact us</Link>
-            <small className={styles.faqUpdated}>Last updated 14 November 2026</small>
+            <small className={styles.faqUpdated}>Last updated 16 December 2026</small>
           </div>
           <div className={styles.faqList}>
             {faqs.map((item, index) => (

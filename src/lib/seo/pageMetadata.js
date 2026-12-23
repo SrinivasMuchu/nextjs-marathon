@@ -76,6 +76,7 @@ import {
   buildLibraryDetailTitle,
   capLibraryProductTitleName,
   cleanLibraryProductName,
+  formatLibraryFileType,
   isPhoneAccessoryProduct,
   libraryProductTitleName,
 } from "./libraryProductDetail";
@@ -98,11 +99,35 @@ export function buildLibraryDetailMetadata(productName, fileType, options = {}) 
   const title = buildLibraryDetailTitle(productName, fileType, {
     route: options.route,
   });
-  const description = buildLibraryDetailMetaDescription(productName, fileType, {
-    isPhoneAccessory,
-  });
+  const description =
+    buildLibraryDetailDescriptionFromCopy(options.pageDescription, fileType) ||
+    buildLibraryDetailMetaDescription(productName, fileType, {
+      isPhoneAccessory,
+    });
 
   return { title, description, name, isPhoneAccessory };
+}
+
+const META_DESCRIPTION_MAX = 160;
+
+/**
+ * Meta description from the design's own backend copy (page_description), so each
+ * product page gets a unique snippet instead of one template shared by ~28k pages.
+ * Returns "" when there is no usable copy (caller falls back to the template).
+ */
+export function buildLibraryDetailDescriptionFromCopy(pageDescription, fileType) {
+  let base = String(pageDescription || "").replace(/\s+/g, " ").trim();
+  if (base.length < 50) return "";
+  if (!/[.!?]$/.test(base)) base = `${base}.`;
+
+  const format = formatLibraryFileType(fileType);
+  const withCta = `${base} Preview it in 3D and download the ${format} file.`;
+  if (withCta.length <= META_DESCRIPTION_MAX) return withCta;
+  if (base.length <= META_DESCRIPTION_MAX) return base;
+
+  const cut = base.slice(0, META_DESCRIPTION_MAX - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 100 ? cut.slice(0, space) : cut).replace(/[\s,;:.\-–—]+$/, "")}…`;
 }
 
 function humanizeViewName(name) {

@@ -17,7 +17,7 @@ function ToolsPageBanner({
   const body = description || (
     isConverter
       ? "Vetted designers can rebuild damaged geometry or deliver production-ready files in SolidWorks, Revit, Fusion 360 and more."
-      : "Vetted designers deliver production-ready files in 24 hours — SolidWorks, Revit, Fusion 360 & more."
+      : "Share one brief and compare quotes from CAD agencies working in SolidWorks, Revit, Fusion 360 & more."
   )
 
   return (

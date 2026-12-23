@@ -1,8 +1,8 @@
 
 export const metadata = {
-  title: "Part Number Nomenclature: A Complete Guide to Structured Part Identification | Marathon OS",
+  title: "Part Number Nomenclature: A Complete Guide | Marathon OS",
   description:
-    "Learn everything about Part Number Nomenclature, including its importance, best practices, common formats, and real-world examples. Discover how a structured part numbering system enhances inventory management, traceability, and supply chain efficiency.",
+    "Part number nomenclature explained: why it matters, common formats, best practices and real examples of structured part numbering for traceability.",
     openGraph: {url: "/blog/part-number-nomenclature-guide", images: [
       
       {

@@ -110,7 +110,8 @@ export async function fetchTwoDLibraryPricingInfo() {
 
   const url = `${BASE_URL}${TWO_D_LIBRARY_API_BASE}/pricing-info`;
   const res = await fetch(url, {
-    cache: "no-store",
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(5000),
     headers: { Accept: "application/json" },
   });
 
